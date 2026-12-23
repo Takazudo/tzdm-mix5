@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-wqp518ma-exact-orderable-identity",
+      "record_id": "rec-wqp518ma",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: manufacturer, exact identity.",
+      "fact_ids": [
+        "fact-wqp518ma-manufacturer",
+        "fact-wqp518ma-exact-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-wqp518ma-manufacturer",
+        "fact-wqp518ma-exact-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-wqp518ma-pinout",
+      "record_id": "rec-wqp518ma",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: pinout.",
+      "fact_ids": [
+        "fact-wqp518ma-pinout"
+      ],
+      "blocking_fact_ids": [
+        "fact-wqp518ma-pinout"
+      ]
+    },
+    {
+      "coverage_id": "cov-wqp518ma-package-and-land",
+      "record_id": "rec-wqp518ma",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: body, terminals, sleeve tab, panel hardware.",
+      "fact_ids": [
+        "fact-wqp518ma-body",
+        "fact-wqp518ma-terminals",
+        "fact-wqp518ma-sleeve-tab",
+        "fact-wqp518ma-panel-hardware"
+      ],
+      "blocking_fact_ids": [
+        "fact-wqp518ma-body",
+        "fact-wqp518ma-terminals",
+        "fact-wqp518ma-sleeve-tab",
+        "fact-wqp518ma-panel-hardware"
+      ]
+    },
+    {
+      "coverage_id": "cov-wqp518ma-electrical-limits",
+      "record_id": "rec-wqp518ma",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: rating.",
+      "fact_ids": [
+        "fact-wqp518ma-rating"
+      ],
+      "blocking_fact_ids": [
+        "fact-wqp518ma-rating"
+      ]
+    },
+    {
+      "coverage_id": "cov-wqp518ma-project-operating-point",
+      "record_id": "rec-wqp518ma",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-wqp518ma-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-wqp518ma-procurement",
+      "record_id": "rec-wqp518ma",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-wqp518ma-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-wqp518ma-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-wqp518ma-mechanical-fit",
+      "record_id": "rec-wqp518ma",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-wqp518ma-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-wqp518ma-mechanical-fit"
+      ]
+    }
+  ]
+}

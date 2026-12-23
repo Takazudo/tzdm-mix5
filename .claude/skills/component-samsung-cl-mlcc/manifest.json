@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "skill": "component-samsung-cl-mlcc",
+  "records": [
+    {
+      "record_id": "rec-cl10c102jb8nnnc",
+      "line_id": "line-cl10c102jb8nnnc",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CL10C102JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C163508",
+      "package": "0603",
+      "source_ids": [
+        "src-cl10c102jb8nnnc-spec",
+        "src-cl10c102jb8nnnc-jlcpcb",
+        "src-cl10c102jb8nnnc-project"
+      ],
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-manufacturer",
+        "fact-cl10c102jb8nnnc-capacitance",
+        "fact-cl10c102jb8nnnc-tolerance",
+        "fact-cl10c102jb8nnnc-voltage",
+        "fact-cl10c102jb8nnnc-tcc",
+        "fact-cl10c102jb8nnnc-dimensions",
+        "fact-cl10c102jb8nnnc-lcsc-identity",
+        "fact-cl10c102jb8nnnc-application",
+        "fact-cl10c102jb8nnnc-procurement",
+        "fact-cl10c102jb8nnnc-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-cl31a106kbhnnne",
+      "line_id": "line-cl31a106kbhnnne",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CL31A106KBHNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C13585",
+      "package": "1206",
+      "source_ids": [
+        "src-cl31a106kbhnnne-spec",
+        "src-cl31a106kbhnnne-dcbias",
+        "src-cl31a106kbhnnne-jlcpcb",
+        "src-cl31a106kbhnnne-project"
+      ],
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-manufacturer",
+        "fact-cl31a106kbhnnne-capacitance",
+        "fact-cl31a106kbhnnne-tolerance",
+        "fact-cl31a106kbhnnne-voltage",
+        "fact-cl31a106kbhnnne-tcc",
+        "fact-cl31a106kbhnnne-dimensions",
+        "fact-cl31a106kbhnnne-dc-bias-rail",
+        "fact-cl31a106kbhnnne-typ-eff-rail",
+        "fact-cl31a106kbhnnne-min-eff-rail",
+        "fact-cl31a106kbhnnne-dc-bias-rail-max",
+        "fact-cl31a106kbhnnne-typ-eff-rail-max",
+        "fact-cl31a106kbhnnne-min-eff-rail-max",
+        "fact-cl31a106kbhnnne-lcsc-identity",
+        "fact-cl31a106kbhnnne-application",
+        "fact-cl31a106kbhnnne-procurement",
+        "fact-cl31a106kbhnnne-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

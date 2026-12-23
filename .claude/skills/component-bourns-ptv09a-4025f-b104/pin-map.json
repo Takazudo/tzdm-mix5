@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ptv09a-4025f-b104",
+      "record_id": "rec-ptv09a-4025f-b104",
+      "symbol": "PTV09A",
+      "footprint": "PTV09A-4020F",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "CCW",
+          "footprint_pad": "1",
+          "function": "track end, full CCW",
+          "net": "RV1/RV2/RV3/RV4/RV5: SUM_B, RV6: GND"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "WIPER",
+          "footprint_pad": "2",
+          "function": "wiper",
+          "net": "RV1: WIPER1, RV2: WIPER2, RV3: WIPER3, RV4: WIPER4, RV5: WIPER5, RV6: LEVEL"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "CW",
+          "footprint_pad": "3",
+          "function": "track end, full CW",
+          "net": "RV1/RV2/RV3/RV4/RV5: SUM_A, RV6: SUM"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "MOUNT",
+          "footprint_pad": "4",
+          "function": "mounting tab (mechanical)",
+          "net": "RV1/RV2/RV3/RV4/RV5/RV6: GND"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "MOUNT",
+          "footprint_pad": "5",
+          "function": "mounting tab (mechanical)",
+          "net": "RV1/RV2/RV3/RV4/RV5/RV6: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

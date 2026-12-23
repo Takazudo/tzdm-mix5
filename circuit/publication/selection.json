@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "recordIds": [
+    "rec-wqp518ma",
+    "rec-ptv09a-4025f-b104",
+    "rec-everlight-204-10surd",
+    "rec-opa4197ipwr",
+    "rec-lm393bipwr",
+    "rec-ss14-e3-61t",
+    "rec-littelfuse-1206l016wr",
+    "rec-idc2-54-01-05pzs",
+    "rec-rc0603fr-074k7l",
+    "rec-rc0603fr-078k2l",
+    "rec-rc0603fr-0710kl",
+    "rec-rc0603fr-0712k1l",
+    "rec-rc0603fr-07100kl",
+    "rec-rc0603fr-07107kl",
+    "rec-rc0603fr-071ml",
+    "rec-rc1206fr-071kl",
+    "rec-rt0603brd0740kl",
+    "rec-cc0603jrnpo9bn220",
+    "rec-cc0603krx7r9bb104",
+    "rec-cl10c102jb8nnnc",
+    "rec-cl31a106kbhnnne"
+  ],
+  "sourceIds": [
+    "src-cc0603jrnpo9bn220-ds",
+    "src-cc0603jrnpo9bn220-jlcpcb",
+    "src-cc0603jrnpo9bn220-project",
+    "src-cc0603krx7r9bb104-ds",
+    "src-cc0603krx7r9bb104-jlcpcb",
+    "src-cc0603krx7r9bb104-project",
+    "src-cl10c102jb8nnnc-jlcpcb",
+    "src-cl10c102jb8nnnc-project",
+    "src-cl10c102jb8nnnc-spec",
+    "src-cl31a106kbhnnne-dcbias",
+    "src-cl31a106kbhnnne-jlcpcb",
+    "src-cl31a106kbhnnne-project",
+    "src-cl31a106kbhnnne-spec",
+    "src-everlight-204-10surd-ds",
+    "src-everlight-204-10surd-jlcpcb",
+    "src-everlight-204-10surd-project",
+    "src-idc2-54-01-05pzs-doepfer-bus",
+    "src-idc2-54-01-05pzs-drawing",
+    "src-idc2-54-01-05pzs-jlcpcb",
+    "src-idc2-54-01-05pzs-primary-unavailable",
+    "src-idc2-54-01-05pzs-project",
+    "src-littelfuse-1206l016wr-ds",
+    "src-littelfuse-1206l016wr-jlcpcb",
+    "src-littelfuse-1206l016wr-primary-unavailable",
+    "src-littelfuse-1206l016wr-project",
+    "src-lm393bipwr-ds",
+    "src-lm393bipwr-jlcpcb",
+    "src-lm393bipwr-project",
+    "src-opa4197ipwr-ds",
+    "src-opa4197ipwr-jlcpcb",
+    "src-opa4197ipwr-project",
+    "src-ptv09a-4025f-b104-ds",
+    "src-ptv09a-4025f-b104-jlcpcb",
+    "src-ptv09a-4025f-b104-project",
+    "src-rc0603fr-07100kl-ds",
+    "src-rc0603fr-07100kl-jlcpcb",
+    "src-rc0603fr-07100kl-project",
+    "src-rc0603fr-07107kl-ds",
+    "src-rc0603fr-07107kl-jlcpcb",
+    "src-rc0603fr-07107kl-project",
+    "src-rc0603fr-0710kl-ds",
+    "src-rc0603fr-0710kl-jlcpcb",
+    "src-rc0603fr-0710kl-project",
+    "src-rc0603fr-0712k1l-ds",
+    "src-rc0603fr-0712k1l-jlcpcb",
+    "src-rc0603fr-0712k1l-project",
+    "src-rc0603fr-071ml-ds",
+    "src-rc0603fr-071ml-jlcpcb",
+    "src-rc0603fr-071ml-project",
+    "src-rc0603fr-074k7l-ds",
+    "src-rc0603fr-074k7l-jlcpcb",
+    "src-rc0603fr-074k7l-project",
+    "src-rc0603fr-078k2l-ds",
+    "src-rc0603fr-078k2l-jlcpcb",
+    "src-rc0603fr-078k2l-project",
+    "src-rc1206fr-071kl-ds",
+    "src-rc1206fr-071kl-jlcpcb",
+    "src-rc1206fr-071kl-project",
+    "src-rt0603brd0740kl-ds",
+    "src-rt0603brd0740kl-jlcpcb",
+    "src-rt0603brd0740kl-project",
+    "src-ss14-e3-61t-ds",
+    "src-ss14-e3-61t-jlcpcb",
+    "src-ss14-e3-61t-project",
+    "src-wqp518ma-drawing",
+    "src-wqp518ma-primary-unavailable",
+    "src-wqp518ma-project"
+  ],
+  "linkableSourceIds": [
+    "src-cc0603jrnpo9bn220-ds",
+    "src-cc0603jrnpo9bn220-jlcpcb",
+    "src-cc0603jrnpo9bn220-project",
+    "src-cc0603krx7r9bb104-ds",
+    "src-cc0603krx7r9bb104-jlcpcb",
+    "src-cc0603krx7r9bb104-project",
+    "src-cl10c102jb8nnnc-jlcpcb",
+    "src-cl10c102jb8nnnc-project",
+    "src-cl10c102jb8nnnc-spec",
+    "src-cl31a106kbhnnne-dcbias",
+    "src-cl31a106kbhnnne-jlcpcb",
+    "src-cl31a106kbhnnne-project",
+    "src-cl31a106kbhnnne-spec",
+    "src-everlight-204-10surd-ds",
+    "src-everlight-204-10surd-jlcpcb",
+    "src-everlight-204-10surd-project",
+    "src-idc2-54-01-05pzs-doepfer-bus",
+    "src-idc2-54-01-05pzs-drawing",
+    "src-idc2-54-01-05pzs-jlcpcb",
+    "src-idc2-54-01-05pzs-project",
+    "src-littelfuse-1206l016wr-ds",
+    "src-littelfuse-1206l016wr-jlcpcb",
+    "src-littelfuse-1206l016wr-project",
+    "src-lm393bipwr-ds",
+    "src-lm393bipwr-jlcpcb",
+    "src-lm393bipwr-project",
+    "src-opa4197ipwr-ds",
+    "src-opa4197ipwr-jlcpcb",
+    "src-opa4197ipwr-project",
+    "src-ptv09a-4025f-b104-ds",
+    "src-ptv09a-4025f-b104-jlcpcb",
+    "src-ptv09a-4025f-b104-project",
+    "src-rc0603fr-07100kl-ds",
+    "src-rc0603fr-07100kl-jlcpcb",
+    "src-rc0603fr-07100kl-project",
+    "src-rc0603fr-07107kl-ds",
+    "src-rc0603fr-07107kl-jlcpcb",
+    "src-rc0603fr-07107kl-project",
+    "src-rc0603fr-0710kl-ds",
+    "src-rc0603fr-0710kl-jlcpcb",
+    "src-rc0603fr-0710kl-project",
+    "src-rc0603fr-0712k1l-ds",
+    "src-rc0603fr-0712k1l-jlcpcb",
+    "src-rc0603fr-0712k1l-project",
+    "src-rc0603fr-071ml-ds",
+    "src-rc0603fr-071ml-jlcpcb",
+    "src-rc0603fr-071ml-project",
+    "src-rc0603fr-074k7l-ds",
+    "src-rc0603fr-074k7l-jlcpcb",
+    "src-rc0603fr-074k7l-project",
+    "src-rc0603fr-078k2l-ds",
+    "src-rc0603fr-078k2l-jlcpcb",
+    "src-rc0603fr-078k2l-project",
+    "src-rc1206fr-071kl-ds",
+    "src-rc1206fr-071kl-jlcpcb",
+    "src-rc1206fr-071kl-project",
+    "src-rt0603brd0740kl-ds",
+    "src-rt0603brd0740kl-jlcpcb",
+    "src-rt0603brd0740kl-project",
+    "src-ss14-e3-61t-ds",
+    "src-ss14-e3-61t-jlcpcb",
+    "src-ss14-e3-61t-project",
+    "src-wqp518ma-drawing",
+    "src-wqp518ma-project"
+  ],
+  "documentSelections": [
+    {
+      "recordId": "rec-wqp518ma",
+      "sourceId": "src-wqp518ma-drawing",
+      "documentKind": "drawing"
+    },
+    {
+      "recordId": "rec-ptv09a-4025f-b104",
+      "sourceId": "src-ptv09a-4025f-b104-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-everlight-204-10surd",
+      "sourceId": "src-everlight-204-10surd-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-opa4197ipwr",
+      "sourceId": "src-opa4197ipwr-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-lm393bipwr",
+      "sourceId": "src-lm393bipwr-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-ss14-e3-61t",
+      "sourceId": "src-ss14-e3-61t-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-littelfuse-1206l016wr",
+      "sourceId": "src-littelfuse-1206l016wr-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-idc2-54-01-05pzs",
+      "sourceId": "src-idc2-54-01-05pzs-drawing",
+      "documentKind": "drawing"
+    },
+    {
+      "recordId": "rec-rc0603fr-074k7l",
+      "sourceId": "src-rc0603fr-074k7l-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-078k2l",
+      "sourceId": "src-rc0603fr-078k2l-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-0710kl",
+      "sourceId": "src-rc0603fr-0710kl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-0712k1l",
+      "sourceId": "src-rc0603fr-0712k1l-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-07100kl",
+      "sourceId": "src-rc0603fr-07100kl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-07107kl",
+      "sourceId": "src-rc0603fr-07107kl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-071ml",
+      "sourceId": "src-rc0603fr-071ml-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc1206fr-071kl",
+      "sourceId": "src-rc1206fr-071kl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rt0603brd0740kl",
+      "sourceId": "src-rt0603brd0740kl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-cc0603jrnpo9bn220",
+      "sourceId": "src-cc0603jrnpo9bn220-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-cc0603krx7r9bb104",
+      "sourceId": "src-cc0603krx7r9bb104-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-cl10c102jb8nnnc",
+      "sourceId": "src-cl10c102jb8nnnc-spec",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-cl31a106kbhnnne",
+      "sourceId": "src-cl31a106kbhnnne-spec",
+      "documentKind": "specification"
+    }
+  ],
+  "documentExceptions": [],
+  "expect": {
+    "records": 21,
+    "sources": 67,
+    "integrationRules": 0,
+    "packages": 0
+  }
+}

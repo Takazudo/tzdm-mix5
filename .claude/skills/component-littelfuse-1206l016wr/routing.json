@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-littelfuse-1206l016wr",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "aliases": {
+        "mpn": [
+          "1206L016WR"
+        ],
+        "lcsc": [
+          "C151161"
+        ],
+        "manufacturer": [
+          "Littelfuse"
+        ],
+        "function": [
+          "rail resettable fuse"
+        ]
+      },
+      "positive": [
+        "check 1206L016WR pinout",
+        "review the rail resettable fuse 1206L016WR",
+        "audit C151161"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

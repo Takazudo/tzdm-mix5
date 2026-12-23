@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-exact-orderable-identity",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-manufacturer",
+        "fact-cl10c102jb8nnnc-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-electrical-limits",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-capacitance",
+        "fact-cl10c102jb8nnnc-tolerance",
+        "fact-cl10c102jb8nnnc-voltage",
+        "fact-cl10c102jb8nnnc-tcc"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-package-and-land",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-project-operating-point",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-procurement",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl10c102jb8nnnc-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-mechanical-fit",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl10c102jb8nnnc-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-exact-orderable-identity",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-manufacturer",
+        "fact-cl31a106kbhnnne-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-electrical-limits",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: dc bias rail, typ eff rail, min eff rail, dc bias rail max, typ eff rail max, min eff rail max.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-capacitance",
+        "fact-cl31a106kbhnnne-tolerance",
+        "fact-cl31a106kbhnnne-voltage",
+        "fact-cl31a106kbhnnne-tcc",
+        "fact-cl31a106kbhnnne-dc-bias-rail",
+        "fact-cl31a106kbhnnne-typ-eff-rail",
+        "fact-cl31a106kbhnnne-min-eff-rail",
+        "fact-cl31a106kbhnnne-dc-bias-rail-max",
+        "fact-cl31a106kbhnnne-typ-eff-rail-max",
+        "fact-cl31a106kbhnnne-min-eff-rail-max"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl31a106kbhnnne-dc-bias-rail",
+        "fact-cl31a106kbhnnne-typ-eff-rail",
+        "fact-cl31a106kbhnnne-min-eff-rail",
+        "fact-cl31a106kbhnnne-dc-bias-rail-max",
+        "fact-cl31a106kbhnnne-typ-eff-rail-max",
+        "fact-cl31a106kbhnnne-min-eff-rail-max"
+      ]
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-package-and-land",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-project-operating-point",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-procurement",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl31a106kbhnnne-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-mechanical-fit",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl31a106kbhnnne-mechanical-fit"
+      ]
+    }
+  ]
+}

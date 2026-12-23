@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ss14-e3-61t",
+      "record_id": "rec-ss14-e3-61t",
+      "symbol": "D_Schottky",
+      "footprint": "D_SMA",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "K",
+          "footprint_pad": "1",
+          "function": "cathode (band)",
+          "net": "D1: POS_D, D2: NEG_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "A",
+          "footprint_pad": "2",
+          "function": "anode",
+          "net": "D1: POS_RAW, D2: NEG_D"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

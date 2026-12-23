@@ -1,0 +1,40 @@
+---
+title: "Decisions"
+description: "Accepted choices for the five-input mixer, their reasons, and what changed from the original draft."
+sidebar_position: 1
+---
+
+| Decision | Reason |
+| --- | --- |
+| Two shared summing nodes instead of one attenuverter per channel | One quad op amp does the whole mixer |
+| 100 kΩ potentiometers | 10 kΩ would raise the worst DC at OUT from about 3.5 to 23 mV |
+| Full gain of 1.07, not 1.00 | With part tolerances and the end resistance of the potentiometers the gain never falls below 1.00 |
+| R6 and R7: 40 kΩ 0.1 %, not the planned 40.2 kΩ 1 % | With four 1 % parts in the path the worst gain left the 1.00 to 1.10 window. The matched pair also lowers the leak of a centred knob |
+| Equal 22 pF capacitors at R6 and R7 | They cancel the delay of amplifier A. The leak at 20 kHz is −46.7 dB, not −26 dB |
+| Clip lamp before LEVEL | It shows where the signal is really cut off |
+| Thresholds taken from the supply | The lamp keeps its margin when the bus is low, and no voltage reference is needed |
+| Lamp current from rail to rail | It cannot be heard in the ground of the signals |
+| No holding of short peaks | Fewer parts; the lamp still lights for every clipped half-wave |
+| No lamps for the channel levels | They would need more panel width and one more board |
+| No centre detent | The planned part has none. Its silent point is not exactly the mechanical centre, so a click would mark the wrong place |
+| Feedback from the OUT jack | Full level into any load; the simulated phase margin with 10 nF of cable is still 67 degrees |
+| No clamps at the inputs | 100 kΩ limits the current to 0.12 mA at 12 V |
+| 6HP and one board | Jacks and knobs stand side by side, and the power header fits below them |
+| Shrouded power header | The board is wide enough, and a keyed cable then fits one way only |
+| Jacks left, knobs right | Hanging cables stay off the knobs |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panel without artwork | The panel design is planned separately, across several modules |
+
+## What changed from the original draft
+
+The function comes from the mixer in [zudo-osc-hole-field](https://github.com/Takazudo/zudo-osc-hole-field/tree/f0d2a768dd39ee04a81b7d758b6b84bf25c6390f), a paused design that was never built. The circuit is new.
+
+| | Original draft | This module |
+| --- | --- | --- |
+| Gain of a channel at full | 0.4 | 1.07. [R8 sets it](/docs/architecture/#change-the-gain-with-r8-only) |
+| Clipping | Hidden by the low gain, window at ±10 V | Shown at about 90 % of the real supply |
+| Lamps | One per channel for the level | One red lamp for clipping |
+| Op amps | Nine quads | One quad |
+| Other chips | Five protection switches, two comparators, a 5 V reference | One comparator |
+
+A gain of 1 passes a single signal at its own level. The price is that five loud signals at full overload the mixer, and the lamp shows it.

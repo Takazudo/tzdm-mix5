@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-wqp518ma-drawing",
+      "record_id": "rec-wqp518ma",
+      "document_title": "WENZHOU QINGPU ELECTRONICS CO., LTD drawing, model WQP-WQP518MA, type PHONE JACK",
+      "document_number": "WQP-WQP518MA",
+      "revision": "VER 1",
+      "document_date": "2019-08-02 (PDF creation date)",
+      "authoritative_url": "https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-18",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "PAGE 1 OF 1",
+      "locator": "Title block row MODEL NO WQP-WQP518MA; front, side and PCB LAYOUT (TOP VIEW) figures; SPECIFICATION list; parts table rows 1-5. Front view (left figure): sleeve terminal (1) leaves the body bottom, dimensioned 0.8 wide and 1.5 below the body. PCB LAYOUT (TOP VIEW) (right figure): callout rectangles drawn with the long side perpendicular to the pin row; no 'hole', 'slot' or 'terminal' wording.",
+      "evidence_extract": "Manufacturer-authored single-page drawing served by the LCSC datasheet host (no Qingpu-hosted copy found). Front 9 x (6 + 4.5) mm with bushing axis 6 from top, 4.5 from bottom; body depth 9; bushing 5.5 incl. 1.00 collar, thread dia 6, thread 4.5; terminals extend 3.5. PCB layout: pin 3 (tip) 0.5 x 1.5 at 4.92 from axis; pin 2 0.6 x 1.5 at 3.38 other side; pin 1 0.6 x 1.3 at 6.48. Rating DC 30 V 0.5 A; contact resistance <= 0.03 ohm; life 5000 cycles; tolerance +/-0.15. Re-fetched 2026-12-18: HTTP 200 application/pdf, 63304 bytes, same SHA-256. PDF producer 'Any DWG to PDF Converter', created 2019-08-02, modified 2023-11-06; vector, no extractable text. Title block TOLERANCE +/-0.15, ANGLES +/-1.5 deg, SCALE 3:1, VER 1; DESIGNER/CHECK/APPROVED blank. Front view: sleeve tab 0.8 wide, 1.5 below body bottom. Authority: the manufacturer's own drawing (Qingpu title block) served from a distributor (LCSC) host, hence MANUFACTURER_MIRROR, not primary. Corroborated, not upgraded, by src-wqp518ma-drawing-tayda.",
+      "retained_path": ".circuit-cache/sources/src-wqp518ma-drawing-lcsc/document.pdf"
+    },
+    {
+      "source_id": "src-wqp518ma-primary-unavailable",
+      "record_id": "rec-wqp518ma",
+      "document_title": "Qingpu-hosted WQP518MA drawing or datasheet",
+      "document_number": "not identified",
+      "revision": "not verified",
+      "document_date": "not verified",
+      "authoritative_url": "UNAVAILABLE: no Qingpu-hosted primary URL identified on 2026-12-20",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "availability": "SOURCE UNAVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not verified",
+      "locator": "Requested table: manufacturer-hosted drawing with nut, panel hole and terminal tolerances",
+      "evidence_extract": "No manufacturer-hosted copy was found; the mirror drawing remains lower-authority. No URL is invented. Second search 2026-12-20 (Takazudo/tzdm-ao#56): qingpu.com resolves only to a DNSPod ICP-block page, and searches return Tayda, Amplified Parts/Tubes and More, LCSC (C53058333, stock 0) and a made-in-china storefront; none is a manufacturer-hosted drawing."
+    },
+    {
+      "source_id": "src-wqp518ma-project",
+      "record_id": "rec-wqp518ma",
+      "document_title": "Mixer circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "a17cea0cbaae3f10b92c6b7f19301491697b8250",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-mix5/blob/a17cea0cbaae3f10b92c6b7f19301491697b8250/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "89dd9f8bcf435ce09fbc5abf32a539db9e4e8faec210f4073825a9b9294725c4",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

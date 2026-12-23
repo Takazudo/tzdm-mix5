@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-opa4197ipwr-manufacturer",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Manufacturer of the exact orderable.",
+      "locator": "src-opa4197ipwr-ds: title block, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-orderable-identity",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "OPA4197IPWR",
+        "package": "TSSOP (PW) 14",
+        "packing": "2000 LARGE T&R",
+        "status": "Active"
+      },
+      "unit": "NONE",
+      "conditions": "Exact orderable row; not stock.",
+      "locator": "Package option addendum table row OPA4197IPWR, physical PDF index 34, printed label none (addendum page)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-pinout",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "PROJECT_STATE",
+      "value": "OUT A 1; -IN A 2; +IN A 3; V+ 4; +IN B 5; -IN B 6; OUT B 7; OUT C 8; -IN C 9; +IN C 10; V- 11; +IN D 12; -IN D 13; OUT D 14",
+      "unit": "NONE",
+      "conditions": "PW (TSSOP) package column.",
+      "locator": "Pin Functions: OPA2197 and OPA4197 table, PW column, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-supply-absolute",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "dual_V": 20,
+        "single_V": 40
+      },
+      "unit": "V",
+      "conditions": "VS = (V+) - (V-); stress rating only.",
+      "locator": "Section 6.1 Absolute Maximum Ratings, Supply voltage row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-input-absolute",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "common_mode_min": "(V-) - 0.5 V",
+        "common_mode_max": "(V+) + 0.5 V",
+        "differential_max": "(V+) - (V-) + 0.2 V",
+        "input_current_mA": 10
+      },
+      "unit": "V and mA",
+      "conditions": "Signal input pins; stress rating.",
+      "locator": "Section 6.1 Absolute Maximum Ratings, Signal input pins rows, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-supply-recommended",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "dual_min_V": 2.25,
+        "dual_max_V": 18,
+        "single_min_V": 4.5,
+        "single_max_V": 36
+      },
+      "unit": "V",
+      "conditions": "TA -40..125 C.",
+      "locator": "Section 6.3 Recommended Operating Conditions, Supply voltage row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-offset-voltage",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "typ_uV": 25,
+        "max_uV": 100
+      },
+      "unit": "uV",
+      "conditions": "VS = +/-18 V, TA = 25 C, VCM = VS/2.",
+      "locator": "Section 6.7 table, OFFSET VOLTAGE VOS row, physical PDF index 6, printed 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-bias-current",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "max_25C_pA": 20,
+        "max_full_temp_PW_nA": 15
+      },
+      "unit": "pA / nA",
+      "conditions": "TA = 25 C and TA = -40..125 C; the 15 nA row is PW package only.",
+      "locator": "Section 6.7 table, INPUT BIAS CURRENT IB rows incl. PW package only subrow, physical PDF index 6, printed 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-common-mode-range",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "min": "(V-) - 0.1 V",
+        "max": "(V+) + 0.1 V"
+      },
+      "unit": "V",
+      "conditions": "VS = +/-4..+/-18 V; CMRR degrades for VCM above (V+) - 3 V.",
+      "locator": "Section 6.7 table, INPUT VOLTAGE VCM row, physical PDF index 6, printed 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-output-swing",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "no_load_mV": 25,
+        "rl_10k_mV": 125,
+        "rl_2k_mV": 500
+      },
+      "unit": "mV from either rail, max",
+      "conditions": "TA = 25 C, RLOAD to VS/2.",
+      "locator": "Section 6.7 (continued) table, OUTPUT VO rows, physical PDF index 7, printed 8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-quiescent-current",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 1.5,
+      "unit": "mA per amplifier (max, full temperature)",
+      "conditions": "IO = 0, TA = -40..125 C; 1.3 mA max at 25 C.",
+      "locator": "Section 6.7 (continued) table, POWER SUPPLY IQ rows, physical PDF index 7, printed 8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-thermal-pw",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "THERMAL_SOA",
+      "value": 92.6,
+      "unit": "C/W",
+      "conditions": "RthetaJA, PW (TSSOP) 14 pins, JEDEC board.",
+      "locator": "Section 6.6 Thermal Information: OPA4197 table, PW column RthetaJA row, physical PDF index 5, printed 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-package-land",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "body_mm": "4.3-4.5 x 4.9-5.1",
+        "height_max_mm": 1.2,
+        "lead_span_mm": "6.2-6.6",
+        "pitch_mm": 0.65,
+        "ti_land_pad_mm": "1.5 x 0.45",
+        "ti_land_row_dim_mm": 5.8,
+        "kicad_pad_mm": "1.475 x 0.4",
+        "kicad_row_centres_mm": 5.725
+      },
+      "unit": "mm",
+      "conditions": "TI PW0014A drawing 4220202/B; project footprint TSSOP-14_4.4x5mm_P0.65mm (KiCad IPC family land).",
+      "locator": "Package outline PW0014A and Example board layout figures, physical PDF index 52-53, printed label none (mechanical pages)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-lcsc-identity",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C2057327",
+        "manufacturer": "Texas Instruments",
+        "mpn": "OPA4197IPWR",
+        "variant": "listed model OPA4197IPWR, brand Texas Instruments, package TSSOP-14; JLCPCB library Extended; stock 332 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C2057327",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-application",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-project",
+      "class": "PROJECT_STATE",
+      "value": "U1. Section A inverts the sum of the clockwise ends, B adds the counter-clockwise ends and sets the gain, C drives OUT, D is parked as a follower on ground. Placed as tzdm-mix5-3u: U1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The levels, the DC error and the loops are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-procurement",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C2057327: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197ipwr-mechanical-fit",
+      "record_id": "rec-opa4197ipwr",
+      "source_id": "src-opa4197ipwr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

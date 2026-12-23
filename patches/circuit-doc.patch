@@ -1,0 +1,52 @@
+diff --git a/lib/core/render/integration.js b/lib/core/render/integration.js
+index b61960f5cef8c1d5fafbf208d7410198056a4a0f..7607202c32e4e601f4f277a6f14a2a2a9cfd9689 100644
+--- a/lib/core/render/integration.js
++++ b/lib/core/render/integration.js
+@@ -170,7 +170,7 @@ function indexRow(rule) {
+ function ruleSection(rule, index, options) {
+     const gloss = options.integrationDomainGloss[rule.domain];
+     const blocks = [
+-        heading(2, rule.ruleId),
++        heading(2, literal("Rule " + rule.ruleId)),
+         evidenceAnchor(rule.anchor),
+         ...(gloss === undefined
+             ? []
+@@ -267,7 +267,7 @@ function calculationBlocks(rule, index) {
+ }
+ function calculationBlock(calculation, index) {
+     const blocks = [
+-        heading(4, calculation.calculationId),
++        heading(4, literal("Calculation " + calculation.calculationId)),
+         evidenceAnchor(calculation.anchor),
+         paragraph(field("Expression", [code(calculation.expression)])),
+         paragraph(field("Result", [code(calculation.resultKey)])),
+diff --git a/lib/core/render/landing.js b/lib/core/render/landing.js
+index 52a5847cbce0a7c296034f1d938dd008058b4d48..4e6480775cd727be08dfde541cb8545a8879aca5 100644
+--- a/lib/core/render/landing.js
++++ b/lib/core/render/landing.js
+@@ -72,10 +72,10 @@ export function renderLanding(model, policy, options = DEFAULT_RENDER_OPTIONS) {
+         ]),
+         heading(2, literal("Raw agent resources")),
+         paragraph([
+-            text(literal("Every page in this section is projected from a stored evidence bundle and does " +
++            text(literal(options.agentResources ? "Every page in this section is projected from a stored evidence bundle and does " +
+                 "not restate it. The bundles are the source of truth: where the two disagree, " +
+                 "the bundle is right and the projected page is stale. Each record page links to " +
+-                "its own owning bundle; the whole published set starts here.")),
++                "its own owning bundle; the whole published set starts here." : "Owner bundles govern the generated catalog.")),
+         ]),
+         paragraph(options.agentResources
+             ? [routeLink(AGENT_RESOURCES_HUB_ROUTE, literal("Browse the raw agent resources"))]
+diff --git a/lib/scan/artifacts.js b/lib/scan/artifacts.js
+index a62a222132402b6f814f21e3e235ebe465fd6050..034c494422f2a0d78287eea2c0612b71ab2f7efe 100644
+--- a/lib/scan/artifacts.js
++++ b/lib/scan/artifacts.js
+@@ -521,7 +521,7 @@ function assertSearchIndex(targets, model, policy) {
+     }
+     const entries = JSON.parse(target.text);
+     const componentEntries = entries.filter((entry) => entry.url.includes(GENERATED_ROUTE_PREFIX));
+-    const missing = model.records.filter((record) => !componentEntries.some((entry) => entry.url.endsWith(`/records/${record.identity.slug}`)));
++    const missing = model.records.filter((record) => !componentEntries.some((entry) => entry.url.replace(/\/$/, "").endsWith(`/records/${record.identity.slug}`)));
+     if (missing.length > 0) {
+         fail("PUBLICATION_POLICY", `${missing.length} record(s) are not searchable`, {
+             missing: missing.map((record) => record.identity.slug).slice(0, REPORTED_LIMIT),

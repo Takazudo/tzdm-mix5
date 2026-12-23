@@ -1,0 +1,24 @@
+name: kicad
+on: pull_request
+permissions:
+  contents: read
+concurrency:
+  group: kicad-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  kicad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pinned KiCad and Python packages
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 3 -fsSL https://ppa.launchpadcontent.net/kicad/kicad-10.0-releases/ubuntu/pool/main/k/kicad/kicad_10.0.9~ubuntu24.04.1_amd64.deb -o kicad.deb
+          echo '7cc9ee35db38fdb92b33e02fa856b51450031520dd5a7c5efddb49aad2a09a8b  kicad.deb' | sha256sum -c -
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y ./kicad.deb
+          sudo /usr/bin/python3 -m pip install --break-system-packages numpy==2.5.3 trimesh==5.2.6
+      - run: bash verification/kicad.sh

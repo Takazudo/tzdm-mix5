@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "skill": "component-littelfuse-1206l016wr",
+  "records": [
+    {
+      "record_id": "rec-littelfuse-1206l016wr",
+      "line_id": "line-littelfuse-1206l016wr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "1206L016WR",
+      "manufacturer": "Littelfuse",
+      "lcsc": "C151161",
+      "package": "1206",
+      "source_ids": [
+        "src-littelfuse-1206l016wr-ds",
+        "src-littelfuse-1206l016wr-primary-unavailable",
+        "src-littelfuse-1206l016wr-jlcpcb",
+        "src-littelfuse-1206l016wr-project"
+      ],
+      "fact_ids": [
+        "fact-littelfuse-1206l016wr-manufacturer",
+        "fact-littelfuse-1206l016wr-exact-identity",
+        "fact-littelfuse-1206l016wr-current",
+        "fact-littelfuse-1206l016wr-limits",
+        "fact-littelfuse-1206l016wr-resistance",
+        "fact-littelfuse-1206l016wr-pinout",
+        "fact-littelfuse-1206l016wr-dimensions",
+        "fact-littelfuse-1206l016wr-lcsc-identity",
+        "fact-littelfuse-1206l016wr-application",
+        "fact-littelfuse-1206l016wr-procurement",
+        "fact-littelfuse-1206l016wr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-littelfuse-1206l016wr-trip"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "electrical limits",
+        "pinout",
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

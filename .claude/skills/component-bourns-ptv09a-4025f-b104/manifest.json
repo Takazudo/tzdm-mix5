@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "skill": "component-bourns-ptv09a-4025f-b104",
+  "records": [
+    {
+      "record_id": "rec-ptv09a-4025f-b104",
+      "line_id": "line-ptv09a-4025f-b104",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PTV09A-4025F-B104",
+      "manufacturer": "Bourns",
+      "lcsc": "C5830005",
+      "package": "9 mm potentiometer, rear mount, 25 mm flat shaft (THT)",
+      "source_ids": [
+        "src-ptv09a-4025f-b104-ds",
+        "src-ptv09a-4025f-b104-jlcpcb",
+        "src-ptv09a-4025f-b104-project"
+      ],
+      "fact_ids": [
+        "fact-ptv09a-4025f-b104-manufacturer",
+        "fact-ptv09a-4025f-b104-orderable-identity",
+        "fact-ptv09a-4025f-b104-ratings",
+        "fact-ptv09a-4025f-b104-pinout-rotation",
+        "fact-ptv09a-4025f-b104-shaft",
+        "fact-ptv09a-4025f-b104-pcb-layout",
+        "fact-ptv09a-4025f-b104-residual",
+        "fact-ptv09a-4025f-b104-lcsc-identity",
+        "fact-ptv09a-4025f-b104-application",
+        "fact-ptv09a-4025f-b104-procurement",
+        "fact-ptv09a-4025f-b104-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ptv09a-4025f-b104-centre"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

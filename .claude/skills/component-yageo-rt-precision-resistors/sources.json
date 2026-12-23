@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-rt0603brd0740kl-ds",
+      "record_id": "rec-rt0603brd0740kl",
+      "document_title": "YAGEO data sheet: Thin film chip resistors, high precision - high stability, RT series 0.01% to 1%, TCR 5 to 50",
+      "document_number": "RT series",
+      "revision": "Product specification V.17",
+      "document_date": "2026-02-12",
+      "authoritative_url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-19",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 4,
+      "printed_page_label": "5",
+      "locator": "Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "evidence_extract": "10-page PDF, %PDF- bytes. RT0603: 1/10 W, max working 75 V, max overload 150 V, -55 to +155 C; +/-25 ppm/C with +/-0.1% covers 1 Ohm-1 MOhm. Dimensions L 1.60 +/-0.10, W 0.80 +/-0.10, H 0.45 +/-0.10 mm. Life/endurance 70 C 1000 h rated voltage: dR +/-(0.5%+0.05 Ohm); short time overload 2.5x rated voltage or max overload, 5 s: dR +/-(0.5%+0.05 Ohm)."
+    },
+    {
+      "source_id": "src-rt0603brd0740kl-jlcpcb",
+      "record_id": "rec-rt0603brd0740kl",
+      "document_title": "JLCPCB part detail C861392",
+      "document_number": "C861392",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C861392",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C861392.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "68e9e71d889d1d498048223e9f2072c546e25ad89a04f38c39245a31d9273fee",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C861392, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"YAGEO\", \"componentCode\": \"C861392\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"RT0603BRD0740KL\", \"componentSpecificationEn\": \"0603\", \"stockCount\": 158308}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "2b729a848ae77a887fbc54d0c2115a73606e69597e6cb8218ed323c3f8697578",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-rt0603brd0740kl-project",
+      "record_id": "rec-rt0603brd0740kl",
+      "document_title": "Mixer circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "a17cea0cbaae3f10b92c6b7f19301491697b8250",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-mix5/blob/a17cea0cbaae3f10b92c6b7f19301491697b8250/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "89dd9f8bcf435ce09fbc5abf32a539db9e4e8faec210f4073825a9b9294725c4",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

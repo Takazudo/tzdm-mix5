@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "path": "favicon.svg",
+      "reason": "Site favicon; not component evidence or CAD."
+    }
+  ]
+}

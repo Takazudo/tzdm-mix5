@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-rt-precision-resistors",
+  "records": [
+    {
+      "record_id": "rec-rt0603brd0740kl",
+      "line_id": "line-rt0603brd0740kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RT0603BRD0740KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C861392",
+      "package": "0603",
+      "source_ids": [
+        "src-rt0603brd0740kl-ds",
+        "src-rt0603brd0740kl-jlcpcb",
+        "src-rt0603brd0740kl-project"
+      ],
+      "fact_ids": [
+        "fact-rt0603brd0740kl-manufacturer",
+        "fact-rt0603brd0740kl-orderable-identity",
+        "fact-rt0603brd0740kl-ratings",
+        "fact-rt0603brd0740kl-tolerance-tcr",
+        "fact-rt0603brd0740kl-stability",
+        "fact-rt0603brd0740kl-dimensions",
+        "fact-rt0603brd0740kl-resistance",
+        "fact-rt0603brd0740kl-lcsc-identity",
+        "fact-rt0603brd0740kl-application",
+        "fact-rt0603brd0740kl-procurement",
+        "fact-rt0603brd0740kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

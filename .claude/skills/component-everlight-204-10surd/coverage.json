@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-everlight-204-10surd-exact-orderable-identity",
+      "record_id": "rec-everlight-204-10surd",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: manufacturer, exact identity.",
+      "fact_ids": [
+        "fact-everlight-204-10surd-manufacturer",
+        "fact-everlight-204-10surd-exact-identity",
+        "fact-everlight-204-10surd-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-everlight-204-10surd-manufacturer",
+        "fact-everlight-204-10surd-exact-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-everlight-204-10surd-pinout",
+      "record_id": "rec-everlight-204-10surd",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: pinout.",
+      "fact_ids": [
+        "fact-everlight-204-10surd-pinout"
+      ],
+      "blocking_fact_ids": [
+        "fact-everlight-204-10surd-pinout"
+      ]
+    },
+    {
+      "coverage_id": "cov-everlight-204-10surd-electrical-limits",
+      "record_id": "rec-everlight-204-10surd",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: limits, electrical, low current.",
+      "fact_ids": [
+        "fact-everlight-204-10surd-limits",
+        "fact-everlight-204-10surd-electrical",
+        "fact-everlight-204-10surd-low-current"
+      ],
+      "blocking_fact_ids": [
+        "fact-everlight-204-10surd-limits",
+        "fact-everlight-204-10surd-electrical",
+        "fact-everlight-204-10surd-low-current"
+      ]
+    },
+    {
+      "coverage_id": "cov-everlight-204-10surd-package-and-land",
+      "record_id": "rec-everlight-204-10surd",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: dimensions, soldering.",
+      "fact_ids": [
+        "fact-everlight-204-10surd-dimensions",
+        "fact-everlight-204-10surd-soldering"
+      ],
+      "blocking_fact_ids": [
+        "fact-everlight-204-10surd-dimensions",
+        "fact-everlight-204-10surd-soldering"
+      ]
+    },
+    {
+      "coverage_id": "cov-everlight-204-10surd-project-operating-point",
+      "record_id": "rec-everlight-204-10surd",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-everlight-204-10surd-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-everlight-204-10surd-procurement",
+      "record_id": "rec-everlight-204-10surd",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-everlight-204-10surd-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-everlight-204-10surd-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-everlight-204-10surd-mechanical-fit",
+      "record_id": "rec-everlight-204-10surd",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-everlight-204-10surd-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-everlight-204-10surd-mechanical-fit"
+      ]
+    }
+  ]
+}

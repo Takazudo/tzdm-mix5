@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-lm393bipwr",
+  "records": [
+    {
+      "record_id": "rec-lm393bipwr",
+      "line_id": "line-lm393bipwr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "LM393BIPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2869777",
+      "package": "TSSOP-8 (PW)",
+      "source_ids": [
+        "src-lm393bipwr-ds",
+        "src-lm393bipwr-jlcpcb",
+        "src-lm393bipwr-project"
+      ],
+      "fact_ids": [
+        "fact-lm393bipwr-manufacturer",
+        "fact-lm393bipwr-orderable-identity",
+        "fact-lm393bipwr-pinout",
+        "fact-lm393bipwr-supply-absolute",
+        "fact-lm393bipwr-supply-recommended",
+        "fact-lm393bipwr-common-mode-range",
+        "fact-lm393bipwr-vol",
+        "fact-lm393bipwr-offset-bias",
+        "fact-lm393bipwr-quiescent",
+        "fact-lm393bipwr-package-land",
+        "fact-lm393bipwr-lcsc-identity",
+        "fact-lm393bipwr-application",
+        "fact-lm393bipwr-procurement",
+        "fact-lm393bipwr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-lm393bipwr-split-supply"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

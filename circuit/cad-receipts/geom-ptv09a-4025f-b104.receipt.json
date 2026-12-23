@@ -1,0 +1,140 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-ptv09a-4025f-b104",
+    "record_id": "rec-ptv09a-4025f-b104",
+    "manufacturer": "Bourns",
+    "mpn": "PTV09A-4025F-B104",
+    "package": "PTV09A-4020F",
+    "variant_notes": "Parametric geometry for fit checks and views; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-mix5.3dshapes/PTV09A-4020F.wrl"
+    ],
+    "formats": [
+      "wrl",
+      "features written into the assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down; h above the mounting face); WRL in KiCad 0.1 inch units",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: axis_to_bottom, front_feature_half, knob_d.",
+    "evidence": [
+      "Bourns PTV09 Series data sheet, rev 01/25: PTV09A-4 side and rear views, F-Type shaft table"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-ptv09a-4025f-b104-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
+      "hardware/shared/lib/tzdm-mix5.pretty/PTV09A-4020F.kicad_mod": "e72f27b0ed0298b76bd016abd8e709b35f65ce8bf83dd025761d4a45b93c12a4"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "body_w": {
+        "value": 10.0,
+        "status": "dimensioned",
+        "locator": "rear view, 10.0 body width"
+      },
+      "axis_to_top": {
+        "value": 5.5,
+        "status": "dimensioned",
+        "locator": "rear view, 5.5 shaft axis to body top"
+      },
+      "axis_to_bottom": {
+        "value": 5.5,
+        "status": "scaled",
+        "locator": "rear view line work, about 5.5 below the axis"
+      },
+      "housing_depth": {
+        "value": 6.8,
+        "status": "dimensioned",
+        "locator": "side view, 6.8 from the seating face to the housing front"
+      },
+      "front_feature": {
+        "value": 1.2,
+        "status": "dimensioned",
+        "locator": "side view, 1.2 lugs ahead of the housing front"
+      },
+      "front_feature_half": {
+        "value": 4.25,
+        "status": "scaled",
+        "locator": "side view line work, half height of the front plate"
+      },
+      "shaft_d": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "F-Type shaft 6.0 +0.0/-0.1"
+      },
+      "shaft_l": {
+        "value": 25.0,
+        "status": "dimensioned",
+        "locator": "F-Type table, L = 25 +/-0.5 from the seating face"
+      },
+      "terminal_len": {
+        "value": 3.8,
+        "status": "dimensioned",
+        "locator": "side view, 3.8 behind the seating face (tab tip; the terminals scale shorter)"
+      },
+      "knob_d": {
+        "value": 12.0,
+        "status": "trial",
+        "locator": "UNSOURCED, project trial"
+      }
+    },
+    "output_sha256": {
+      "PTV09A-4020F features (canonical JSON)": "2f90b514721c87934966048ca27d64d2224c8ec0ab39e19a1d2cf6f7eaf9c572",
+      "hardware/shared/lib/tzdm-mix5.3dshapes/PTV09A-4020F.wrl": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-mix5:PTV09A-4020F",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-mix5.3dshapes/PTV09A-4020F.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the face of the board that the body sits on"
+  },
+  "checks": {
+    "performed": [
+      "drawing dimensions against the parameters",
+      "pad positions against the footprint"
+    ],
+    "remaining_physical_checks": [
+      "front plate extent",
+      "knob fit on the 25 mm shaft"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

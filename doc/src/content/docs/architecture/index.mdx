@@ -1,0 +1,80 @@
+---
+title: "Architecture"
+description: "Circuit, nets, gain, clip lamp and supplies of the five-input mixer."
+sidebar_position: 1
+---
+
+## Two summing nodes serve all five knobs
+
+```mermaid
+flowchart LR
+  IN["IN n"] --> RI["100 kΩ"] --> W["Wiper of MIX n"]
+  W -- "clockwise end" --> SA(("SUM_A"))
+  W -- "counter-clockwise end" --> SB(("SUM_B"))
+  SA --> A["Amp A, inverts"] -- "40 kΩ, 22 pF" --> SB
+  SB --> B["Amp B, inverts"] --> S["SUM"]
+  S --> L["LEVEL"] --> C["Amp C"] --> O((OUT))
+  S --> W2["Window comparator"] --> LAMP["CLIP lamp"]
+```
+
+An input voltage becomes a current in its 100 kΩ resistor. The potentiometer divides this current between two nodes that the amplifiers hold at 0 V:
+
+- Current into `SUM_B` is inverted once. This is the **left** end of the knob.
+- Current into `SUM_A` is inverted by amplifier A, goes on to `SUM_B` and is inverted again. This is the **right** end.
+- In the middle both nodes get the same current, and the two paths cancel.
+
+So one amplifier pair serves all five inputs, and every channel has the same gain in both directions. The usual attenuverter needs one amplifier per channel.
+
+| Part | Value | Effect |
+| --- | --- | --- |
+| R1 to R5 | 100 kΩ 1 % | Input current; together with R8 the gain |
+| R6 and R7 | 40 kΩ 0.1 % | **Must be equal.** Their difference leaks through a centred knob |
+| C3 and C4 | 22 pF C0G | **Must be equal.** C4 makes up for the delay of amplifier A. Without it a centred channel leaks at −26 dB at 20 kHz |
+| R8, C5 | 107 kΩ 1 %, 22 pF | Gain 107 / 100 = 1.07 |
+| RV1 to RV5 | 100 kΩ linear | With 10 kΩ the worst DC at OUT would rise from about 3.5 to 23 mV |
+| R12, C6, R11 | 10 kΩ, 1 nF, 1 kΩ | Amplifier C measures at the jack, so its 1 kΩ short protection does not lower the level |
+
+The fourth amplifier of the OPA4197 is unused and parked on ground.
+
+### Change the gain with R8 only
+
+The full gain of a channel is R8 / 100 kΩ. 43 kΩ gives the 0.4 of the original draft, 215 kΩ gives 2. Leave R6 and R7 alone: they keep amplifier A below its clipping point with five ±5 V inputs. The DC and noise at OUT rise with R8.
+
+## The clip lamp follows the real supply
+
+Half of `SUM` is compared with 0.45 of VCC and 0.45 of VEE. The lamp therefore lights at about 90 % of the supply, whatever the case delivers. Both comparator outputs pull the lamp to VEE, and its current of about 2.6 mA flows from rail to rail. No lamp current reaches the ground of the signals.
+
+## Nets
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `IN1` to `IN5` | tip and R1 to R5 | The switch contact is on ground, so an open input is silent |
+| `WIPER1` to `WIPER5` | R1 to R5, wiper of RV1 to RV5 | |
+| `SUM_A` | RV1 to RV5 pin 3, U1.2, R6, C3 | Virtual ground, clockwise ends |
+| `SUM_B` | RV1 to RV5 pin 1, U1.6, R7, C4, R8, C5 | Virtual ground, counter-clockwise ends |
+| `SUM_A_OUT` | U1.1, R6, C3, R7, C4 | |
+| `SUM` | U1.7, R8, C5, RV6 pin 3, R13 | The sum, before LEVEL |
+| `LEVEL`, `LEVEL_IN` | RV6 wiper, R9, R10; R10, U1.10 | 1 MΩ holds 0 V if the wiper opens |
+| `DRIVE`, `SENSE_OUT`, `OUT` | U1.8, U1.9, tip of J6 | With R11, R12, C6 |
+| `CLIP`, `CLIP_HI`, `CLIP_LO` | U2 inputs | SUM / 2 and the two thresholds |
+| `LAMP_K`, `LAMP_A` | U2.1, U2.7, cathode of D3; R19, anode of D3 | |
+| `VCC`, `VEE` | U1.4, U2.8; U1.11, U2.4 | Rails behind the diodes and fuses |
+| `GND` | Sleeves, P1.3 to P1.8, housings of the potentiometers | One ground |
+
+The switch contact of OUT is not connected. `hardware/shared/gen/spec.py` is the complete list.
+
+## Power entry
+
+```mermaid
+flowchart LR
+  P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+```
+
+| Current per rail | |
+| --- | --- |
+| Idle, simulated | 4.5 mA |
+| Lamp on, simulated | 7.6 mA |
+| Data sheet maxima, lamp on and OUT shorted at full voltage | 22 mA |
+
+The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. The diodes block a reversed power cable.

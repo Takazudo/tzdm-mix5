@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ss14-e3-61t",
+      "record_id": "rec-ss14-e3-61t",
+      "aliases": {
+        "mpn": [
+          "SS14-E3/61T"
+        ],
+        "lcsc": [
+          "C47460"
+        ],
+        "manufacturer": [
+          "Vishay"
+        ],
+        "function": [
+          "rail reverse-polarity Schottky"
+        ]
+      },
+      "positive": [
+        "check SS14-E3/61T pinout",
+        "review the rail reverse-polarity Schottky SS14-E3/61T",
+        "audit C47460"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

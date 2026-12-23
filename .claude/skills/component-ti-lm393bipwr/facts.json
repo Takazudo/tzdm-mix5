@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-lm393bipwr-manufacturer",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-lm393bipwr-ds title block, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-orderable-identity",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "LM393BIPWR",
+        "package": "TSSOP (PW) 8",
+        "packing": "2000 LARGE T&R",
+        "status": "Active"
+      },
+      "unit": "NONE",
+      "conditions": "Exact orderable row.",
+      "locator": "Package option addendum row LM393BIPWR, physical PDF index 26",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-pinout",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "PROJECT_STATE",
+      "value": "1OUT 1; 1IN- 2; 1IN+ 3; GND 4; 2IN+ 5; 2IN- 6; 2OUT 7; VCC 8",
+      "unit": "NONE",
+      "conditions": "PW shares the SOIC/VSSOP column.",
+      "locator": "Table 4-1 Pin Functions, physical PDF index 2, printed 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-supply-absolute",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": 38,
+      "unit": "V",
+      "conditions": "B versions; VCC to GND pin; also VID +/-38 V, VI -0.3..38 V, IO 25 mA (B versions).",
+      "locator": "Section 5.1 Absolute Maximum Ratings, B Versions Only rows, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-supply-recommended",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": 36,
+      "unit": "V (max span)",
+      "conditions": "\"B\" version devices: VS 2..36 V; input voltage range -0.1 V..(V+) - 2.0 V.",
+      "locator": "Section 5.2 Recommended Operating Conditions rows, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-common-mode-range",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "min": "(V-)",
+        "max_25C": "(V+) - 1.5 V",
+        "max_-40_85C": "(V+) - 2.0 V"
+      },
+      "unit": "V",
+      "conditions": "VS = 3..36 V; one input may go to VCC with a correct output.",
+      "locator": "Section 5.5 Electrical Characteristics LM393B, VCM row and note 1, physical PDF index 5, printed 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-vol",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "typ_mV": 110,
+        "max_25C_mV": 400,
+        "max_-40_85C_mV": 550
+      },
+      "unit": "mV",
+      "conditions": "ISINK <= 4 mA, VID = -1 V; swing from (V-).",
+      "locator": "Section 5.5 table, VOL rows, physical PDF index 5, printed 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-offset-bias",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "vio_max_mV": 2.5,
+        "ib_max_nA": -25,
+        "ioh_lkg_max_nA_36V": 50
+      },
+      "unit": "mV / nA",
+      "conditions": "VS = 5..36 V, TA = 25 C (PW uses the non-DGK row).",
+      "locator": "Section 5.5 table, VIO, IB and IOH-LKG rows, physical PDF index 5, printed 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-quiescent",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 0.8,
+      "unit": "mA (both comparators, max)",
+      "conditions": "VS = 36 V, no load, TA = -40..85 C.",
+      "locator": "Section 5.5 table, IQ row, physical PDF index 5, printed 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-package-land",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pitch_mm": 0.65,
+        "body_mm": "3.0 x 4.4 nominal",
+        "project_footprint": "KiCad 10.0.9 TSSOP-8_4.4x3mm_P0.65mm, pads 1.475 x 0.4 at +/-2.8625"
+      },
+      "unit": "mm",
+      "conditions": "PW0008A drawing; project land is KiCad stock IPC family.",
+      "locator": "Package outline PW0008A figures, physical PDF index 49-51",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-lcsc-identity",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C2869777",
+        "manufacturer": "Texas Instruments",
+        "mpn": "LM393BIPWR",
+        "variant": "listed model LM393BIPWR, brand Texas Instruments, package TSSOP-8; JLCPCB library Extended; stock 2339 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C2869777",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-application",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-project",
+      "class": "PROJECT_STATE",
+      "value": "U2 watches SUM / 2 against 0.45 of each supply rail; both open-collector outputs pull the lamp to the -12 V rail. Placed as tzdm-mix5-3u: U2.",
+      "unit": "NONE",
+      "conditions": "Design choice. The levels, the DC error and the loops are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-procurement",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C2869777: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm393bipwr-mechanical-fit",
+      "record_id": "rec-lm393bipwr",
+      "source_id": "src-lm393bipwr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

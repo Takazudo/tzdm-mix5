@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-lm393bipwr",
+      "record_id": "rec-lm393bipwr",
+      "symbol": "LM393BIPWR",
+      "footprint": "TSSOP-8_4.4x3mm_P0.65mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1OUT",
+          "footprint_pad": "1",
+          "function": "comparator 1 open-collector output",
+          "net": "U2: LAMP_K"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "1IN-",
+          "footprint_pad": "2",
+          "function": "comparator 1 inverting input",
+          "net": "U2: CLIP"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "1IN+",
+          "footprint_pad": "3",
+          "function": "comparator 1 non-inverting input",
+          "net": "U2: CLIP_HI"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "GND",
+          "footprint_pad": "4",
+          "function": "GND (most negative supply)",
+          "net": "U2: VEE"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "2IN+",
+          "footprint_pad": "5",
+          "function": "comparator 2 non-inverting input",
+          "net": "U2: CLIP"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "2IN-",
+          "footprint_pad": "6",
+          "function": "comparator 2 inverting input",
+          "net": "U2: CLIP_LO"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "2OUT",
+          "footprint_pad": "7",
+          "function": "comparator 2 open-collector output",
+          "net": "U2: LAMP_K"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "VCC",
+          "footprint_pad": "8",
+          "function": "positive supply",
+          "net": "U2: VCC"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

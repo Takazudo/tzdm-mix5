@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-idc2-54-01-05pzs-exact-orderable-identity",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: manufacturer, exact identity.",
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-manufacturer",
+        "fact-idc2-54-01-05pzs-exact-identity",
+        "fact-idc2-54-01-05pzs-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-idc2-54-01-05pzs-manufacturer",
+        "fact-idc2-54-01-05pzs-exact-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-idc2-54-01-05pzs-electrical-limits",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: ratings, cable.",
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-ratings",
+        "fact-idc2-54-01-05pzs-cable"
+      ],
+      "blocking_fact_ids": [
+        "fact-idc2-54-01-05pzs-ratings",
+        "fact-idc2-54-01-05pzs-cable"
+      ]
+    },
+    {
+      "coverage_id": "cov-idc2-54-01-05pzs-package-and-land",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: body, land.",
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-body",
+        "fact-idc2-54-01-05pzs-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-idc2-54-01-05pzs-body",
+        "fact-idc2-54-01-05pzs-land"
+      ]
+    },
+    {
+      "coverage_id": "cov-idc2-54-01-05pzs-pinout",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: pinout.",
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-pinout"
+      ],
+      "blocking_fact_ids": [
+        "fact-idc2-54-01-05pzs-pinout"
+      ]
+    },
+    {
+      "coverage_id": "cov-idc2-54-01-05pzs-project-operating-point",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-idc2-54-01-05pzs-procurement",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-idc2-54-01-05pzs-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-idc2-54-01-05pzs-mechanical-fit",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-idc2-54-01-05pzs-mechanical-fit"
+      ]
+    }
+  ]
+}

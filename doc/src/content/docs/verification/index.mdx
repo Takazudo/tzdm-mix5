@@ -1,0 +1,55 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and the physical checks that have not been run."
+sidebar_position: 1
+---
+
+All results are checks on committed files and simulations. There are no bench measurements and no fit results.
+
+## The circuit meets all nine simulation limits
+
+`python3 hardware/shared/sim/run.py` finds the worst knob positions and tolerances with a linear model of the circuit and then runs them in ngspice 42 with the TI op amp model:
+
+| Check | Limit | Result |
+| --- | --- | --- |
+| Gain of a channel at both ends, over tolerances | 1.00 to 1.10 | 1.002 to 1.093 right, 1.004 to 1.091 left, inverted |
+| Five ±5 V inputs at a bus of ±11.4 V | amplifier A stays linear | yes; it needs 10.0 V at most |
+| Leak of a centred knob, worst case | −60 dB at 1 kHz, −40 dB at 20 kHz | −66.4 dB, −40.8 dB |
+| Response at 20 kHz | within 1 dB | −0.45 dB |
+| DC at OUT, worst knobs, 25 °C | 5 mV or less | 3.5 mV |
+| Noise at OUT, knobs centred | 100 µV RMS or less | 34 µV |
+| Loop phase margin, 0 to 10 nF at the jack | 45 degrees or more | 63 degrees |
+| Clip lamp at a bus of ±11.4 to ±12.6 V | 85 to 95 % of the supply | 88.6 to 92.5 %, and the sum is still linear |
+| OUT shorted; ±12 V on all inputs, module on or off | parts inside their ratings | 138 mW in the 0.25 W resistor; 0.51 mA into the inputs together |
+
+- **The leak at 20 kHz has only 0.8 dB of margin** with every tolerance and 0.05 pF of stray capacitance against it. With exact parts it is −46.7 dB.
+- The noise is calculated from resistor values and typical op amp data, because the noise sources of the TI model stop ngspice from starting.
+- An unpowered op amp has no model. The limit there comes from the 100 kΩ resistors alone.
+- The comparator is a simple switch, and the lamp and diodes are fits to their data sheets.
+
+What the simulation does not cover: contact noise of the potentiometers, hum picked up by the summing nodes, how bright the lamp looks, and temperatures other than 25 °C.
+
+TI does not allow its model to be redistributed. The script downloads it and checks its hash, and `--check` confirms offline that the recorded results belong to the current circuit.
+
+## The schematic passes its checks
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding |
+| Netlist | Every signal path is traced from the jacks by data sheet pin numbers: direction of each knob, equal parts at both summing nodes, lamp before LEVEL, comparator polarity, feedback side, supplies |
+| Board tools | A trial board: parity, stable output, parts on the right side, conflicts reported |
+
+37 deliberately broken copies, such as a reversed potentiometer, swapped comparator inputs or a missing 22 pF capacitor, must be rejected.
+
+`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+
+## Physical checks: NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| Gain, DC, noise, hum, leak, contact noise, lamp brightness, supply current | No board exists |
+| Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Board, panel, knob, lamp and power cable fit | No board exists |

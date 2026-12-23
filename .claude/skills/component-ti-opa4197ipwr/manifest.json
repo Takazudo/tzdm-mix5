@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-opa4197ipwr",
+  "records": [
+    {
+      "record_id": "rec-opa4197ipwr",
+      "line_id": "line-opa4197ipwr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "OPA4197IPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2057327",
+      "package": "TSSOP-14 (PW)",
+      "source_ids": [
+        "src-opa4197ipwr-ds",
+        "src-opa4197ipwr-jlcpcb",
+        "src-opa4197ipwr-project"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-manufacturer",
+        "fact-opa4197ipwr-orderable-identity",
+        "fact-opa4197ipwr-pinout",
+        "fact-opa4197ipwr-supply-absolute",
+        "fact-opa4197ipwr-input-absolute",
+        "fact-opa4197ipwr-supply-recommended",
+        "fact-opa4197ipwr-offset-voltage",
+        "fact-opa4197ipwr-bias-current",
+        "fact-opa4197ipwr-common-mode-range",
+        "fact-opa4197ipwr-output-swing",
+        "fact-opa4197ipwr-quiescent-current",
+        "fact-opa4197ipwr-thermal-pw",
+        "fact-opa4197ipwr-package-land",
+        "fact-opa4197ipwr-lcsc-identity",
+        "fact-opa4197ipwr-application",
+        "fact-opa4197ipwr-procurement",
+        "fact-opa4197ipwr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-opa4197ipwr-capacitive-load",
+        "int-opa4197ipwr-offset"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

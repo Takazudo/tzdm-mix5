@@ -1,0 +1,130 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-everlight-204-10surd",
+    "record_id": "rec-everlight-204-10surd",
+    "manufacturer": "Everlight",
+    "mpn": "204-10SURD/S530-A3",
+    "package": "LED_D3.0mm_Everlight_204-10SURD",
+    "variant_notes": "Parametric geometry for fit checks and views; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-mix5.3dshapes/LED_D3.0mm_Everlight_204-10SURD.wrl"
+    ],
+    "formats": [
+      "wrl",
+      "features written into the assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down; h above the mounting face); WRL in KiCad 0.1 inch units",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: seat, terminal_len.",
+    "evidence": [
+      "Everlight data sheet 204-10SURD/S530-A3, DLE-0002912 Rev. 5: Package Dimensions, page 4 (tolerance +/-0.25)"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-everlight-204-10surd-ds": "a0d1c9306934e79cb49eb48cb9a85d0a4dad21aad1f55342c24c7a4812391d34",
+      "hardware/shared/lib/tzdm-mix5.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod": "1b0521c25013ce91a9a29d6e33d0d6e989ab2aa2114b0a4ed6c43fd5be4be001"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "lens_d": {
+        "value": 3.0,
+        "status": "dimensioned",
+        "locator": "lens dia 3.0 +/-0.2"
+      },
+      "flange_d": {
+        "value": 4.0,
+        "status": "dimensioned",
+        "locator": "flange dia 4.0 +/-0.3"
+      },
+      "flange_h": {
+        "value": 1.0,
+        "status": "dimensioned",
+        "locator": "flange 1.0 +/-0.2 thick"
+      },
+      "height": {
+        "value": 5.2,
+        "status": "dimensioned",
+        "locator": "lens tip 5.2 +/-0.3 from the flange underside"
+      },
+      "lead": {
+        "value": 0.5,
+        "status": "dimensioned",
+        "locator": "leads 0.5"
+      },
+      "pitch": {
+        "value": 2.54,
+        "status": "dimensioned",
+        "locator": "lead pitch 2.54"
+      },
+      "seat": {
+        "value": 8.0,
+        "status": "trial",
+        "locator": "project choice: the flange front touches the panel rear, 9.0 in front of the board"
+      },
+      "terminal_len": {
+        "value": 3.5,
+        "status": "trial",
+        "locator": "project choice: leads cut after soldering; the shorter lead is 14.5 long"
+      }
+    },
+    "output_sha256": {
+      "LED_D3.0mm_Everlight_204-10SURD features (canonical JSON)": "3be89ba800bdab5c523737f4e89aa185e0787a87887a06802a6ad5eed7cee6cc",
+      "hardware/shared/lib/tzdm-mix5.3dshapes/LED_D3.0mm_Everlight_204-10SURD.wrl": "0de9f596a1cdbac1e7b83c682cbbeba8e3f05b7f654dbfde64634a94fcc15fdd"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-mix5:LED_D3.0mm_Everlight_204-10SURD",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-mix5.3dshapes/LED_D3.0mm_Everlight_204-10SURD.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the face of the board that the body sits on"
+  },
+  "checks": {
+    "performed": [
+      "drawing dimensions against the parameters",
+      "pad positions against the footprint"
+    ],
+    "remaining_physical_checks": [
+      "lens in its panel hole",
+      "height of the hand-soldered lamp"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

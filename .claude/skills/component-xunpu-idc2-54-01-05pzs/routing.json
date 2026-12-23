@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-idc2-54-01-05pzs",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "aliases": {
+        "mpn": [
+          "IDC2.54-01-05PZS"
+        ],
+        "lcsc": [
+          "C7501626"
+        ],
+        "manufacturer": [
+          "XUNPU"
+        ],
+        "function": [
+          "shrouded Eurorack 10-pin power header"
+        ]
+      },
+      "positive": [
+        "check IDC2.54-01-05PZS pinout",
+        "review the shrouded Eurorack 10-pin power header IDC2.54-01-05PZS",
+        "audit C7501626"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

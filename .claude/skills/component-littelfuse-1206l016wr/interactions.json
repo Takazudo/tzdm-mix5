@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-littelfuse-1206l016wr-trip",
+      "record_ids": [
+        "rec-littelfuse-1206l016wr"
+      ],
+      "fact_ids": [
+        "fact-littelfuse-1206l016wr-current"
+      ],
+      "conditions": "Hold current 160 mA at 20 C, 120 mA at 50 C. The supply current budget is in hardware/shared/sim/results.json.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
