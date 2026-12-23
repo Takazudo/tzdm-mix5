@@ -11,6 +11,7 @@ python3 verification/bom_pages.py --check
 python3 verification/bom_pages.py --self-test
 pnpm circuit:doctor
 pnpm circuit:check
+node circuit/checks/central-parts.mjs
 pnpm circuit:generate
 pnpm check
 pnpm build

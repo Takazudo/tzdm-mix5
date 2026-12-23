@@ -13,7 +13,7 @@ function fitFrame() {
   if (!embedded) return;
   try {
     const frame = window.frameElement;
-    if (frame) frame.style.height = Math.ceil(document.documentElement.scrollHeight) + 'px';
+    if (frame) frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 'px';
   } catch { /* cross-origin parent: keep the authored height */ }
 }
 
