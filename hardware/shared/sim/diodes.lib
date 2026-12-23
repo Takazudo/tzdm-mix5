@@ -1,0 +1,4 @@
+* Data-sheet-fitted substitute, not a vendor SPICE model. Copied from Takazudo/tzdm-ao@ba6106f
+* hardware/shared/sim/models/fitted-diodes.lib, where fit.py and its README give the fit.
+* SS14: Vishay SS12-SS16 data sheet Fig. 3, typical readings.
+.model D_SS14_TYP D (IS=3.1177e-07 N=1.00 RS=0.07 EG=0.69 XTI=2 CJO=200p M=0.5 TT=10n BV=40 IBV=0.2m)

@@ -1,0 +1,130 @@
+{
+  "circuit_sha256": "9fcc6a59b0e6c4c7063664846eebbef54b3d8b0f8c3d298af616ac67d8c67c25",
+  "ngspice": "42",
+  "model": {
+    "part": "OPA4197IPWR (the model covers OPAx197)",
+    "title": "TI OPAx197 PSpice Model (Rev. D), Final 1.3",
+    "url": "https://www.ti.com/lit/zip/SBOMA34",
+    "zip_sha256": "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5",
+    "file": "OPAx197.LIB",
+    "file_sha256": "fc5b020e63346e511bd808bf41c856b0150b000bcf8a41fe00eeececb1f422a5"
+  },
+  "model_note": "The noise generators inside the op amp model are removed for convergence. The LM393B is a switch, the LED and the Schottky diodes are data-sheet fits. 25 C, typical op amp except the offset.",
+  "gates": {
+    "Gain of each channel, fully right and fully left, LEVEL full": {
+      "limit": "1.00 to 1.10 with the right sign, over part tolerances and 1 % end resistance",
+      "result": "right +1.002 to +1.093, left -1.004 to -1.091",
+      "status": "PASS",
+      "nominal": "+1.070 and -1.070 on every channel",
+      "note": "The corners of all parts together, found with the linear model and run with the TI model."
+    },
+    "Amplifier A with five +/-5 V inputs, 11.4 V bus": {
+      "limit": "stays linear for every sign and knob end",
+      "result": "highest output 7.82 V, inverting input within 0.02 mV of 0 V",
+      "status": "PASS",
+      "note": "Every knob end and sign was ranked with the linear model; the largest cases ran with the TI model."
+    },
+    "Channel at its electrical centre, the others centred": {
+      "limit": "-60 dB or less at 1 kHz, -40 dB or less at 20 kHz, with 5 % capacitors and 0.05 pF of stray capacitance",
+      "result": "-66.4 dB at 1 kHz, -40.8 dB at 20 kHz",
+      "status": "PASS",
+      "worst": "C3 +5 %, C4 -5 %, stray to SUM_B",
+      "nominal": "-46.7 dB at 20 kHz"
+    },
+    "Response at 20 kHz, one channel at full": {
+      "limit": "within 1 dB of 1 kHz",
+      "result": "-0.45 dB",
+      "status": "PASS"
+    },
+    "DC at OUT, inputs grounded, any knob position, 25 C": {
+      "limit": "5 mV or less",
+      "result": "3.51 mV",
+      "status": "PASS",
+      "worst": "knobs at 1, 1, 1, 1, 1 (0 left, 1 right), all offsets at 100 uV and adding up"
+    },
+    "Noise at OUT, 20 Hz to 20 kHz, knobs centred": {
+      "limit": "100 uV RMS or less",
+      "result": "34 uV",
+      "status": "PASS",
+      "basis": "Linear model: resistor noise and the typical noise of the op amp. ngspice does not run it, because the noise sources of the TI model are removed.",
+      "other_positions": "37 uV with all knobs right, 37 uV left"
+    },
+    "Loop phase margin of amplifiers A, B and C": {
+      "limit": "45 degrees or more; knobs left, centred and right, 5 and 60 pF on the summing nodes, 0 to 10 nF at the jack",
+      "result": "A 75, B 85, C 63 degrees",
+      "status": "PASS",
+      "worst": "A: left, 5 pF, crossover 6.17 MHz; B: right, 5 pF, crossover 3.89 MHz; C: left, 0 nF, crossover 8.51 MHz"
+    },
+    "Clip lamp, both polarities, 11.4 to 12.6 V bus": {
+      "limit": "lights at 85 to 95 % of the op amp supply, before SUM flattens",
+      "result": "88.6 to 92.5 % of the supply",
+      "status": "PASS",
+      "nominal": "11.4 V +90.5 %, 11.4 V -90.5 %, 12.0 V +90.5 %, 12.0 V -90.5 %, 12.6 V +90.6 %, 12.6 V -90.6 %",
+      "linear": "SUM is within 0.37 % of its ideal value when the lamp lights",
+      "lamp_current": "2.5 to 2.8 mA"
+    },
+    "OUT shorted to GND; +/-12 V on all inputs, module off and on": {
+      "limit": "parts inside their ratings: 1 k 0.25 W, 100 k 0.1 W, op amp inputs 10 mA",
+      "result": "1 k 138 mW; inputs 0.10 mA each, 0.51 mA together",
+      "status": "PASS",
+      "note": "An unpowered op amp has no model. The 100 k resistors bound the current into every summing node."
+    }
+  },
+  "report": {
+    "linear model": {
+      "gain over tolerances": {
+        "left": [
+          1.0045,
+          1.0916
+        ],
+        "right": [
+          1.0025,
+          1.0938
+        ]
+      },
+      "gain at knob positions 0, 1/4, 1/2, 3/4 and 1": [
+        -1.07,
+        -0.451,
+        0.0,
+        0.451,
+        1.07
+      ],
+      "highest output of amplifier A with five 5 V inputs (V)": 10.0
+    },
+    "phase margin (degrees)": {
+      "A / left / 5 pF": 75.0,
+      "B / left / 5 pF": 86.8,
+      "A / left / 60 pF": 79.7,
+      "B / left / 60 pF": 88.8,
+      "C / left / 0 nF": 63.1,
+      "C / left / 1 nF": 67.4,
+      "C / left / 10 nF": 66.9,
+      "A / centre / 5 pF": 75.6,
+      "B / centre / 5 pF": 84.8,
+      "A / centre / 60 pF": 80.3,
+      "B / centre / 60 pF": 86.9,
+      "C / centre / 0 nF": 68.1,
+      "C / centre / 1 nF": 72.6,
+      "C / centre / 10 nF": 72.6,
+      "A / right / 5 pF": 77.1,
+      "B / right / 5 pF": 84.6,
+      "A / right / 60 pF": 81.8,
+      "B / right / 60 pF": 86.7,
+      "C / right / 0 nF": 63.1,
+      "C / right / 1 nF": 67.5,
+      "C / right / 10 nF": 67.0
+    },
+    "supply current at 12 V (mA)": {
+      "idle": {
+        "+12 V": 4.5,
+        "-12 V": 4.5
+      },
+      "lamp on": {
+        "+12 V": 7.6,
+        "-12 V": 7.5
+      },
+      "budget: data sheet maxima, lamp on, OUT shorted at the rail": 21.9
+    },
+    "lamp resistor (mW)": 63
+  }
+}
