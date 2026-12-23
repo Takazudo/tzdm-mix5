@@ -65,9 +65,9 @@ def check(root=Path('doc/dist'), public=Path('doc/public')):
     for name, data in published.items():
         if name.endswith('.glb') and hashlib.sha256(data).hexdigest() != models.get(name):
             sys.exit(f'Public model {name} differs from circuit/publication/viewers.json')
-        if match := re.fullmatch(r'img/([\w-]+)/layout\.svg', name):
-            variant = match[1]
-            source = Path(f'hardware/{variant}/cad/drawings/{variant}-assembly.svg')
+        if match := re.fullmatch(r'img/([\w-]+)/(layout|panel)\.svg', name):
+            variant, kind = match.groups()
+            source = Path(f'hardware/{variant}/cad/drawings', 'panel-front.svg' if kind == 'panel' else f'{variant}-assembly.svg')
             if not source.exists() or source.read_bytes() != data:
                 sys.exit(f'Public asset {name} differs from {source}')
     missing = FIXED | routes() | set(published)

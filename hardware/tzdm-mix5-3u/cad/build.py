@@ -13,13 +13,15 @@ import sys
 
 sys.dont_write_bytecode = True
 CAD = Path(__file__).resolve().parent
-sys.path[:0] = [str(CAD), str(CAD.parents[1] / 'shared/gen')]
+sys.path[:0] = [str(CAD), str(CAD.parents[1] / 'shared/gen'), str(CAD.parents[1] / 'shared/panel')]
 import pcbnew  # noqa: E402
 
 import board_tools as T  # noqa: E402
 import exports as X  # noqa: E402
 import layout as L  # noqa: E402
 import model_geometry as G  # noqa: E402
+import panel_art as A  # noqa: E402
+from panel import PANEL as FACE  # noqa: E402
 
 PCB, PANEL = CAD / f'{L.VARIANT}.kicad_pcb', CAD / f'{L.VARIANT}-panel.kicad_pcb'
 LAYERS = {L.F: pcbnew.F_Cu, L.B: pcbnew.B_Cu}
@@ -69,6 +71,8 @@ def silk(board):
 
 
 def draw_panel():
+    if faults := A.check(FACE):
+        raise SystemExit('FAIL panel print: ' + '; '.join(faults))
     panel = T.new_board(L.PANEL_T, f'{L.VARIANT} panel', L.REVISION)
     T.outline(panel, 0, 0, L.PANEL_W, L.PANEL_H)
     for ref, (x, y, _) in L.JACKS.items():
@@ -78,7 +82,8 @@ def draw_panel():
     for ref, (x, y, _) in L.LAMP.items():
         T.npth(panel, f'B{ref}', x, y, L.LAMP_BORE_D, ref)
     for ref, (x, y) in L.FIX.items():
-        T.npth(panel, ref, x, y, L.FIX_D, 'M3')
+        A.slot_on(panel, ref, x, y, L.FIX_L, L.FIX_D)
+    A.print_on(panel, FACE)
     return panel
 
 
@@ -103,8 +108,9 @@ def export() -> None:
     X.assembly_drawing(PCB, drawings / f'{L.VARIANT}-assembly.svg', L.VARIANT)
     X.layer_svg(PCB, drawings / 'board-front-copper.svg', 'F.Cu,Edge.Cuts')
     X.layer_svg(PCB, drawings / 'board-rear-copper.svg', 'B.Cu,Edge.Cuts', mirror=True)
-    X.layer_svg(PANEL, drawings / 'panel-front.svg', 'F.Cu,F.Mask,Edge.Cuts')
-    G.write_glb(PCB, PANEL, CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(PCB), L.BOARD_T, L.PANEL_T)
+    (drawings / 'panel-front.svg').write_text(A.svg(FACE))
+    G.write_glb(PCB, A.meshes(FACE, L.BOARD_T + G.FRONT_Z), CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(PCB), L.BOARD_T, L.PANEL_T,
+                nuts=A.nut_colours(FACE))
 
 
 def main() -> None:

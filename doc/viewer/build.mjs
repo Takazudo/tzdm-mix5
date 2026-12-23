@@ -20,6 +20,7 @@ const model = (id) => `${cad(id)}/assembly/${id}-assembly.glb`;
 const published = (id) => `viewer/${id}/${id}-assembly.glb`;
 const sources = (id) => [`${cad(id)}/${id}.kicad_pcb`, `${cad(id)}/${id}-panel.kicad_pcb`, 'hardware/shared/gen/model_geometry.py'];
 const drawing = (id) => `/img/${id}/layout.svg`;
+const panel = (id) => `/img/${id}/panel.svg`;
 
 function glbJson(bytes) {
   if (bytes.length < 20 || bytes.readUInt32LE(0) !== 0x46546c67 || bytes.readUInt32LE(4) !== 2) throw new Error('not a glTF 2.0 binary');
@@ -34,6 +35,9 @@ function layerOf(material) {
   const [r, g, b] = material.pbrMetallicRoughness?.baseColorFactor ?? [1, 1, 1, 1];
   const near = (c) => Math.abs(r - c[0]) < 0.03 && Math.abs(g - c[1]) < 0.03 && Math.abs(b - c[2]) < 0.03;
   if (material.alphaMode === 'BLEND' && Math.max(r, g, b) < 0.3) return 'mask';
+  // The panel is no circuit board: colours of hardware/shared/panel/panel_art.py
+  if (near([0.012, 0.012, 0.012])) return 'metal';
+  if (near([0.855, 0.855, 0.824])) return 'print';
   if (Math.min(r, g, b) > 0.85) return 'silk';
   if (near([0.42, 0.45, 0.29])) return 'substrate';
   if (material.alphaMode !== 'BLEND' && (near([0.7, 0.61, 0]) || near([0.5, 0.5, 0.5]))) return 'pads';
@@ -95,7 +99,7 @@ function verify(spec, readSource = read) {
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks, potentiometers and lamp', rear: 'Rear parts and power header', hardware: 'Knobs, nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
 const HIDDEN = new Set(['harness']);
-const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Shapes from maker drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
+const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', metal: 'Panel metal', print: 'Panel print', derived: 'Shapes from maker drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 
 function page(spec, variant, nodes) {
   const { id } = variant;
@@ -150,7 +154,8 @@ function page(spec, variant, nodes) {
 <section class="info" aria-labelledby="info-title">
 <h2 id="info-title">What the model shows</h2>
 <ul class="notes">
-<li>Board and panel come from the KiCad files. Copper under the solder mask is not drawn.</li>
+<li>The board comes from the KiCad files. Copper under the solder mask is not drawn.</li>
+<li>The panel is 2.0 mm black anodised aluminium with white print, drawn by the same program as its KiCad file. Nut colours: black for inputs, red for outputs.</li>
 <li>Jacks, potentiometers, lamp and the power header are built from their manufacturer drawings. They are not vendor CAD, and the terminals, knobs, nuts, washers and the power cable use trial sizes.</li>
 <li>The other rear parts are generic KiCad package models.</li>
 <li>This is a digital model, not proof that the parts fit.</li>
@@ -180,6 +185,7 @@ async function build(spec, config) {
     copyFileSync(join(ROOT, model(variant.id)), join(ROOT, 'doc/public', published(variant.id)));
     mkdirSync(join(ROOT, 'doc/public/img', variant.id), { recursive: true });
     copyFileSync(join(ROOT, cad(variant.id), 'drawings', `${variant.id}-assembly.svg`), join(ROOT, 'doc/public', drawing(variant.id)));
+    copyFileSync(join(ROOT, cad(variant.id), 'drawings/panel-front.svg'), join(ROOT, 'doc/public', panel(variant.id)));
     writeFileSync(join(ROOT, OUT, variant.id, 'index.html'), page(spec, variant, config[variant.id].nodes));
   }
   const common = { bundle: true, format: 'esm', minify: true, target: 'es2022', legalComments: 'inline', logLevel: 'warning', absWorkingDir: ROOT };

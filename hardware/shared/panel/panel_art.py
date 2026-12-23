@@ -1,0 +1,497 @@
+"""Print, screw slots and 3D mesh of a tzdm panel: black anodised aluminium with one white print.
+
+Master: tzdm-central, panels/. Every module keeps an identical copy in hardware/shared/panel/ (see panels/README.md).
+Style guide: https://tzdm.zudolab.dev/docs/architecture/panels/
+
+A module describes its panel once, from the positions in its own layout.py:
+
+    Panel('mix5', 30.0, 128.5, parts=[Part('J1', 'in', 6.35, 17.55, 'IN 1'), ...], signal=[['J1', 'RV1'], ...])
+
+and draw(panel) returns the print as polygons in millimetres, X right, Y down, origin at the top left corner of the panel.
+Move a part and the lines, names and gaps follow. Needs numpy, contourpy, shapely and fonttools; mesh() needs trimesh too.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import functools
+import itertools
+import math
+from pathlib import Path
+import re
+
+import numpy as np
+from shapely import affinity, make_valid, set_precision
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
+from shapely.ops import polygonize, unary_union
+
+ASSETS = Path(__file__).resolve().parent / 'assets'
+BLACK, WHITE = '#1b1c1f', '#eeeeea'
+H_3U, H_1U = 128.5, 39.65
+
+THICKNESS = 2.0                             # aluminium
+SLOT_L, SLOT_W = 5.7, 3.2                   # M3 slot, long side across the panel
+SLOT_X, SLOT_Y = 3.505, 3.0                 # slot centre from the side and from the upper or lower edge
+MARGIN = 0.6                                # no print nearer to the panel edge
+MIN_LINE = 0.25
+LINE_TOP, LINE_FOOT = 0.25, 0.95            # line width at the top and at the foot of the panel
+FIRST, PITCH = 0.95, 3.1                    # first line from the bare metal round a part, then from line to line
+
+STEP = 0.08                                 # sampling grid of the distance field
+BARE = {'knob': 5.5, 'octave': 8.3, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks 4.2
+HARDWARE = {'knob': 5.0, 'octave': 8.0, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}            # radius of what covers the panel; nuts 4.0
+JACKS = ('in', 'out', 'link')
+SIZE = {'lamp': 1.9, 'toggle': 2.0}         # type size of a name in mm, 2.4 otherwise; capitals are 0.7 of it
+NAME_Y = {'knob': 7.9, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
+SCREW_HEAD = 6.0
+
+
+@dataclass
+class Part:
+    ref: str
+    kind: str                               # in, out, link (jacks), knob, octave, toggle, button, lamp, post
+    x: float
+    y: float
+    name: str = ''
+    bore: float = 6.6
+    bipolar: bool = False                   # knob with its zero in the middle: a mark at the top, - and + at the ends
+    ends: tuple = ()                        # names of the switch positions: up, down
+    middle: tuple = ()                      # third position of a switch: (name, dx, dy)
+    red: bool = False                       # colour of a lamp in pictures
+    dx: float = 0.0
+    dy: float | None = None
+    size: float | None = None
+
+
+@dataclass
+class Panel:
+    name: str                               # without tzdm-
+    w: float
+    h: float
+    parts: list
+    signal: list = field(default_factory=list)      # signal path: lists of part references and (x, y) points
+    holes: list = field(default_factory=list)       # further slots: (x, y, length, width)
+
+    def __getitem__(self, ref):
+        return next(p for p in self.parts if p.ref == ref)
+
+    @property
+    def full(self):
+        return 'tzdm-' + self.name
+
+    def points(self, line):
+        return [(self[p].x, self[p].y) if isinstance(p, str) else p for p in line]
+
+
+def slots(w: float, h: float) -> list[tuple[float, float]]:
+    """Centres of the two screw slots: top right and bottom left. The other two corners are free for logo and name."""
+    return [(round(w - SLOT_X, 3), SLOT_Y), (SLOT_X, round(h - SLOT_Y, 3))]
+
+
+# --- type and logo --------------------------------------------------------------------------------------------
+
+@functools.cache
+def _font(weight):
+    from fontTools.ttLib import TTFont
+    font = TTFont(ASSETS / f'jost-{weight}.ttf')
+    return font, font.getBestCmap(), font.getGlyphSet(), font['head'].unitsPerEm
+
+
+def _curve(points, n):
+    """Bezier curve of any degree as n straight pieces, without its first point."""
+    out = []
+    for i in range(1, n + 1):
+        t, p = i / n, points
+        while len(p) > 1:
+            p = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(p, p[1:])]
+        out.append(p[0])
+    return out
+
+
+def _signed(ring):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1])) / 2
+
+
+def _winding(rings, q):
+    """How often the rings go round a point."""
+    turns = 0
+    for r in rings:
+        for a, b in zip(r, r[1:] + r[:1]):
+            if (a[1] <= q.y) != (b[1] <= q.y) and (a[0] + (q.y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) > q.x:
+                turns += 1 if b[1] > a[1] else -1
+    return turns
+
+
+def _shape(rings):
+    """Rings of one glyph. Strokes may overlap, as in the 4 of Jost, so a face counts when the rings go round it at all."""
+    rings = [r for r in rings if len(r) > 2]
+    lines = unary_union([LineString(r + r[:1]) for r in rings])
+    return unary_union([f for f in polygonize(lines) if _winding(rings, f.representative_point())])
+
+
+@functools.cache
+def _glyph(char, weight):
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    from fontTools.pens.basePen import decomposeQuadraticSegment
+    font, cmap, glyphs, upm = _font(weight)
+    pen = DecomposingRecordingPen(glyphs)
+    glyphs[cmap[ord(char)]].draw(pen)
+    rings = []
+    for op, args in pen.value:
+        if op == 'moveTo':
+            rings.append([args[0]])
+        elif op == 'lineTo':
+            rings[-1].append(args[0])
+        elif op == 'qCurveTo':
+            for a, b in decomposeQuadraticSegment(args):
+                rings[-1] += _curve([rings[-1][-1], a, b], 6)
+        elif op == 'curveTo':
+            rings[-1] += _curve([rings[-1][-1], *args], 8)
+    return affinity.scale(_shape(rings), 1 / upm, -1 / upm, origin=(0, 0)), font['hmtx'][cmap[ord(char)]][0] / upm
+
+
+def text_width(value, size, weight=700, spacing=0.1):
+    return (sum(_glyph(c, weight)[1] for c in value) + spacing * (len(value) - 1)) * size
+
+
+def text(x, y, value, size, weight=700, spacing=0.1, anchor='middle'):
+    """Outlined text. y is the middle of the capitals."""
+    x -= {'start': 0, 'middle': 0.5, 'end': 1}[anchor] * text_width(value, size, weight, spacing)
+    out = []
+    for c in value:
+        shape, advance = _glyph(c, weight)
+        out.append(affinity.translate(affinity.scale(shape, size, size, origin=(0, 0)), x, y + 0.35 * size))
+        x += (advance + spacing) * size
+    return unary_union(out)
+
+
+LOGO_BOX = {'bird': (50, 50, 950, 950), 'block': (1050, 50, 1973.2, 950), 'all': (50, 50, 1973.2, 950)}
+
+
+@functools.cache
+def _logo(part):
+    """The tzdm logo without its background: the bird, the block with the letters, or both."""
+    if part == 'all':
+        return unary_union([_logo('bird'), _logo('block')])
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.svgLib.path import parse_path
+    tag = re.findall(r'<path\b[^>]*>', (ASSETS / 'tzdm-logo.svg').read_text())[{'bird': 1, 'block': 2}[part]]
+    pen = RecordingPen()
+    parse_path(re.search(r'\bd="([^"]*)"', tag)[1], pen)
+    rings = []
+    for op, args in pen.value:
+        if op == 'moveTo':
+            rings.append([args[0]])
+        elif op in ('lineTo', 'curveTo', 'qCurveTo'):
+            rings[-1] += _curve([rings[-1][-1], *args], 1 if op == 'lineTo' else 6)
+    out = Polygon()                         # even-odd, as in the file
+    for r in rings:
+        if len(r) > 2:
+            out = out.symmetric_difference(make_valid(Polygon(r)))
+    if move := re.search(r'translate\(([-.\d]+)[ ,]([-.\d]+)\)', tag):
+        out = affinity.translate(out, float(move[1]), float(move[2]))
+    return out
+
+
+def logo_width(part, h):
+    x0, y0, x1, y1 = LOGO_BOX[part]
+    return (x1 - x0) * h / (y1 - y0)
+
+
+def logo(part, x, y, h):
+    """Logo with its top left corner at (x, y) and height h."""
+    x0, y0, _, y1 = LOGO_BOX[part]
+    k = h / (y1 - y0)
+    return affinity.translate(affinity.scale(_logo(part), k, k, origin=(0, 0)), x - x0 * k, y - y0 * k)
+
+
+# --- names ----------------------------------------------------------------------------------------------------
+
+def polar(p, r, deg):
+    a = math.radians(deg)
+    return p.x + r * math.sin(a), p.y - r * math.cos(a)
+
+
+def labels(panel):
+    """(part, x, y, text, type size) of every name, switch position and mark."""
+    out = []
+    for p in panel.parts:
+        if p.name:
+            out.append((p, p.x + p.dx, p.y + (NAME_Y.get(p.kind, -6.55) if p.dy is None else p.dy), p.name, p.size or SIZE.get(p.kind, 2.4)))
+        if p.ends:
+            for t, dy in zip(p.ends, (-5.35, 5.4)):
+                out.append((p, p.x, p.y + dy, t, 2.0 if len(t) == 1 else 1.65))
+        if p.middle:
+            out.append((p, p.x + p.middle[1], p.y + p.middle[2], p.middle[0], 1.4))
+        if p.kind == 'knob' and p.bipolar:
+            out += [(p, p.x + dx, p.y + 5.65, t, 2.0) for t, dx in (('\u2212', -5.2), ('+', 5.2))]
+        if p.kind == 'octave':
+            out += [(p, *polar(p, 11.0, -90 + 30 * i), t, 1.8) for i, t in enumerate(('\u22122', '\u22121', '0', '+1', '+2', '+3'))]
+    # A name near the side moves inwards until it fits
+    half = lambda t, s: text_width(t, s) / 2 + 0.7
+    return [(p, min(max(x, half(t, s)), panel.w - half(t, s)), y, t, s) for p, x, y, t, s in out]
+
+
+def name_print(panel):
+    """(bare fields, print) of all names."""
+    fields, ink = [], []
+    for _, x, y, t, s in labels(panel):
+        w, g = text_width(t, s) / 2 + 0.35, 0.0 if t in '\u2212+' else 0.3
+        fields.append(box(x - w - g, y - s / 2 - g, x + w + g, y + s / 2 + g))
+        ink.append(text(x, y, t, s))
+    return fields, ink
+
+
+def title(panel):
+    """(bare fields, print) of the logo at the top left and the module name at the bottom right."""
+    w, h, name = panel.w, panel.h, panel.full
+    if h < 60:                              # 1U: a little smaller, because the jacks sit closer
+        s = min(3.1, 2.7 * (w - 9.2) / text_width(name, 2.7, 600, 0.06))
+        tw, y = text_width(name, s, 600, 0.06), h - 3.0
+        return ([box(0.7, 0.7, 1.8 + logo_width('all', 5.3), 7.0), box(w - 1.9 - tw, y - s * 0.75, w, h)],
+                [logo('all', 1.2, 1.2, 5.3), text(w - 1.4, y, name, s, 600, 0.06, 'end')])
+    if w < 12:                              # 2HP: nothing is free beside a screw, so both stand inside the screws
+        lh, short = 3.75, panel.name
+        return ([box(0, 6.2, w, 6.2 + lh + 0.9), box(0, h - 11.7, w, h - 5.9)],
+                [logo('all', (w - logo_width('all', lh)) / 2, 6.6, lh), text(w / 2, h - 10.25, 'tzdm-', 2.35, 700, 0.04), text(w / 2, h - 7.8, short, 2.35, 700, 0.04)])
+    if w < 18:                              # 3HP: one half of the logo in each free corner, the name above the lower screw
+        lh = 5.7
+        s = min(2.35, 1.75 * (w - 1.8) / text_width(name, 1.75, 600))
+        return ([box(0.6, 0.8, 1.8 + logo_width('block', lh), 1.7 + lh), box(w - 7.2, h - 7.1, w - 0.6, h - 0.6), box(0.5, h - 9.75, w - 0.5, h - 7.25)],
+                [logo('block', 1.2, 1.2, lh), logo('bird', w - 1.2 - logo_width('bird', lh), h - 6.8, lh), text(w / 2, h - 8.4, name, s, 600)])
+    zone = w - 8.2                          # beside a screw head
+    lh = min(6.2, zone / logo_width('all', 1))
+    s = min(3.1, 2.7 * (zone - 0.2) / text_width(name, 2.7, 600, 0.06))
+    tw, y = text_width(name, s, 600, 0.06), h - 3.0
+    return ([box(0.7, 0.8, 1.7 + logo_width('all', lh), 1.8 + lh), box(w - 1.9 - tw, y - s * 0.75, w, y + s * 0.75)],
+            [logo('all', 1.2, 1.3, lh), text(w - 1.4, y, name, s, 600, 0.06, 'end')])
+
+
+# --- the lines ------------------------------------------------------------------------------------------------
+
+def _segment(X, Y, a, b):
+    vx, vy = b[0] - a[0], b[1] - a[1]
+    t = np.clip(((X - a[0]) * vx + (Y - a[1]) * vy) / (vx * vx + vy * vy), 0, 1)
+    return np.hypot(X - a[0] - t * vx, Y - a[1] - t * vy)
+
+
+def contour_lines(panel, fields):
+    """Outlines of the parts and the signal path at even distances, thin at the top and heavy at the foot."""
+    import contourpy
+    X, Y = np.meshgrid(np.arange(0, panel.w + STEP, STEP), np.arange(0, panel.h + STEP, STEP))
+    d = np.full_like(X, 99.0)
+    for p in panel.parts:
+        d = np.minimum(d, np.hypot(X - p.x, Y - p.y) - BARE.get(p.kind, 4.2))
+    for line in panel.signal:
+        P = panel.points(line)
+        for a, b in zip(P, P[1:]):
+            d = np.minimum(d, _segment(X, Y, a, b))
+    edge = 8 if panel.h > 60 else 4
+    t = np.clip((Y - edge) / (panel.h - 2 * edge), 0, 1)
+    width = LINE_TOP + (LINE_FOOT - LINE_TOP) * t ** 1.3
+    k = np.maximum(np.round((d - FIRST) / PITCH), 0)
+    ink = width / 2 - np.abs(d - FIRST - k * PITCH)
+    # Bare metal behind names and logo and round the slots
+    for f in fields:
+        x0, y0, x1, y1 = f.bounds
+        ink = np.minimum(ink, np.maximum(np.maximum(x0 - X, X - x1), np.maximum(y0 - Y, Y - y1)))
+    for x, y in slots(panel.w, panel.h):
+        ink = np.minimum(ink, np.hypot(np.maximum(np.abs(X - x) - (SLOT_L - SLOT_W) / 2, 0), Y - y) - SLOT_W / 2 - 0.45)
+    # Rounded, so that the last bit of a processor's arithmetic cannot change a file
+    ink = np.pad(np.round(ink, 6), 1, constant_values=-1.0)
+    out = []
+    for points, offsets in zip(*contourpy.contour_generator(z=ink, name='serial', fill_type='OuterOffset').filled(0.0, np.inf)):
+        rings = [(points[a:b] - 1) * STEP for a, b in zip(offsets[:-1], offsets[1:])]
+        area = [abs(np.dot(r[:-1, 0], r[1:, 1]) - np.dot(r[1:, 0], r[:-1, 1])) / 2 for r in rings]
+        if len(rings[0]) < 5 or area[0] <= 0.25:
+            continue                        # crumbs between two names or in a corner
+        ring = [LineString(r).simplify(0.012).coords for r, a in zip(rings, area) if len(r) > 4 and a > 0.25]
+        out.append(make_valid(Polygon(ring[0], ring[1:])))
+    # Ends that run out thinner than a printable line, and what is left of a line after that
+    art = unary_union(out).intersection(box(MARGIN, MARGIN, panel.w - MARGIN, panel.h - MARGIN))
+    art = art.intersection(art.buffer(-0.45 * MIN_LINE).buffer(0.55 * MIN_LINE))
+    return unary_union([p for p in polygons(art) if max(p.bounds[2] - p.bounds[0], p.bounds[3] - p.bounds[1]) > 2.5])
+
+
+def polygons(shape) -> list:
+    if shape.geom_type == 'Polygon':
+        return [] if shape.is_empty else [shape]
+    return [p for g in getattr(shape, 'geoms', ()) for p in polygons(g)]
+
+
+@functools.cache
+def _draw(key):
+    panel = _PANELS[key]
+    name_fields, names = name_print(panel)
+    title_fields, titles = title(panel)
+    art = contour_lines(panel, name_fields + title_fields)
+    marks = [box(p.x - 0.4, p.y - 7.6, p.x + 0.4, p.y - 5.35) for p in panel.parts if p.kind == 'knob' and p.bipolar]
+    art = unary_union([art, *marks]).difference(unary_union(name_fields))
+    art = unary_union([art, *names]).difference(unary_union(title_fields))
+    art = unary_union([art, *titles]).intersection(box(MARGIN, MARGIN, panel.w - MARGIN, panel.h - MARGIN))
+    pieces = [p for p in polygons(set_precision(art, 0.001)) if p.area > 0.01]
+    return MultiPolygon(sorted(pieces, key=lambda p: tuple(round(v, 3) for v in p.bounds)))
+
+
+_PANELS: dict = {}
+
+
+def draw(panel: Panel) -> MultiPolygon:
+    """The whole white print."""
+    key = repr(panel)
+    _PANELS[key] = panel
+    return _draw(key)
+
+
+def cut(panel: Panel):
+    """The metal: the outline without its holes."""
+    holes = [Point(p.x, p.y).buffer(p.bore / 2, 16) for p in panel.parts]
+    for x, y, length, width in [(*q, SLOT_L, SLOT_W) for q in slots(panel.w, panel.h)] + panel.holes:
+        k = (length - width) / 2
+        holes.append(LineString([(x - k, y), (x + k, y)]).buffer(width / 2, 16))
+    return box(0, 0, panel.w, panel.h).difference(unary_union(holes))
+
+
+# --- outputs --------------------------------------------------------------------------------------------------
+
+def _path(shape):
+    number = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.')
+    ring = lambda r: 'M' + ' '.join(f'{number(x)} {number(y)}' for x, y in list(r.coords)[:-1]) + 'z'
+    return ''.join(ring(r) for p in polygons(shape) for r in (p.exterior, *p.interiors))
+
+
+def svg(panel: Panel) -> str:
+    """The panel at its real size: metal with its holes, and the print as outlines without fonts."""
+    w, h = panel.w, panel.h
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}">\n<title>{panel.full} panel</title>\n'
+            f'<path id="metal" fill="{BLACK}" fill-rule="evenodd" d="{_path(cut(panel))}"/>\n'
+            f'<path id="print" fill="{WHITE}" fill-rule="evenodd" d="{_path(draw(panel))}"/>\n</svg>\n')
+
+
+def print_on(board, panel: Panel, origin=(100.0, 100.0)) -> None:
+    """Add the print to a pcbnew board as filled polygons on F.Silkscreen."""
+    import pcbnew
+    point = lambda x, y: pcbnew.VECTOR2I(pcbnew.FromMM(round(origin[0] + x, 3)), pcbnew.FromMM(round(origin[1] + y, 3)))
+    for p in draw(panel).geoms:
+        chain = pcbnew.SHAPE_POLY_SET()
+        for i, ring in enumerate((p.exterior, *p.interiors)):
+            chain.NewOutline() if i == 0 else chain.NewHole()
+            for x, y in list(ring.coords)[:-1]:
+                q = point(x, y)
+                chain.Append(q.x, q.y, 0, i - 1)
+        chain.Fracture()
+        shape = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_POLY)
+        shape.SetLayer(pcbnew.F_SilkS)
+        shape.SetPolyShape(chain)
+        shape.SetFilled(True)
+        shape.SetWidth(0)
+        board.Add(shape)
+
+
+def slot_on(board, ref: str, x: float, y: float, length: float = SLOT_L, width: float = SLOT_W, value: str = 'M3', origin=(100.0, 100.0)) -> None:
+    """Add an unplated slot to a pcbnew board, long side across the panel."""
+    import pcbnew
+    mm = pcbnew.FromMM
+    fp = pcbnew.FOOTPRINT(board)
+    fp.SetFPID(pcbnew.LIB_ID('panel', f'NPTH_{length:.2f}x{width:.2f}'))
+    fp.SetReference(ref)
+    fp.SetValue(value)
+    fp.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_BOARD_ONLY)
+    for item in (fp.Reference(), fp.Value()):
+        item.SetVisible(False)
+        item.SetLayer(pcbnew.F_Fab)
+    pad = pcbnew.PAD(fp)
+    pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
+    pad.SetShape(pcbnew.PAD_SHAPE_OVAL)
+    pad.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_OBLONG)
+    pad.SetSize(pcbnew.VECTOR2I(mm(length), mm(width)))
+    pad.SetDrillSize(pcbnew.VECTOR2I(mm(length), mm(width)))
+    pad.SetLayerSet(pcbnew.PAD.UnplatedHoleMask())
+    fp.Add(pad)
+    fp.SetPosition(pcbnew.VECTOR2I(mm(origin[0] + x), mm(origin[1] + y)))
+    board.Add(fp)
+
+
+def meshes(panel: Panel, lift: float, thickness: float = THICKNESS, origin=(100.0, 100.0)) -> list:
+    """Metal and print as trimesh meshes in the frame of KiCad's GLB: metres, X right, Y out of the panel front, Z = KiCad Y.
+
+    lift: height of the panel's rear face."""
+    import shapely
+    import trimesh
+
+    def flat(shape, y, up):
+        points, faces, seen = [], [], {}
+        for tri in shapely.constrained_delaunay_triangles(shape).geoms:
+            ring = list(tri.exterior.coords)[:3]
+            if (_signed(ring) > 0) == up:       # Z runs down the panel, so a ring that faces the viewer turns the other way
+                ring.reverse()
+            face = []
+            for q in ring:
+                if q not in seen:
+                    seen[q] = len(points)
+                    points.append((q[0], y, q[1]))
+                face.append(seen[q])
+            faces.append(face)
+        return points, faces
+
+    def build(parts, colour, metallic, rough):
+        points, faces = [], []
+        for p, f in parts:
+            faces += [[i + len(points) for i in tri] for tri in f]
+            points += p
+        v = (np.array(points) + [origin[0], 0, origin[1]]) / 1000
+        rgb = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+        material = trimesh.visual.material.PBRMaterial(baseColorFactor=[round(255 * c) for c in linear] + [255], metallicFactor=metallic, roughnessFactor=rough)
+        return trimesh.Trimesh(v, np.array(faces), process=False, visual=trimesh.visual.TextureVisuals(material=material))
+
+    metal = set_precision(cut(panel), 0.001)
+    walls = []
+    for i, ring in enumerate((metal.exterior, *metal.interiors)):
+        P = list(ring.coords)
+        left = (_signed(P[:-1]) > 0) == (i == 0)     # the metal is at the left of the ring
+        for a, b in zip(P, P[1:]):
+            q = [(a[0], lift, a[1]), (b[0], lift, b[1]), (b[0], lift + thickness, b[1]), (a[0], lift + thickness, a[1])]
+            walls.append((q, [(0, 2, 1), (0, 3, 2)] if left else [(0, 1, 2), (0, 2, 3)]))
+    top = lift + thickness
+    return [build([flat(metal, lift, False), flat(metal, top, True), *walls], BLACK, 0.35, 0.5),
+            build([flat(p, top + 0.02, True) for q in draw(panel).geoms for p in polygons(q.simplify(0.02))], WHITE, 0.0, 0.9)]
+
+
+# --- checks ---------------------------------------------------------------------------------------------------
+
+def check(panel: Panel) -> list[str]:
+    """Names, logo, slots and lines against holes, hardware, screws, each other and the edges. Empty when everything fits."""
+    out, size = [], lambda p: HARDWARE.get(p.kind, p.bore / 2 if p.kind == 'lamp' else 4.0)
+    boxes = [(f'{p.ref} {t}', text(x, y, t, s).bounds) for p, x, y, t, s in labels(panel)]
+    boxes += [('title', b.bounds) for b in title(panel)[1]]
+    # A screw stands anywhere along its slot; on threaded rails it is the hole 2.42 mm from the side
+    heads = [(x + dx, y) for (x, y), side in zip(slots(panel.w, panel.h), (1, -1)) for dx in (0, side * (SLOT_X - 2.42))]
+    gap = lambda b, q, r: math.hypot(max(b[0] - q[0], 0, q[0] - b[2]), max(b[1] - q[1], 0, q[1] - b[3])) - r
+    for n, b in boxes:
+        for p in panel.parts:
+            if gap(b, (p.x, p.y), size(p)) < 0.15:
+                out.append(f'{n}: {gap(b, (p.x, p.y), size(p)):.2f} mm to {p.ref}')
+        if any(gap(b, q, SCREW_HEAD / 2) < 0.1 for q in heads):
+            out.append(f'{n}: under a screw head')
+        if min(b[0], b[1], panel.w - b[2], panel.h - b[3]) < MARGIN - 1e-6:
+            out.append(f'{n}: at the edge')
+    for (n, a), (k, b) in itertools.combinations(boxes, 2):
+        if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+            out.append(f'{n} on {k}')
+    for q in heads:
+        out += [f'screw head at {p.ref}' for p in panel.parts if math.dist(q, (p.x, p.y)) < SCREW_HEAD / 2 + size(p)]
+    art, metal = draw(panel), cut(panel)
+    if lost := art.difference(metal.buffer(-0.2)).area:
+        out.append(f'{lost:.2f} mm2 of print within 0.2 mm of a hole or edge')
+    return out
+
+
+def grid_reach(w: float, screw: float = 3.0) -> float:
+    """Smallest play left at a slot when the panel sits on threaded rails: holes every 5.08 mm, one of them 2.42 mm from the left side."""
+    holes = [2.42 + 5.08 * n for n in range(int(w / 5.08) + 1)]
+    return min((SLOT_L - screw) / 2 - min(abs(x - h) for h in holes) for x, _ in slots(w, H_3U))
+
+
+def nut_colours(panel: Panel) -> dict[str, tuple[int, int, int]]:
+    """Dress nuts: black at inputs and linked jacks, red at outputs. {reference: RGB} for the 3D model."""
+    return {p.ref: (190, 34, 44) if p.kind == 'out' else (34, 35, 39) for p in panel.parts if p.kind in JACKS}

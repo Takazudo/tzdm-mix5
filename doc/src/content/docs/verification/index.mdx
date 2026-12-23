@@ -52,7 +52,7 @@ The same script rebuilds the board and compares every file. The results are on t
 | --- | --- |
 | Design rules with schematic parity | 0 violations, 0 unconnected |
 | Copper | Every net is one separate piece, traced from the shapes without trusting net names |
-| Fit | 59 distances between bodies, pads, holes, knobs, plugs and the cable, after tolerances or trial allowances |
+| Fit | 57 distances between bodies, pads, holes, knobs, plugs and the cable, after tolerances or trial allowances |
 | Leak with the finished tracks | −66.5 dB at 1 kHz and −41.0 dB at 20 kHz in the worst case, inside the limits of −60 and −40 dB |
 
 The last check cuts the copper of each row into small charged patches and estimates the capacitance from every input to the summing nets. It leans to the high side: 29 fF at most, where the simulation above used 50 fF. The shapes inside the jack and the potentiometer are guesses.
