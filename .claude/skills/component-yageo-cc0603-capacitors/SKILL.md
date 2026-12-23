@@ -16,4 +16,4 @@ See the [component catalog](/docs/components/catalog/) and [cross-component rule
 
 ## Open review points
 
-- The insulation resistance limit of the 100 nF part sets the largest share of the DC error of WHITE and PINK.
+- C3 and C4 must stay equal; replace them only as a pair from one reel.
