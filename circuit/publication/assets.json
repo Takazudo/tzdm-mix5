@@ -4,6 +4,14 @@
     {
       "path": "favicon.svg",
       "reason": "Site favicon; not component evidence or CAD."
+    },
+    {
+      "path": "img/tzdm-mix5-3u/layout.svg",
+      "reason": "Parts layout of tzdm-mix5-3u: copied from hardware/tzdm-mix5-3u/cad/drawings/tzdm-mix5-3u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
+      "path": "viewer/tzdm-mix5-3u/tzdm-mix5-3u-assembly.glb",
+      "reason": "3D viewer model of tzdm-mix5-3u, pinned in circuit/publication/viewers.json and checked by doc/viewer/build.mjs. Project-generated geometry and generic KiCad package models, not vendor CAD."
     }
   ]
 }
