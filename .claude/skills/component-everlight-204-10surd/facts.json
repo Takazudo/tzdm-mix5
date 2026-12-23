@@ -93,7 +93,7 @@
         "relative_intensity_2p5mA": 0.2
       },
       "unit": "NONE",
-      "conditions": "Read from the typical curves; about 16 mcd at the lamp current of this circuit. LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host.",
+      "conditions": "LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host. Read from the typical curves; about 16 mcd at the lamp current of this circuit.",
       "locator": "Page 3 (index 2), figures of the typical curves",
       "provenance": "UNVERIFIED",
       "verdict": "NEEDS BENCH",

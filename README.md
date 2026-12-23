@@ -1,5 +1,7 @@
 # tzdm-mix5
 
+**Look at [tzdm-central](https://github.com/Takazudo/tzdm-central#readme) first.** It has the index of all tzdm modules, the shared parts and circuits, the common dimensions and rules, and the combined holds. This repository holds only what belongs to tzdm-mix5.
+
 Five-input attenuverting mixer for Eurorack 3U, 6HP, from Takazudo Modular (tzdm). Each input has a knob from −1 through 0 to +1. A LEVEL knob sets the output, and a red lamp shows clipping.
 
 The digital design is complete: circuit, simulation, part evidence, board, panel and 3D model. The module is on physical hold: nothing is ordered, built or measured.

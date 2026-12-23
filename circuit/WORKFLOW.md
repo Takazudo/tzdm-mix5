@@ -10,6 +10,8 @@ Routine work that the request already covers (downloads, evidence updates, regen
 
 Do this at the start of every task.
 
+This repository belongs to a set of modules. [tzdm-central](https://tzdm.zudolab.dev/docs/project/) is their hub: look there first for shared parts, circuits, dimensions and rules.
+
 1. Read the project brief [`project/index.mdx`](../doc/src/content/docs/project/index.mdx) and [`project/next-actions.mdx`](../doc/src/content/docs/project/next-actions.mdx).
 2. Read the inventory (`.claude/skills/component-spec-audit/references/inventory.json`) and the owner bundles and integration rules relevant to the request.
 3. Run `pnpm circuit:check` **before** editing anything. Note what already fails, so pre-existing gaps are not confused with the ones your edit introduces.
