@@ -20,5 +20,5 @@ jobs:
           echo '7cc9ee35db38fdb92b33e02fa856b51450031520dd5a7c5efddb49aad2a09a8b  kicad.deb' | sha256sum -c -
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y ./kicad.deb
-          sudo /usr/bin/python3 -m pip install --break-system-packages numpy==2.5.3 trimesh==5.2.6
+          sudo /usr/bin/python3 -m pip install --break-system-packages numpy==2.5.3 trimesh==5.2.6 contourpy==1.4.0 shapely==2.2.0 fonttools==4.69.1
       - run: bash verification/kicad.sh

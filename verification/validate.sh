@@ -2,6 +2,7 @@
 # Offline checks: evidence, generated pages, site and publication. No KiCad and no network.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 hardware/shared/panel/sync.py --check
 for hook in hardware/*/test/offline.sh; do
   if [[ -f $hook ]]; then echo "== $hook"; bash "$hook"; fi
 done

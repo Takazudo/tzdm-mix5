@@ -7,6 +7,7 @@
 | `gen/library.py` | Symbols, footprints and package models (`--check` compares with the receipt; `--ao PATH --osc PATH` rebuilds from checkouts of tzdm-ao and tzdm-osc) |
 | `gen/verify.py` | ERC and circuit rules (`--mutate` proves that faults are rejected) |
 | `gen/board_tools.py` | Board building: part placement on both sides, tracks, vias, ground pour, silk, panel holes, stable save, DRC |
+| `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
 | `gen/exports.py` | Review Gerbers, parts list, placement file, assembly drawing, layer SVG, render |
 | `gen/model_geometry.py` | Jack, potentiometer, lamp, header and cable shapes from their drawings, part envelopes, clearance and conflict helpers, assembly GLB, CAD receipts |
 | `sim/network.py` | Linear model of the mixer: gains, offsets, noise, electrical centre |

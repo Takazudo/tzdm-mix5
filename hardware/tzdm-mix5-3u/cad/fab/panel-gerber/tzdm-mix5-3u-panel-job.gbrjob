@@ -18,7 +18,7 @@
       "Y": 128.55
     },
     "LayerNumber": 2,
-    "BoardThickness": 1.6,
+    "BoardThickness": 2.0,
     "Finish": "None"
   },
   "DesignRules": [
@@ -92,7 +92,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 1.51,
+      "Thickness": 1.91,
       "Material": "FR4",
       "Name": "F.Cu/B.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to B.Cu)"
