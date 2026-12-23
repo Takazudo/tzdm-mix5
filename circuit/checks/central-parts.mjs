@@ -22,13 +22,14 @@ export function digest(fact){
   const value=fact.provenance==='DISTRIBUTOR-IDENTITY'?{lcsc:fact.value.lcsc,manufacturer:fact.value.manufacturer,mpn:fact.value.mpn}:fact.value
   return createHash('sha256').update(JSON.stringify(normalise([value,fact.unit,fact.class,fact.provenance,fact.verdict]))).digest('hex').slice(0,16)
 }
-// A module may add its own remarks after the central conditions, but it may not change them.
+// A module may add its own sentences after the central conditions, but it may not change them.
 const conditions=fact=>fact.provenance==='DISTRIBUTOR-IDENTITY'?'':normalise(typeof fact.conditions==='string'?fact.conditions:JSON.stringify(fact.conditions??''))
 const entry=fact=>({digest:digest(fact),conditions:conditions(fact)})
 const text=value=>createHash('sha256').update(value).digest('hex').slice(0,16)
+const extendsConditions=(own,master)=>own===master||own.startsWith(master&&master+(master.endsWith('.')?' ':'. '))
 function difference(master,own){
   if(own.digest!==master.digest)return {local:own.digest,central:master.digest}
-  if(!own.conditions.startsWith(master.conditions))return {local:text(own.conditions),central:text(master.conditions)}
+  if(!extendsConditions(own.conditions,master.conditions))return {local:text(own.conditions),central:text(master.conditions)}
 }
 function shorten(ids,recordId){
   const own='fact-'+recordId.replace(/^rec-/,'')+'-'
@@ -117,6 +118,7 @@ function selfTest(){
     ['a changed value is found',errors({limits:bad})===1],
     ['a changed condition is found',errors({limits:entry({...fact,conditions:'at 85 C.'})})===1],
     ['an added remark passes',errors({limits:entry({...fact,conditions:'at 25 C. This module stays below.'})})===0],
+    ['an extended condition is found',!extendsConditions('at 25 C to 85 C','at 25 C')&&!extendsConditions('at 25 C.5','at 25 C.')&&extendsConditions('at 25 C. Remark.','at 25 C')],
     ['a missing record is found',compare(lock,new Map()).errors.length===1],
     ['a missing fact is found',errors({ratings:good})===1],
     ['a fact that was never copied passes',errors({limits:good},partial)===0],
