@@ -6,7 +6,7 @@ Five-input attenuverting mixer for Eurorack 3U, 6HP, from Takazudo Modular (tzdm
 
 The digital design is complete: circuit, simulation, part evidence, board, panel and 3D model. The module is on physical hold: nothing is ordered, built or measured.
 
-- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Documentation site with 3D viewer](https://tzdm-mix5.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
 - [Board and panel](hardware/tzdm-mix5-3u/README.md)
 - [Shared hardware and tools](hardware/shared/README.md)
 - [Workflow](circuit/WORKFLOW.md)
