@@ -1,0 +1,109 @@
+---
+title: "tzdm-mix5-3u"
+description: "Eurorack 3U, 6HP five-input mixer: size, layout, nets, power cable, checks and holds."
+sidebar_position: 4
+---
+
+Eurorack 3U mixer with five attenuverting inputs, a master LEVEL and a clip lamp. **Physical hold:** nothing is ordered, built or measured.
+
+## It fits 6HP on one two-layer board
+
+| Item | Value |
+| --- | --- |
+| Panel | 30.00 × 128.50 mm (6HP), drawn 1.6 mm thick |
+| Board | 29.7 × 109.8 mm, 2 layers, 1.6 mm |
+| Parts | 49: six jacks, six potentiometers and the lamp on the front, everything else on the rear |
+| Rows | 16.50 mm apart; jacks and knobs 16.40 mm apart |
+| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Fixing | Four M3 holes, Ø3.2 mm |
+
+![Front and rear views of the board with six jacks, six potentiometers, the clip lamp and the power header](/img/tzdm-mix5-3u/layout.svg)
+
+IN 1 to IN 5 are the upper five jacks and OUT is the lowest one. Each MIX knob stands beside its jack, and LEVEL stands beside OUT with the lamp between them. The bare panel names nothing; the later artwork must do that. The board names every jack and knob on its rear side.
+
+[Parts list](/docs/project/tzdm-mix5-3u/bom/)
+
+## 3D view
+
+<iframe src="/viewer/tzdm-mix5-3u/" title="tzdm-mix5-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
+
+## The summing nets stay away from the inputs
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `/mixer/IN1` to `/mixer/IN5` | Jn.T, Rn.1 | 2.2 mm of track each |
+| `/mixer/WIPER1` to `/mixer/WIPER5` | Rn.2, RVn.2 | On the rear, crosses `SUM_B` at a right angle |
+| `/mixer/SUM_A` | RV1 to RV5 pin 3, U1.2, R6.2, C3.2 | Clockwise ends. 73 mm of track |
+| `/mixer/SUM_B` | RV1 to RV5 pin 1, U1.6, R7.2, R8.2, C4.2, C5.2 | Counter-clockwise ends. 77 mm of track |
+| `/mixer/SUM_A_OUT` | U1.1, R6.1, R7.1, C3.1, C4.1 | |
+| `/mixer/SUM` | U1.7, R8.1, C5.1, RV6.3, R13.1 | Test point: the pad marked `SUM` |
+| `/mixer/LEVEL` | RV6.2, R9.1, R10.1 | |
+| `/mixer/OUT` | J6.T, R11.2, R12.1 | Test point: the tip pad of J6 |
+| `/mixer/LAMP_K`, `/mixer/LAMP_A` | D3.1, U2.1, U2.7 and D3.2, R19.2 | Cathode marked `K` on both sides |
+| `/power/NEG_RAW` | P1.1, P1.2, D2.1 | −12 V from the cable |
+| `/power/POS_RAW` | P1.9, P1.10, D1.2 | +12 V from the cable |
+| `GND` | All sleeves, TN of J1 to J5, P1.3 to P1.8, RV6.1, potentiometer tabs | Ground copper on both sides |
+| none | TN of J6 | |
+
+The amplifiers stand in the middle of the knob column, behind RV4, so that both summing nets stay short on either side. The other vertical signals and the supplies run between the two columns, at least 1 mm away from the summing nets. The comparator and the power entry stay at the lower end.
+
+**The leak of a centred knob meets its limit with these tracks.** An estimate from the finished copper gives 28 to 29 fF from an input to `SUM_B`; the circuit was planned for 50 fF. The leak in the middle is then −66.5 dB at 1 kHz and −41.0 dB at 20 kHz in the worst case. The limits are −60 and −40 dB. The [architecture](/docs/architecture/) page explains the circuit.
+
+## The red stripe goes to the left
+
+Pin 1 and the red stripe are at the **left**, seen from the front of the installed module. From the rear that is the right side, marked `-12 V RED STRIPE`. Pins 1, 3, 5, 7 and 9 are the upper row.
+
+The header drawing shows the key slot in the middle of one long side but does not mark pin 1. The project assumes the slot is on the odd-pin side, so the key should face up. **Check the slot against pin 1 on the real part, and against your cable, before soldering the header.** The diodes block a reversed cable. The whole cable socket stays inside the panel width and ends 11.2 mm above the lower panel edge.
+
+## 5HP is too narrow
+
+| Width | Board | Left in the row with the lamp | Left beside the header |
+| --- | --- | --- | --- |
+| 5HP | 24.7 mm | −1.25 mm | −3.50 mm |
+| **6HP, chosen** | 29.7 mm | +3.75 mm | +1.50 mm |
+| 8HP | 40.0 mm | +14.05 mm | +11.80 mm |
+
+The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each of the 32 nets is one separate piece, and the open pin of J6 is alone |
+| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Clockwise end of every knob | At the right, seen from the front |
+| Bodies, terminals, knobs, lamp and cable | No collision, also with the same module next door |
+| Potentiometer tabs to the board edge | 0.60 mm, 0.30 mm left after the edge rule |
+| Header to the lower board edge | 0.35 mm, 0.10 mm left after tolerances |
+| Lamp to the jack beside it | 0.70 mm, 0.20 mm left after tolerances |
+| Board edge in the 30.48 mm slot | 0.39 mm, 0.09 mm left after tolerances |
+| Rear parts to pads soldered by hand | 0.37 mm or more |
+| 100 nF capacitors | 2.1 mm or less from the supply pins |
+| Thread in front of the jack nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Shaft in front of the panel | 14.4 and 14.0 mm |
+| Lamp in front of the panel | 2.6 and 2.2 mm |
+| Ø12 mm knob to a Ø8 mm plug | 6.40 mm in the same row, 4.08 mm to the same module next door |
+| Ø10 mm plugs, reported only | 5.40 mm to a knob in the same row, 3.08 mm to a knob next door |
+
+The checks also reject 61 deliberate faults, such as swapped ends of a potentiometer, a bridge between the summing nets or an input track beside `SUM_B`.
+
+## Solder the header before the panel parts
+
+1. Fit the rear surface-mount parts.
+2. Fit the header on the rear and solder it from the front. The potentiometers and OUT stand close to its joints later.
+3. Put the jacks, the potentiometers and the lamp into the front of the board without solder. The **cathode of the lamp, its shorter lead, goes to `K`**.
+4. Fit the panel and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
+5. Push the lamp forward until its flange touches the rear of the panel. Press the potentiometers flat on the board.
+6. Solder the panel parts from the rear and cut the lamp leads.
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Stiffness: only the jack nuts hold the board. The header is 14.3 mm below the last jack | Plug and unplug the power cable on a real board |
+| Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
+| Nut, washer, knob, screw head and plug sizes | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
+| Leak, hum, noise and lamp brightness | Bench tests, see [verification](/docs/verification/) |

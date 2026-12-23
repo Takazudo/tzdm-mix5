@@ -2,9 +2,10 @@
 
 Five-input attenuverting mixer for Eurorack 3U, 6HP, from Takazudo Modular (tzdm). Each input has a knob from −1 through 0 to +1. A LEVEL knob sets the output, and a red lamp shows clipping.
 
-The circuit, its simulation and the part evidence are done. The board and panel are the next step. The module is on physical hold: nothing is ordered, built or measured.
+The digital design is complete: circuit, simulation, part evidence, board, panel and 3D model. The module is on physical hold: nothing is ordered, built or measured.
 
 - [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Board and panel](hardware/tzdm-mix5-3u/README.md)
 - [Shared hardware and tools](hardware/shared/README.md)
 - [Workflow](circuit/WORKFLOW.md)
 

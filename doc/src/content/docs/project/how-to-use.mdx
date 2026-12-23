@@ -40,7 +40,7 @@ The CLIP lamp lights when the sum of the channels comes close to the supply, jus
 
 ## Fit the power cable with the power off
 
-- The red stripe goes to the **−12 V** side, pins 1 and 2.
+- The red stripe goes to the **−12 V** side, pins 1 and 2. That is the left side seen from the front, marked `-12 V RED STRIPE` on the rear.
 - The shroud takes a keyed cable one way only, and a diode in each rail blocks a reversed cable.
 
 ## Test a new board outside the case first
@@ -50,7 +50,7 @@ Use a bench supply with a current limit of 50 mA. Stop at the first step that fa
 | Step | Do | Expect |
 | --- | --- | --- |
 | 1. Shorts, no power | Measure header pins 1 and 9, VCC and VEE to ground | No short |
-| 2. Rails | Switch on ±12 V. Measure VCC and VEE at the test points | At least 11.3 V each way |
+| 2. Rails | Switch on ±12 V. Measure at the pads marked `VCC` and `VEE` | At least 11.3 V each way |
 | 3. Current | Read both rails with nothing patched | 8 mA or less |
 | 4. DC at OUT | LEVEL fully right. Turn all knobs left, to the middle and right | 5 mV or less |
 | 5. Each channel | Put +5 V on one input at a time, LEVEL fully right | Knob right: +5.0 to +5.5 V. Knob left: −5.0 to −5.5 V |

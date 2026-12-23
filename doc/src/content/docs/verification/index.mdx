@@ -44,7 +44,22 @@ TI does not allow its model to be redistributed. The script downloads it and che
 
 37 deliberately broken copies, such as a reversed potentiometer, swapped comparator inputs or a missing 22 pF capacitor, must be rejected.
 
-`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+## The board and panel pass their checks
+
+The same script rebuilds the board and compares every file. The results are on the [board page](/docs/project/tzdm-mix5-3u/#digital-checks-pass).
+
+| Check | What it proves |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper | Every net is one separate piece, traced from the shapes without trusting net names |
+| Fit | 59 distances between bodies, pads, holes, knobs, plugs and the cable, after tolerances or trial allowances |
+| Leak with the finished tracks | −66.5 dB at 1 kHz and −41.0 dB at 20 kHz in the worst case, inside the limits of −60 and −40 dB |
+
+The last check cuts the copper of each row into small charged patches and estimates the capacitance from every input to the summing nets. It leans to the high side: 29 fF at most, where the simulation above used 50 fF. The shapes inside the jack and the potentiometer are guesses.
+
+61 deliberate faults in the layout must be rejected as well.
+
+`bash verification/validate.sh` checks the simulation record, the fit, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
 
 ## Physical checks: NOT RUN
 
