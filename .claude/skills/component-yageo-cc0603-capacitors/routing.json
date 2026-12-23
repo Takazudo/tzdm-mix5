@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-cc0603jrnpo9bn220",
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "aliases": {
+        "mpn": [
+          "CC0603JRNPO9BN220"
+        ],
+        "lcsc": [
+          "C105620"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "22 pF feedback capacitor"
+        ]
+      },
+      "positive": [
+        "check CC0603JRNPO9BN220 pinout",
+        "review the 22 pF feedback capacitor CC0603JRNPO9BN220",
+        "audit C105620"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-cc0603krx7r9bb104",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "aliases": {
+        "mpn": [
+          "CC0603KRX7R9BB104"
+        ],
+        "lcsc": [
+          "C14663"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "100 nF decoupling capacitor"
+        ]
+      },
+      "positive": [
+        "check CC0603KRX7R9BB104 pinout",
+        "review the 100 nF decoupling capacitor CC0603KRX7R9BB104",
+        "audit C14663"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

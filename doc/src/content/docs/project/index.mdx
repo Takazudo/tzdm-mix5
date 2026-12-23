@@ -1,0 +1,41 @@
+---
+title: "Five-input mixer"
+description: "Eurorack 3U, 6HP mixer: five inputs with attenuverter knobs, a master level and a clip lamp. Digital design on physical hold."
+sidebar_position: 1
+---
+
+Takazudo Modular (tzdm) mixer for audio and control voltages. Each of the five inputs has its own knob, and every knob can add, silence or invert its input. One LEVEL knob sets the output.
+
+**OUT = LEVEL × (knob 1 × IN 1 + … + knob 5 × IN 5)**
+
+**Physical hold:** nothing is ordered, built or measured. All numbers here are calculated or simulated.
+
+## Six knobs and one lamp
+
+| Control | Fully left | Middle | Fully right |
+| --- | --- | --- | --- |
+| MIX 1 to 5 | −1.07, inverted | 0, silent | +1.07 |
+| LEVEL | 0 | about half | 1 |
+
+| Jack | Function |
+| --- | --- |
+| IN 1 to IN 5 (J1 to J5) | DC coupled, 100 kΩ. An unpatched input is grounded |
+| OUT (J6) | DC coupled, up to about ±11 V |
+
+The red CLIP lamp lights at about 90 % of the supply, which is about ±10.5 V at ±12 V. It watches the sum of the five channels **before** LEVEL.
+
+## One board behind a 6HP panel
+
+| | |
+| --- | --- |
+| Format | Eurorack 3U, 6HP |
+| Panel | 30.00 × 128.50 mm |
+| Board | 29.7 × 109.8 mm, 2 layers |
+| Power header | 10-pin with a shroud, ±12 V, no +5 V |
+| Supply | About 5 mA per rail when idle, 22 mA at worst |
+| Noise at OUT | 34 µV RMS, 20 Hz to 20 kHz, knobs in the middle |
+| DC at OUT | 3.5 mV or less at 25 °C, inputs open |
+
+The jacks are in the left column and the knobs in the right one, so that hanging cables stay off the knobs.
+
+Read [how to use it](/docs/project/how-to-use/) before you connect power, and [next actions](/docs/project/next-actions/) before you order.

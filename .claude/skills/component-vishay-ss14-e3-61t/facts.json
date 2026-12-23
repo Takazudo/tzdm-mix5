@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ss14-e3-61t-manufacturer",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-ds",
+      "class": "PROJECT_STATE",
+      "value": "Vishay",
+      "unit": "NONE",
+      "conditions": "Vishay General Semiconductor.",
+      "locator": "src-ss14-e3-61t-ds title block, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-orderable-identity",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "base": "SS14",
+        "suffix": "-E3 RoHS commercial grade",
+        "package_code": "61T, 7 in reel, 1800 pcs"
+      },
+      "unit": "NONE",
+      "conditions": "The ordering table shows the pattern with SS16-E3/61T as the example.",
+      "locator": "ORDERING INFORMATION (Example) table rows and MECHANICAL DATA base P/N rows, physical PDF index 0-1, printed 1-2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-limits",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VRRM_V": 40,
+        "IFAV_A": 1.0,
+        "IFSM_A": 40,
+        "TJ_max_C": 150
+      },
+      "unit": "V / A / C",
+      "conditions": "TA = 25 C.",
+      "locator": "MAXIMUM RATINGS table SS14 column, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-electrical",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VF_max_V_1A": 0.5,
+        "IR_max_mA_25C": 0.2,
+        "IR_max_mA_100C": 6.0
+      },
+      "unit": "V / mA",
+      "conditions": "Pulse tests; IR at rated DC blocking voltage.",
+      "locator": "ELECTRICAL CHARACTERISTICS table, physical PDF index 1, printed 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-polarity-land",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "polarity": "colour band = cathode",
+        "vishay_pad": "min 1.68 wide x 1.52 long, gap max 1.88, 5.28 ref",
+        "project": "KiCad D_SMA pads 2.5 x 1.8 at +/-2.0 (gap 1.5), pad 1 = cathode"
+      },
+      "unit": "mm",
+      "conditions": "Project land satisfies the Vishay minima.",
+      "locator": "PACKAGE OUTLINE DIMENSIONS and Mounting Pad Layout figure, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-pinout",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-ds",
+      "class": "PROJECT_STATE",
+      "value": "Cathode (band) = symbol pin 1 / pad 1; anode = pin 2 / pad 2",
+      "unit": "NONE",
+      "conditions": "Two-terminal SMA.",
+      "locator": "Package figure Cathode/Anode labels, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-lcsc-identity",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C47460",
+        "manufacturer": "Vishay",
+        "mpn": "SS14-E3/61T",
+        "variant": "listed model SS14-E3/61T, brand Vishay Intertech, package SMA(DO-214AC); JLCPCB library Extended; stock 98714 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C47460",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-application",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-project",
+      "class": "PROJECT_STATE",
+      "value": "D1 and D2 block a reversed power cable, one per rail. Placed as tzdm-mix5-3u: D1, D2.",
+      "unit": "NONE",
+      "conditions": "Design choice. The levels, the DC error and the loops are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-procurement",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C47460: 2 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ss14-e3-61t-mechanical-fit",
+      "record_id": "rec-ss14-e3-61t",
+      "source_id": "src-ss14-e3-61t-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

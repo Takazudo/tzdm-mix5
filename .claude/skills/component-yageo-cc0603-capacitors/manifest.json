@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-cc0603-capacitors",
+  "records": [
+    {
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "line_id": "line-cc0603jrnpo9bn220",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CC0603JRNPO9BN220",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105620",
+      "package": "0603",
+      "source_ids": [
+        "src-cc0603jrnpo9bn220-ds",
+        "src-cc0603jrnpo9bn220-jlcpcb",
+        "src-cc0603jrnpo9bn220-project"
+      ],
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn220-manufacturer",
+        "fact-cc0603jrnpo9bn220-identity",
+        "fact-cc0603jrnpo9bn220-capacitance",
+        "fact-cc0603jrnpo9bn220-tolerance",
+        "fact-cc0603jrnpo9bn220-voltage",
+        "fact-cc0603jrnpo9bn220-dielectric",
+        "fact-cc0603jrnpo9bn220-dimensions",
+        "fact-cc0603jrnpo9bn220-lcsc-identity",
+        "fact-cc0603jrnpo9bn220-application",
+        "fact-cc0603jrnpo9bn220-procurement",
+        "fact-cc0603jrnpo9bn220-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-cc0603krx7r9bb104",
+      "line_id": "line-cc0603krx7r9bb104",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14663",
+      "package": "0603",
+      "source_ids": [
+        "src-cc0603krx7r9bb104-ds",
+        "src-cc0603krx7r9bb104-jlcpcb",
+        "src-cc0603krx7r9bb104-project"
+      ],
+      "fact_ids": [
+        "fact-cc0603krx7r9bb104-manufacturer",
+        "fact-cc0603krx7r9bb104-capacitance",
+        "fact-cc0603krx7r9bb104-tolerance",
+        "fact-cc0603krx7r9bb104-voltage",
+        "fact-cc0603krx7r9bb104-dielectric",
+        "fact-cc0603krx7r9bb104-dimensions",
+        "fact-cc0603krx7r9bb104-dc-bias-rail-max",
+        "fact-cc0603krx7r9bb104-lcsc-identity",
+        "fact-cc0603krx7r9bb104-application",
+        "fact-cc0603krx7r9bb104-procurement",
+        "fact-cc0603krx7r9bb104-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

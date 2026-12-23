@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-idc2-54-01-05pzs-polarity",
+      "record_ids": [
+        "rec-idc2-54-01-05pzs"
+      ],
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-pinout"
+      ],
+      "conditions": "The shroud admits a keyed socket one way. The Schottky diodes block a reversed cable. Which side the key faces must be checked with a real cable.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

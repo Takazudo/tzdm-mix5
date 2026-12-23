@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rt0603brd0740kl",
+      "record_id": "rec-rt0603brd0740kl",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD0740KL"
+        ],
+        "lcsc": [
+          "C861392"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "40 k 0.1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD0740KL pinout",
+        "review the 40 k 0.1 % resistor RT0603BRD0740KL",
+        "audit C861392"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

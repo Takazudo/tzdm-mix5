@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-everlight-204-10surd-ds",
+      "record_id": "rec-everlight-204-10surd",
+      "document_title": "Everlight technical data sheet 204-10SURD/S530-A3, 3 mm round LED",
+      "document_number": "DLE-0002912",
+      "revision": "Rev. 5",
+      "document_date": "2016-11-24",
+      "authoritative_url": "https://datasheet.lcsc.com/datasheet/pdf/a0d8262a40a08c1d49bc80e5cf0795f6.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "a0d1c9306934e79cb49eb48cb9a85d0a4dad21aad1f55342c24c7a4812391d34",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 3,
+      "printed_page_label": "4",
+      "locator": "Page 2 (index 1), tables Absolute Maximum Ratings and Electro-Optical Characteristics; page 3 (index 2), figures; page 4 (index 3), section Package Dimensions",
+      "evidence_extract": "IF 25 mA, VR 5 V, Pd 60 mW; VF 1.7 / 2.0 / 2.4 V and IV 40 / 80 mcd at 20 mA. Lens dia 3.0 +/-0.2, flange dia 4.0 +/-0.3 and 1.0 +/-0.2 thick, height 5.2 +/-0.3, lead pitch 2.54, leads 0.5; lead 1 anode, lead 2 cathode, flat side at the cathode."
+    },
+    {
+      "source_id": "src-everlight-204-10surd-jlcpcb",
+      "record_id": "rec-everlight-204-10surd",
+      "document_title": "JLCPCB part detail C99772",
+      "document_number": "C99772",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C99772",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C99772.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "0d4acc4ad086eadc57a014bbc91fd739c512a82df1014fb10a8653230ccf1ed0",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C99772, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Everlight Elec\", \"componentCode\": \"C99772\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"204-10SURD/S530-A3\", \"componentSpecificationEn\": \"Plugin,D=3mm\", \"stockCount\": 96429}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "4b3224e90a5f85bedb0e21efde93e46fc100d03726d5404d5145dbed0a5ee70c",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-everlight-204-10surd-project",
+      "record_id": "rec-everlight-204-10surd",
+      "document_title": "Mixer circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "a17cea0cbaae3f10b92c6b7f19301491697b8250",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-mix5/blob/a17cea0cbaae3f10b92c6b7f19301491697b8250/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "89dd9f8bcf435ce09fbc5abf32a539db9e4e8faec210f4073825a9b9294725c4",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ss14-e3-61t-exact-orderable-identity",
+      "record_id": "rec-ss14-e3-61t",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ss14-e3-61t-manufacturer",
+        "fact-ss14-e3-61t-orderable-identity",
+        "fact-ss14-e3-61t-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ss14-e3-61t-electrical-limits",
+      "record_id": "rec-ss14-e3-61t",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ss14-e3-61t-limits",
+        "fact-ss14-e3-61t-electrical"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ss14-e3-61t-package-and-land",
+      "record_id": "rec-ss14-e3-61t",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ss14-e3-61t-polarity-land"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ss14-e3-61t-pinout",
+      "record_id": "rec-ss14-e3-61t",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ss14-e3-61t-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ss14-e3-61t-project-operating-point",
+      "record_id": "rec-ss14-e3-61t",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-ss14-e3-61t-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ss14-e3-61t-procurement",
+      "record_id": "rec-ss14-e3-61t",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-ss14-e3-61t-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-ss14-e3-61t-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-ss14-e3-61t-mechanical-fit",
+      "record_id": "rec-ss14-e3-61t",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-ss14-e3-61t-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ss14-e3-61t-mechanical-fit"
+      ]
+    }
+  ]
+}

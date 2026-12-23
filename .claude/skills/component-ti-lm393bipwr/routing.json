@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-lm393bipwr",
+      "record_id": "rec-lm393bipwr",
+      "aliases": {
+        "mpn": [
+          "LM393BIPWR"
+        ],
+        "lcsc": [
+          "C2869777"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "dual comparator for the clip lamp"
+        ]
+      },
+      "positive": [
+        "check LM393BIPWR pinout",
+        "review the dual comparator for the clip lamp LM393BIPWR",
+        "audit C2869777"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

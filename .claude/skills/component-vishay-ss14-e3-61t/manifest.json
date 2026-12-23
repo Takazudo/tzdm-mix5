@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "skill": "component-vishay-ss14-e3-61t",
+  "records": [
+    {
+      "record_id": "rec-ss14-e3-61t",
+      "line_id": "line-ss14-e3-61t",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "SS14-E3/61T",
+      "manufacturer": "Vishay",
+      "lcsc": "C47460",
+      "package": "SMA (DO-214AC)",
+      "source_ids": [
+        "src-ss14-e3-61t-ds",
+        "src-ss14-e3-61t-jlcpcb",
+        "src-ss14-e3-61t-project"
+      ],
+      "fact_ids": [
+        "fact-ss14-e3-61t-manufacturer",
+        "fact-ss14-e3-61t-orderable-identity",
+        "fact-ss14-e3-61t-limits",
+        "fact-ss14-e3-61t-electrical",
+        "fact-ss14-e3-61t-polarity-land",
+        "fact-ss14-e3-61t-pinout",
+        "fact-ss14-e3-61t-lcsc-identity",
+        "fact-ss14-e3-61t-application",
+        "fact-ss14-e3-61t-procurement",
+        "fact-ss14-e3-61t-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ss14-e3-61t-drop"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

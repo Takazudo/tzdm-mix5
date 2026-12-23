@@ -1,0 +1,147 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-idc2-54-01-05pzs",
+    "record_id": "rec-idc2-54-01-05pzs",
+    "manufacturer": "XUNPU",
+    "mpn": "IDC2.54-01-05PZS",
+    "package": "IDC-Header_2x05_XUNPU_Vertical",
+    "variant_notes": "Parametric geometry for fit checks and views; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-mix5.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl"
+    ],
+    "formats": [
+      "wrl",
+      "features written into the assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down; h above the mounting face); WRL in KiCad 0.1 inch units",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: socket_h, bend.",
+    "evidence": [
+      "XUNPU drawing IDC2.54-01-NPZS rev A (LCSC mirror): SHEET 1F1",
+      "Wurth Elektronik 61201023021 rev 001.001, page 1/6: a fit reference, not a fitted part"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-idc2-54-01-05pzs-drawing": "6f20837d258eca403f1293ee810dce4edfd65b1278723b3ccd79851bca26cc60",
+      "src-61201023021-ds": "261f22de9c40c0fbcee220d51adb132114c6bc2d45d9c75bbb358244b5105cde",
+      "hardware/shared/lib/tzdm-mix5.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod": "ed6b72c866b9593585ff7652c57d315626f774fad290fd48fdddccb741215994"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "length": {
+        "value": 20.3,
+        "status": "dimensioned",
+        "locator": "B + 7.6 = 20.30 +/-0.3"
+      },
+      "width": {
+        "value": 8.9,
+        "status": "dimensioned",
+        "locator": "top view, 8.90 +/-0.15"
+      },
+      "body_depth": {
+        "value": 8.9,
+        "status": "dimensioned",
+        "locator": "front view, 8.90 +/-0.15"
+      },
+      "cavity": {
+        "value": 6.5,
+        "status": "dimensioned",
+        "locator": "front view, 6.50 from the rim to the floor"
+      },
+      "terminal_len": {
+        "value": 3.2,
+        "status": "dimensioned",
+        "locator": "front view, 3.20 +/-0.25"
+      },
+      "contact": {
+        "value": 0.64,
+        "status": "dimensioned",
+        "locator": "0.64 SQ"
+      },
+      "key_w": {
+        "value": 4.5,
+        "status": "dimensioned",
+        "locator": "front view, key slot 4.50 +/-0.2"
+      },
+      "socket_length": {
+        "value": 17.38,
+        "status": "dimensioned",
+        "locator": "Wurth Open view L +/-0.15"
+      },
+      "socket_width": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "Wurth bottom view 6.0 body width"
+      },
+      "socket_h": {
+        "value": 15.7,
+        "status": "scaled",
+        "locator": "Wurth Close view: body 6.9 plus strain relief 8.8 from the line work; hold +/-0.9"
+      },
+      "bend": {
+        "value": 10.0,
+        "status": "trial",
+        "locator": "UNSOURCED, project trial cable bend above the strain relief (12 worst)"
+      }
+    },
+    "output_sha256": {
+      "IDC-Header_2x05_XUNPU_Vertical features (canonical JSON)": "1716ab8aff78ba70a3f89444514490d69429bba412d552f9e21013cbf5b6e536",
+      "hardware/shared/lib/tzdm-mix5.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl": "40c266c39b18cb47b6c90a71e8337a636fad67e87665ba85df1dcfb8b4234edc"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-mix5:IDC-Header_2x05_XUNPU_Vertical",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-mix5.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the face of the board that the body sits on"
+  },
+  "checks": {
+    "performed": [
+      "drawing dimensions against the parameters",
+      "pad positions against the footprint"
+    ],
+    "remaining_physical_checks": [
+      "side of the key slot against pin 1",
+      "height of a mated cable"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

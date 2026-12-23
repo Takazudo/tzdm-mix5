@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-manufacturer",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Littelfuse",
+      "unit": "NONE",
+      "conditions": "LCSC copy of the Littelfuse data sheet revised 03/22/17; not read on a Littelfuse host.",
+      "locator": "Title block and footer, PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-exact-identity",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-primary-unavailable",
+      "class": "PROJECT_STATE",
+      "value": "1206L016WR: 1206L series, 0.16 A hold, tape and reel. No manufacturer-hosted copy was read.",
+      "unit": "NONE",
+      "conditions": "Ordering table of the distributor copy.",
+      "locator": "Requested table: ordering information (unavailable)",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-current",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "hold_A_20C": 0.16,
+        "trip_A_20C": 0.37,
+        "hold_A_50C": 0.12,
+        "time_to_trip_s_at_1A": 0.3
+      },
+      "unit": "A / s",
+      "conditions": "LCSC copy of the Littelfuse data sheet revised 03/22/17; not read on a Littelfuse host. Still air.",
+      "locator": "Electrical Characteristics table row 1206L016, PDF index 0; Temperature Rerating table, PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-limits",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "Vmax_V": 30,
+        "Imax_A": 100
+      },
+      "unit": "V / A",
+      "conditions": "LCSC copy of the Littelfuse data sheet revised 03/22/17; not read on a Littelfuse host.",
+      "locator": "Electrical Characteristics table row 1206L016, PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-resistance",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "Rmin_ohm": 1.2,
+        "R1max_ohm": 4.5
+      },
+      "unit": "ohm",
+      "conditions": "LCSC copy of the Littelfuse data sheet revised 03/22/17; not read on a Littelfuse host. R1max is one hour after a trip or reflow at 20 C.",
+      "locator": "Electrical Characteristics table row 1206L016, PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-pinout",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Two terminals, no polarity",
+      "unit": "NONE",
+      "conditions": "LCSC copy of the Littelfuse data sheet revised 03/22/17; not read on a Littelfuse host.",
+      "locator": "Dimensions figure, PDF index 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-dimensions",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "length_mm": "3.00-3.40",
+        "width_mm": "1.50-1.80",
+        "height_mm": "0.65-1.45",
+        "project_land": "KiCad R_1206_3216Metric, which matches the drawn layout of 1.0 x 1.8 pads with a 1.8 gap"
+      },
+      "unit": "mm",
+      "conditions": "LCSC copy of the Littelfuse data sheet revised 03/22/17; not read on a Littelfuse host.",
+      "locator": "Dimensions and Recommended Pad Layout table, PDF index 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-lcsc-identity",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C151161",
+        "manufacturer": "Littelfuse",
+        "mpn": "1206L016WR",
+        "variant": "listed model 1206L016WR, brand Littelfuse, package 1206; JLCPCB library Extended; stock 6576 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C151161",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-application",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-project",
+      "class": "PROJECT_STATE",
+      "value": "F1 and F2, one per rail. Placed as tzdm-mix5-3u: F1, F2.",
+      "unit": "NONE",
+      "conditions": "Design choice. The levels, the DC error and the loops are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-procurement",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C151161: 2 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-littelfuse-1206l016wr-mechanical-fit",
+      "record_id": "rec-littelfuse-1206l016wr",
+      "source_id": "src-littelfuse-1206l016wr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

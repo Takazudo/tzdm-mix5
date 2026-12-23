@@ -1,5 +1,18 @@
 # tzdm-mix5
 
-Five-input attenuverting mixer for Eurorack 3U, 6HP. Part of Takazudo Modular (tzdm).
+Five-input attenuverting mixer for Eurorack 3U, 6HP, from Takazudo Modular (tzdm). Each input has a knob from −1 through 0 to +1. A LEVEL knob sets the output, and a red lamp shows clipping.
 
-Work in progress. Nothing is ordered, built or measured.
+The circuit, its simulation and the part evidence are done. The board and panel are the next step. The module is on physical hold: nothing is ordered, built or measured.
+
+- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Shared hardware and tools](hardware/shared/README.md)
+- [Workflow](circuit/WORKFLOW.md)
+
+```sh
+pnpm install
+pnpm dev                       # documentation site
+bash verification/validate.sh  # offline checks
+bash verification/kicad.sh     # KiCad 10.0.9 checks
+python3 hardware/shared/sim/run.py  # simulation: ngspice 42 and numpy, downloads the TI model
+node verification/browser.mjs  # 3D viewer and page screenshots, after pnpm build; needs Playwright
+```

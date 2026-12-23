@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-opa4197ipwr",
+      "record_id": "rec-opa4197ipwr",
+      "aliases": {
+        "mpn": [
+          "OPA4197IPWR"
+        ],
+        "lcsc": [
+          "C2057327"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "quad op amp"
+        ]
+      },
+      "positive": [
+        "check OPA4197IPWR pinout",
+        "review the quad op amp OPA4197IPWR",
+        "audit C2057327"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

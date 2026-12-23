@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "skill": "component-everlight-204-10surd",
+  "records": [
+    {
+      "record_id": "rec-everlight-204-10surd",
+      "line_id": "line-everlight-204-10surd",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "204-10SURD/S530-A3",
+      "manufacturer": "Everlight",
+      "lcsc": "C99772",
+      "package": "3 mm round LED, 2.54 mm lead pitch (THT)",
+      "source_ids": [
+        "src-everlight-204-10surd-ds",
+        "src-everlight-204-10surd-jlcpcb",
+        "src-everlight-204-10surd-project"
+      ],
+      "fact_ids": [
+        "fact-everlight-204-10surd-manufacturer",
+        "fact-everlight-204-10surd-exact-identity",
+        "fact-everlight-204-10surd-pinout",
+        "fact-everlight-204-10surd-limits",
+        "fact-everlight-204-10surd-electrical",
+        "fact-everlight-204-10surd-low-current",
+        "fact-everlight-204-10surd-dimensions",
+        "fact-everlight-204-10surd-soldering",
+        "fact-everlight-204-10surd-lcsc-identity",
+        "fact-everlight-204-10surd-application",
+        "fact-everlight-204-10surd-procurement",
+        "fact-everlight-204-10surd-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-everlight-204-10surd-panel",
+        "int-everlight-204-10surd-polarity"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

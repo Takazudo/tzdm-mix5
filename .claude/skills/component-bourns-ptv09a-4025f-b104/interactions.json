@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ptv09a-4025f-b104-centre",
+      "record_ids": [
+        "rec-ptv09a-4025f-b104"
+      ],
+      "fact_ids": [
+        "fact-ptv09a-4025f-b104-ratings",
+        "fact-ptv09a-4025f-b104-pinout-rotation"
+      ],
+      "conditions": "A MIX knob is silent where both parts of the track are equal, which is not exactly the mechanical centre: this model has no detent. The +/-20 % track tolerance changes neither the gain at the ends nor the silence at the electrical centre.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

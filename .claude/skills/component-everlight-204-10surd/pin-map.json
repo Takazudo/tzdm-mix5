@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-everlight-204-10surd",
+      "record_id": "rec-everlight-204-10surd",
+      "symbol": "LED",
+      "footprint": "LED_D3.0mm_Everlight_204-10SURD",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "K",
+          "footprint_pad": "1",
+          "function": "cathode (shorter lead, flat side; lead 2 of the drawing)",
+          "net": "D3: LAMP_K"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "A",
+          "footprint_pad": "2",
+          "function": "anode (longer lead; lead 1 of the drawing)",
+          "net": "D3: LAMP_A"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

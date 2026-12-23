@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-opa4197ipwr-capacitive-load",
+      "record_ids": [
+        "rec-opa4197ipwr"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-output-swing"
+      ],
+      "conditions": "The 1 k output resistor is inside the feedback loop, with 1 nF from the amplifier output to its inverting input, so that OUT has almost no resistance at low frequencies. The simulated phase margin with 0 to 10 nF of cable is in hardware/shared/sim/results.json.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-opa4197ipwr-offset",
+      "record_ids": [
+        "rec-opa4197ipwr"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-offset-voltage",
+        "fact-opa4197ipwr-bias-current"
+      ],
+      "conditions": "With several knobs at an end the noise gain of the summing stages multiplies the 100 uV offset. The worst sum at OUT is in hardware/shared/sim/results.json and holds at 25 C.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

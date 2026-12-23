@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-idc2-54-01-05pzs",
+      "record_id": "rec-idc2-54-01-05pzs",
+      "symbol": "Conn_02x05_Odd_Even",
+      "footprint": "IDC-Header_2x05_XUNPU_Vertical",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "-12 V",
+          "net": "P1: NEG_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "-12 V",
+          "net": "P1: NEG_RAW"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "3",
+          "footprint_pad": "3",
+          "function": "GND",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "4",
+          "footprint_pad": "4",
+          "function": "GND",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "5",
+          "footprint_pad": "5",
+          "function": "GND",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "6",
+          "footprint_pad": "6",
+          "function": "GND",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "7",
+          "footprint_pad": "7",
+          "function": "GND",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "8",
+          "footprint_pad": "8",
+          "function": "GND",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "9",
+          "footprint_pad": "9",
+          "function": "+12 V",
+          "net": "P1: POS_RAW"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "10",
+          "footprint_pad": "10",
+          "function": "+12 V",
+          "net": "P1: POS_RAW"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

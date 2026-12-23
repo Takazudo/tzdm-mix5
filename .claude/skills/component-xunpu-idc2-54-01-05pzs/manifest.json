@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "skill": "component-xunpu-idc2-54-01-05pzs",
+  "records": [
+    {
+      "record_id": "rec-idc2-54-01-05pzs",
+      "line_id": "line-idc2-54-01-05pzs",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "IDC2.54-01-05PZS",
+      "manufacturer": "XUNPU",
+      "lcsc": "C7501626",
+      "package": "2x5 shrouded header, 2.54 mm (THT)",
+      "source_ids": [
+        "src-idc2-54-01-05pzs-drawing",
+        "src-idc2-54-01-05pzs-primary-unavailable",
+        "src-idc2-54-01-05pzs-doepfer-bus",
+        "src-idc2-54-01-05pzs-jlcpcb",
+        "src-idc2-54-01-05pzs-project"
+      ],
+      "fact_ids": [
+        "fact-idc2-54-01-05pzs-manufacturer",
+        "fact-idc2-54-01-05pzs-exact-identity",
+        "fact-idc2-54-01-05pzs-ratings",
+        "fact-idc2-54-01-05pzs-body",
+        "fact-idc2-54-01-05pzs-land",
+        "fact-idc2-54-01-05pzs-pinout",
+        "fact-idc2-54-01-05pzs-cable",
+        "fact-idc2-54-01-05pzs-lcsc-identity",
+        "fact-idc2-54-01-05pzs-application",
+        "fact-idc2-54-01-05pzs-procurement",
+        "fact-idc2-54-01-05pzs-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-idc2-54-01-05pzs-polarity"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "electrical limits",
+        "package and land",
+        "pinout",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

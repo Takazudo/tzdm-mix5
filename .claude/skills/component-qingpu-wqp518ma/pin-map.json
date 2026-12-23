@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-wqp518ma",
+      "record_id": "rec-wqp518ma",
+      "symbol": "WQP518MA",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA",
+      "pins": [
+        {
+          "symbol_pin": "T",
+          "name": "Tip",
+          "footprint_pad": "T",
+          "function": "tip contact (drawing pin 3)",
+          "net": "J1: IN1, J2: IN2, J3: IN3, J4: IN4, J5: IN5, J6: OUT"
+        },
+        {
+          "symbol_pin": "S",
+          "name": "Sleeve",
+          "footprint_pad": "S",
+          "function": "sleeve/bushing terminal (drawing pin 1)",
+          "net": "J1/J2/J3/J4/J5/J6: GND"
+        },
+        {
+          "symbol_pin": "TN",
+          "name": "Tip-normal",
+          "footprint_pad": "TN",
+          "function": "tip normalling switch (drawing pin 2), to GND on the inputs",
+          "net": "J1/J2/J3/J4/J5: GND, J6: no connection"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

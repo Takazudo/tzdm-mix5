@@ -1,0 +1,41 @@
+# Dependencies and build output
+node_modules
+doc/dist
+doc/.zfb
+doc/.zfb-build/
+
+# Runtime caches (never committed; generated MDX and preflight ARE committed)
+.zudo-doc/
+.circuit-cache/
+
+# zudo-doc's own generated Claude Code resource docs (regenerated on every
+# build/check/dev from .claude/ — same convention zudo-doc itself uses)
+doc/src/content/docs/claude/
+doc/src/content/docs/claude-md/
+doc/src/content/docs/claude-commands/
+doc/src/content/docs/claude-skills/
+doc/src/content/docs/claude-agents/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+visual-results/
+
+# Static deployment output
+.cloudflare/
+.wrangler/
+
+# KiCad local state and generator caches
+*.kicad_prl
+~*.lck
+__pycache__/
+hardware/shared/gen/.symbol.tmp
+
+# Interactive 3D viewer output, written by doc/viewer/build.mjs from the pinned sources
+doc/public/viewer/
+doc/public/img/

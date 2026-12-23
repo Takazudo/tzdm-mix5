@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-opa4197ipwr",
+      "record_id": "rec-opa4197ipwr",
+      "symbol": "OPA4197IPWR",
+      "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "OUT A",
+          "footprint_pad": "1",
+          "function": "OUT A (TI PW pin 1)",
+          "net": "U1: SUM_A_OUT"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "-IN A",
+          "footprint_pad": "2",
+          "function": "-IN A (TI PW pin 2)",
+          "net": "U1: SUM_A"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "+IN A",
+          "footprint_pad": "3",
+          "function": "+IN A (TI PW pin 3)",
+          "net": "U1: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "V+",
+          "footprint_pad": "4",
+          "function": "V+ (TI PW pin 4)",
+          "net": "U1: VCC"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "+IN B",
+          "footprint_pad": "5",
+          "function": "+IN B (TI PW pin 5)",
+          "net": "U1: GND"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "-IN B",
+          "footprint_pad": "6",
+          "function": "-IN B (TI PW pin 6)",
+          "net": "U1: SUM_B"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "OUT B",
+          "footprint_pad": "7",
+          "function": "OUT B (TI PW pin 7)",
+          "net": "U1: SUM"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "OUT C",
+          "footprint_pad": "8",
+          "function": "OUT C (TI PW pin 8)",
+          "net": "U1: DRIVE"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "-IN C",
+          "footprint_pad": "9",
+          "function": "-IN C (TI PW pin 9)",
+          "net": "U1: SENSE_OUT"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "+IN C",
+          "footprint_pad": "10",
+          "function": "+IN C (TI PW pin 10)",
+          "net": "U1: LEVEL_IN"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "V-",
+          "footprint_pad": "11",
+          "function": "V- (TI PW pin 11)",
+          "net": "U1: VEE"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "+IN D",
+          "footprint_pad": "12",
+          "function": "+IN D (TI PW pin 12)",
+          "net": "U1: GND"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "-IN D",
+          "footprint_pad": "13",
+          "function": "-IN D (TI PW pin 13)",
+          "net": "U1: PARK"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "OUT D",
+          "footprint_pad": "14",
+          "function": "OUT D (TI PW pin 14)",
+          "net": "U1: PARK"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

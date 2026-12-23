@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-opa4197ipwr-ds",
+      "record_id": "rec-opa4197ipwr",
+      "document_title": "OPAx197 36-V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifiers",
+      "document_number": "SBOS737C",
+      "revision": "C",
+      "document_date": "March 2018",
+      "authoritative_url": "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "27653a7d5e965cbb2d23f7998919ebd774efd5cd3e126b8f0881469ae91166fd",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 3,
+      "printed_page_label": "4",
+      "locator": "Section 5 Pin Configuration and Functions, table Pin Functions: OPA2197 and OPA4197, PW (TSSOP) column",
+      "evidence_extract": "Bytes re-downloaded 2026-12-17 and hashed. OPA4197 PW pins: OUT A 1, -IN A 2, +IN A 3, V+ 4, +IN B 5, -IN B 6, OUT B 7, OUT C 8, -IN C 9, +IN C 10, V- 11, +IN D 12, -IN D 13, OUT D 14."
+    },
+    {
+      "source_id": "src-opa4197ipwr-jlcpcb",
+      "record_id": "rec-opa4197ipwr",
+      "document_title": "JLCPCB part detail C2057327",
+      "document_number": "C2057327",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C2057327",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C2057327.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "7f60bc4181f88deb6d44593615662804e08d4f7bb45fd2742896125505a6e871",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C2057327, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Texas Instruments\", \"componentCode\": \"C2057327\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"OPA4197IPWR\", \"componentSpecificationEn\": \"TSSOP-14\", \"stockCount\": 332}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "f63fb84d003e857bbe41d0375117ff218f6482d0d47d4212552d9e1bfb546762",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-opa4197ipwr-project",
+      "record_id": "rec-opa4197ipwr",
+      "document_title": "Mixer circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "a17cea0cbaae3f10b92c6b7f19301491697b8250",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-mix5/blob/a17cea0cbaae3f10b92c6b7f19301491697b8250/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "89dd9f8bcf435ce09fbc5abf32a539db9e4e8faec210f4073825a9b9294725c4",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

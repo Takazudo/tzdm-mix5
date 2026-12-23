@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ss14-e3-61t-drop",
+      "record_ids": [
+        "rec-ss14-e3-61t"
+      ],
+      "fact_ids": [
+        "fact-ss14-e3-61t-electrical"
+      ],
+      "conditions": "The forward drop lowers both rails by up to 0.5 V. The clip thresholds follow the rails, so the lamp keeps its margin.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

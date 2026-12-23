@@ -1,0 +1,61 @@
+---
+title: "How to use it"
+description: "Mixing audio, adding and inverting control voltages, the clip lamp, the power cable and the first power-up."
+sidebar_position: 2
+---
+
+## Mix audio
+
+Patch up to five sources and turn their knobs right from the middle. Two signals of ±5 V at full already reach the clip lamp, so with more sources keep the knobs lower. Three quarters of the way to the right gives a gain of about 0.45.
+
+A knob turned left gives the same loudness as turned right, but inverted. You hear a difference only when the same sound also arrives on another channel: then the two subtract.
+
+## Add and invert control voltages
+
+- **Add:** a sequence on IN 1 and a slow LFO on IN 2 make a moving sequence.
+- **Invert:** turn the knob left. An envelope then pulls a filter down instead of up.
+- **Attenuate:** the knob also reduces the voltage in either direction.
+- **As a single inverter:** use one input, its knob fully left and LEVEL fully right. The gain is about −1.07. Turn LEVEL back a little for exactly −1.
+
+There is no built-in voltage source. An unpatched channel adds nothing.
+
+**It is not calibrated for pitch.** The gain at the end of a knob is between 1.00 and 1.10, so a 1 V/octave signal through the mixer goes out of tune. Tune the oscillator to the mixed signal by ear, or keep pitch out of the mixer.
+
+## The middle of a knob has no click
+
+The knobs have no centre detent. The silent point is close to the middle but not exactly there, because the track of a potentiometer is never perfectly even. Turn the knob until the sound disappears, or pull the cable.
+
+## The lamp means: turn the MIX knobs down
+
+The CLIP lamp lights when the sum of the channels comes close to the supply, just before it is cut off. **LEVEL does not help,** because it comes after the sum: it only makes a clipped signal quieter. Turn the MIX knobs towards the middle until the lamp stays off.
+
+- The lamp does not hold short peaks. A very short peak gives a faint flash.
+- With inputs above ±5 V one case can escape the lamp: when several loud channels turned right are cancelled by channels turned left, the first amplifier can clip while the sum stays small.
+
+## Patch it safely
+
+- A short from OUT to ground does no harm.
+- ±12 V on every input does no harm, also with the module off.
+- Do not connect a supply rail to OUT. Its 1 kΩ resistor would take up to about 0.55 W and is made for 0.25 W.
+
+## Fit the power cable with the power off
+
+- The red stripe goes to the **−12 V** side, pins 1 and 2.
+- The shroud takes a keyed cable one way only, and a diode in each rail blocks a reversed cable.
+
+## Test a new board outside the case first
+
+Use a bench supply with a current limit of 50 mA. Stop at the first step that fails.
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1. Shorts, no power | Measure header pins 1 and 9, VCC and VEE to ground | No short |
+| 2. Rails | Switch on ±12 V. Measure VCC and VEE at the test points | At least 11.3 V each way |
+| 3. Current | Read both rails with nothing patched | 8 mA or less |
+| 4. DC at OUT | LEVEL fully right. Turn all knobs left, to the middle and right | 5 mV or less |
+| 5. Each channel | Put +5 V on one input at a time, LEVEL fully right | Knob right: +5.0 to +5.5 V. Knob left: −5.0 to −5.5 V |
+| 6. Clip lamp | Put +7 V on inputs 1 and 2 and turn both knobs right slowly, then left | The lamp lights near ±10.5 V at the `SUM` test point, in both directions |
+| 7. Middle | Put 1 kHz and then 20 kHz at ±5 V on one input and find the quietest knob position | About 60 dB and 40 dB below full |
+| 8. Hum | Inputs open, all knobs right, LEVEL right. Listen, and move a hand near the panel | Write it down; no limit exists yet |
+| 9. Scratching | Turn every knob slowly with a signal | Write it down; contact noise is not simulated |
+| 10. Short | Short OUT to ground with a full signal | It recovers at once, and the 1 kΩ resistor stays only warm |

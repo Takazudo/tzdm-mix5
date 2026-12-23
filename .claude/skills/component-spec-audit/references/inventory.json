@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "generator_specs": [],
+  "assertions": {
+    "orderable_lines": 21,
+    "fitted_lines": 21,
+    "dnp_or_hand_fit_lines": 0,
+    "fitted_placements": 49,
+    "dnp_placements": 0
+  },
+  "exclusions": [],
+  "lines": [
+    {
+      "line_id": "line-wqp518ma",
+      "mpn": "WQP518MA",
+      "manufacturer": "Qingpu",
+      "lcsc": "",
+      "package": "3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)",
+      "dnp": false,
+      "owner_skill": "component-qingpu-wqp518ma",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "3.5 mm panel jack",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "J3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "J4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "J5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "J6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ptv09a-4025f-b104",
+      "mpn": "PTV09A-4025F-B104",
+      "manufacturer": "Bourns",
+      "lcsc": "C5830005",
+      "package": "9 mm potentiometer, rear mount, 25 mm flat shaft (THT)",
+      "dnp": false,
+      "owner_skill": "component-bourns-ptv09a-4025f-b104",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 k linear panel potentiometer",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "RV1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "RV2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "RV3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "RV4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "RV5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "RV6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-everlight-204-10surd",
+      "mpn": "204-10SURD/S530-A3",
+      "manufacturer": "Everlight",
+      "lcsc": "C99772",
+      "package": "3 mm round LED, 2.54 mm lead pitch (THT)",
+      "dnp": false,
+      "owner_skill": "component-everlight-204-10surd",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "red 3 mm lamp",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "D3",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-opa4197ipwr",
+      "mpn": "OPA4197IPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2057327",
+      "package": "TSSOP-14 (PW)",
+      "dnp": false,
+      "owner_skill": "component-ti-opa4197ipwr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "quad op amp",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "U1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-lm393bipwr",
+      "mpn": "LM393BIPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2869777",
+      "package": "TSSOP-8 (PW)",
+      "dnp": false,
+      "owner_skill": "component-ti-lm393bipwr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "dual comparator for the clip lamp",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "U2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ss14-e3-61t",
+      "mpn": "SS14-E3/61T",
+      "manufacturer": "Vishay",
+      "lcsc": "C47460",
+      "package": "SMA (DO-214AC)",
+      "dnp": false,
+      "owner_skill": "component-vishay-ss14-e3-61t",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "rail reverse-polarity Schottky",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "D1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "D2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-littelfuse-1206l016wr",
+      "mpn": "1206L016WR",
+      "manufacturer": "Littelfuse",
+      "lcsc": "C151161",
+      "package": "1206",
+      "dnp": false,
+      "owner_skill": "component-littelfuse-1206l016wr",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "rail resettable fuse",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "F1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "F2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-idc2-54-01-05pzs",
+      "mpn": "IDC2.54-01-05PZS",
+      "manufacturer": "XUNPU",
+      "lcsc": "C7501626",
+      "package": "2x5 shrouded header, 2.54 mm (THT)",
+      "dnp": false,
+      "owner_skill": "component-xunpu-idc2-54-01-05pzs",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "shrouded Eurorack 10-pin power header",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "P1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-074k7l",
+      "mpn": "RC0603FR-074K7L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C99782",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "4.7 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R10",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-078k2l",
+      "mpn": "RC0603FR-078K2L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114637",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "8.2 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R19",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0710kl",
+      "mpn": "RC0603FR-0710KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C98220",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R18",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0712k1l",
+      "mpn": "RC0603FR-0712K1L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C123417",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "12.1 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R17",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-07100kl",
+      "mpn": "RC0603FR-07100KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14675",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R14",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-07107kl",
+      "mpn": "RC0603FR-07107KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C245894",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "107 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R8",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-071ml",
+      "mpn": "RC0603FR-071ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105578",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 M 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R9",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc1206fr-071kl",
+      "mpn": "RC1206FR-071KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C131398",
+      "package": "1206",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 k 1206 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R11",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rt0603brd0740kl",
+      "mpn": "RT0603BRD0740KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C861392",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rt-precision-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "40 k 0.1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "R7",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn220",
+      "mpn": "CC0603JRNPO9BN220",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105620",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-capacitors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "22 pF feedback capacitor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C5",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603krx7r9bb104",
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14663",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-capacitors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 nF decoupling capacitor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C10",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl10c102jb8nnnc",
+      "mpn": "CL10C102JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C163508",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 nF C0G capacitor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl31a106kbhnnne",
+      "mpn": "CL31A106KBHNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C13585",
+      "package": "1206",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 uF rail bulk capacitor",
+      "placements": [
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-mix5-3u",
+          "refdes": "C2",
+          "dnp": false
+        }
+      ]
+    }
+  ]
+}

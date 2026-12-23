@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-lm393bipwr-split-supply",
+      "record_ids": [
+        "rec-lm393bipwr"
+      ],
+      "fact_ids": [
+        "fact-lm393bipwr-supply-absolute",
+        "fact-lm393bipwr-common-mode-range"
+      ],
+      "conditions": "The GND pin sits on the -12 V rail, so the part sees both rails together: 25.2 V at most, inside its 36 V. The sensed voltage stays within +/-6.3 V, 5 V below the positive rail, inside the common-mode range.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
