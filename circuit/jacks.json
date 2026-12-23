@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-mix5",
+  "jacks": {
+    "IN 1": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 99000.0, "safe_v": [-12, 12], "clean_v": 10, "sheet": "", "settings": {"knobs": {"MIX 1": 1}}},
+    "IN 2": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 99000.0, "safe_v": [-12, 12], "clean_v": 10, "sheet": "", "settings": {"knobs": {"MIX 2": 1}}},
+    "IN 3": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 99000.0, "safe_v": [-12, 12], "clean_v": 10, "sheet": "", "settings": {"knobs": {"MIX 3": 1}}},
+    "IN 4": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 99000.0, "safe_v": [-12, 12], "clean_v": 10, "sheet": "", "settings": {"knobs": {"MIX 4": 1}}},
+    "IN 5": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 99000.0, "safe_v": [-12, 12], "clean_v": 10, "sheet": "", "settings": {"knobs": {"MIX 5": 1}}},
+    "OUT": {"direction": "out", "kinds": ["audio", "cv"], "ohm": 7, "volts": [-11, 11], "sheet": "", "settings": {}}
+  }
+}
