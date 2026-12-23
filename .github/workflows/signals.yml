@@ -1,0 +1,15 @@
+# Joins this module with the other tzdm modules in simulation. The check lives in tzdm-central: signals/README.md
+name: signals
+on:
+  pull_request:
+    paths: ['hardware/**', 'circuit/jacks.json', '.github/workflows/signals.yml']
+permissions:
+  contents: read
+concurrency:
+  group: signals-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  with-other-modules:
+    uses: Takazudo/tzdm-central/.github/workflows/signals.yml@main
+    with:
+      module: tzdm-mix5
