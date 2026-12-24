@@ -135,14 +135,14 @@ def check_nets(variant: str, nets: dict[str, set], kinds: dict[str, str] | None 
         tip = pin(jack, 'T')
         r_in, wiper = t.through(tip, '100k', f'IN {n}')
         t.members(tip, [(jack, 'T'), *ends(tip, r_in)], f'IN {n} tip')
-        found = t.on(wiper, 'pot')
+        found = t.on(wiper, 'click pot')
         if not t.need(found == [(f'RV{n}', WIPER)], f'IN {n}: the input resistor does not reach the wiper of RV{n} but {found}'):
             continue
         pots[n] = found[0][0]
         t.members(wiper, [(r_in, '2' if pin(r_in, '2') == wiper else '1'), found[0]], f'IN {n} wiper')
         for end in sums:
             sums[end].add(pin(pots[n], end))
-    for ref in [r for r, k in kinds.items() if k == 'pot']:
+    for ref in [r for r, k in kinds.items() if k in ('pot', 'click pot')]:
         for number in MOUNTS:
             t.need(pin(ref, number) == gnd, f'{ref}: mounting tab {number} is on {pin(ref, number)}')
     if not t.need(all(len(s) == 1 for s in sums.values()) and sums[CW] != sums[CCW] and len(pots) == 5,

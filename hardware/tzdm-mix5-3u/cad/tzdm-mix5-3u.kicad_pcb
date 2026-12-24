@@ -142,7 +142,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4025F-B104"
+		(property "MPN" "PTV09A-4225F-B104"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -164,7 +164,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5830005"
+		(property "LCSC" "C5848796"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -826,7 +826,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4025F-B104"
+		(property "MPN" "PTV09A-4225F-B104"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -848,7 +848,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5830005"
+		(property "LCSC" "C5848796"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1478,7 +1478,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4025F-B104"
+		(property "MPN" "PTV09A-4225F-B104"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1500,7 +1500,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5830005"
+		(property "LCSC" "C5848796"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1726,7 +1726,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4025F-B104"
+		(property "MPN" "PTV09A-4225F-B104"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1748,7 +1748,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5830005"
+		(property "LCSC" "C5848796"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2222,7 +2222,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4025F-B104"
+		(property "MPN" "PTV09A-4225F-B104"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2244,7 +2244,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5830005"
+		(property "LCSC" "C5848796"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

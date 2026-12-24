@@ -23,6 +23,8 @@ _R, _C = 'R_0603_1608Metric', 'C_0603_1608Metric'
 LINES = {
     'jack': ('WQP518MA', 'J', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
     'pot': ('PTV09A', 'RV', '100k linear', POT_FP, 'PTV09A-4025F-B104', 'Bourns', 'C5830005'),
+    # Zero in the middle, so with a centre click: https://tzdm.zudolab.dev/docs/architecture/rules/
+    'click pot': ('PTV09A', 'RV', '100k linear', POT_FP, 'PTV09A-4225F-B104', 'Bourns', 'C5848796'),
     'lamp': ('LED', 'D', 'red 3 mm', LAMP_FP, '204-10SURD/S530-A3', 'Everlight', 'C99772'),
     'opamp': ('OPA4197IPWR', 'U', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),
     'comparator': ('LM393BIPWR', 'U', 'LM393BIPWR', 'TSSOP-8_4.4x3mm_P0.65mm', 'LM393BIPWR', 'Texas Instruments', 'C2869777'),
@@ -83,7 +85,7 @@ def _mixer() -> Sheet:
         # Clockwise turns the current into SUM_A, which is inverted twice; counter-clockwise into SUM_B, inverted once.
         return (_part('jack', n, 0, row, {'T': f'IN{n}', 'S': GND, 'TN': GND}, f'IN {n}; the switch contact grounds an unpatched input'),
                 _part('100k', n, 0.9, row, {'1': f'IN{n}', '2': f'WIPER{n}'}, f'IN {n} input resistor'),
-                _part('pot', n, 1.8, row, {'1': 'SUM_B', '2': f'WIPER{n}', '3': 'SUM_A', '4': GND, '5': GND}, f'MIX {n}'))
+                _part('click pot', n, 1.8, row, {'1': 'SUM_B', '2': f'WIPER{n}', '3': 'SUM_A', '4': GND, '5': GND}, f'MIX {n}'))
     quad, window = 'two summing stages and the output driver', 'clip window comparator'
     return Sheet('mixer', 'Five inputs, two summing nodes, level, output and clip lamp', (
         *(p for n in CHANNELS for p in channel(n)),

@@ -8,7 +8,7 @@
       "sha256": "7a86ac5ce03a596c988ec35a16ccad90a1c12f35f3a0f849438814abe3fa9a18",
       "bytes": 2231264,
       "sources": {
-        "hardware/tzdm-mix5-3u/cad/tzdm-mix5-3u.kicad_pcb": "e7ea31822332f8bd89e2bd760ea12aa2456cdd610c5c6e80368088b8490302dc",
+        "hardware/tzdm-mix5-3u/cad/tzdm-mix5-3u.kicad_pcb": "b265d0cf9962f3fc97951e15ad65c9b2fc73910f091671531483db865a4452fb",
         "hardware/tzdm-mix5-3u/cad/tzdm-mix5-3u-panel.kicad_pcb": "1114775d4d09f89fe8640caa64b456cb1bd3e48755a6c81dddeefd762d0a984c",
         "hardware/shared/gen/model_geometry.py": "b9a1cfef50435c6363fb9c01a727b802d071703b730e3820ef8d027853160146"
       }
