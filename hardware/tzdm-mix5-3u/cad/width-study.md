@@ -6,17 +6,17 @@ The jacks and the potentiometers stand in two columns. The power header lies acr
 
 | Strip | Card width needed |
 | --- | --- |
-| Jack and potentiometer in one row | 22.70 |
-| The same with the lamp between them | 25.95 |
+| Jack and potentiometer in one row | 20.90 |
+| The same with the lamp between them | 25.05 |
 | Shrouded header between the two diodes | 28.20 |
 
 | Width | Panel | Card | Left in the jack row | Left in the row with the lamp | Left beside the header | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5HP | 25.00 | 24.7 | +2.00 | -1.25 | -3.50 | fail |
-| 6HP | 30.00 | 29.7 | +7.00 | +3.75 | +1.50 | chosen |
-| 8HP | 40.30 | 40.0 | +17.30 | +14.05 | +11.80 | fits, not needed |
+| 5HP | 25.00 | 24.7 | +3.80 | -0.35 | -3.50 | fail |
+| 6HP | 30.00 | 29.7 | +8.80 | +4.65 | +1.50 | chosen |
+| 8HP | 40.30 | 40.0 | +19.10 | +14.95 | +11.80 | fits, not needed |
 
-At 5HP the jacks and potentiometers alone would fit, with 3.25 between a knob and an 8 mm plug instead of 6.40 (0.70 is needed). The lamp and the parts beside the header do not fit. Both would need a longer card or a second one, and the card already has its full height.
+At 5HP the jacks and potentiometers alone would fit, with 4.15 between a knob and an 8 mm plug instead of 6.40 (0.70 is needed). The lamp and the parts beside the header do not fit. Both would need a longer card or a second one, and the card already has its full height.
 
 At 6HP the board routes on two layers with 0 violations and 0 unconnected items, so 8HP is not needed.
 

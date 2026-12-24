@@ -7,6 +7,10 @@
     "osc": {
       "repository": "https://github.com/Takazudo/tzdm-osc",
       "commit": "87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e"
+    },
+    "central": {
+      "repository": "https://github.com/Takazudo/tzdm-central",
+      "commit": "889b09c55b233bce86bba1597c8affa99267cc2b"
     }
   },
   "files": {
@@ -53,10 +57,10 @@
       "change": "library name only"
     },
     "tzdm-mix5.pretty/PTV09A-4020F.kicad_mod": {
-      "sha256": "e72f27b0ed0298b76bd016abd8e709b35f65ce8bf83dd025761d4a45b93c12a4",
-      "repository": "osc",
-      "from": "hardware/shared/lib/tzdm-osc.pretty/PTV09A-4020F.kicad_mod",
-      "source_sha256": "50674de18085dba78db9d35450f99fb521e3fe0c113d9f4338761a069675b8f1",
+      "sha256": "6870bc66cf753fee86230145a1b21dd6ff73c31164c364ea2d3fb1b76c272cfc",
+      "repository": "central",
+      "from": "catalog/footprints/PTV09A-4020F.kicad_mod",
+      "source_sha256": "a056e11e1630b8e3bb4778d41ec86c83a779fef904b59e6984ab9fb3a29a78e7",
       "change": "library name only"
     },
     "tzdm-mix5.pretty/R_0603_1608Metric.kicad_mod": {

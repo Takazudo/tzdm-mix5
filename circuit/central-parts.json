@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "central": "https://github.com/Takazudo/tzdm-central",
-  "commit": "dd509f2f5a1a166d0414fc0d5d9ae257ca2f2a7a",
+  "commit": "b5b30ad3ddd6f46ce2354e2600d0055edae367d5",
   "parts": [
     {
       "manufacturer": "Bourns",
@@ -25,7 +25,7 @@
           "conditions": "Decoded from the How To Order key."
         },
         "pcb-layout": {
-          "digest": "1971623ad746a2a9",
+          "digest": "8470d1c2ec2bc972",
           "conditions": "Rear-mount layout shared by all PTV09A-4 shaft lengths."
         },
         "pinout-rotation": {

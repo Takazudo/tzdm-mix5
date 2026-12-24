@@ -4,7 +4,7 @@
 | --- | --- |
 | `gen/spec.py` | Parts, sheets and nets: the only circuit source |
 | `gen/generate.py` | Writes the sheets `power` and `mixer` and the module schematic (`--check` compares) |
-| `gen/library.py` | Symbols, footprints and package models (`--check` compares with the receipt; `--ao PATH --osc PATH` rebuilds from checkouts of tzdm-ao and tzdm-osc) |
+| `gen/library.py` | Symbols, footprints and package models (`--check` compares with the receipt; `--sources DIR` rebuilds from checkouts of tzdm-ao, tzdm-osc and tzdm-central in one folder) |
 | `gen/verify.py` | ERC and circuit rules (`--mutate` proves that faults are rejected) |
 | `gen/board_tools.py` | Board building: part placement on both sides, tracks, vias, ground pour, silk, panel holes, stable save, DRC |
 | `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
