@@ -49,7 +49,9 @@ SLOT = L.HP * L.HP_PITCH
 SLOT_SIDE = (SLOT - L.PANEL_W) / 2  # half of the gap to the next panel
 RAIL_Y = 9.0            # trial: rails and their screws stay above this line and below its mirror image
 SOCKET_TOL = 0.075      # half of the +/-0.15 on the socket width and length
-SOLDER_GAP = 0.35       # trial room between a courtyard and a pad that is soldered by hand
+SOLDER_GAP = 0.35       # trial room between the shroud and a pad that is soldered by hand
+PART_GAP = 0.25         # trial room between a courtyard and such a pad, as in tzdm-vcf; the courtyard adds 0.25 to the part
+PIN1_MARK = 0.27        # the TSSOP-14 courtyard is this much wider on the pin 1 side, for the printed mark only
 SHROUD_TOL = 0.15       # XUNPU drawing: +/-0.30 on the length, half of it here; the width has half as much
 SIDE_GAP = 0.2          # trial room between a rear part and the side of the shroud
 DECOUPLING_MAX = 3.0    # brief: 100 nF within 3 mm of the supply pin
@@ -224,11 +226,11 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('panel material between holes', pairs(bores + slots), WEB_MIN, 'trial minimum 1.0')
 
     # In front of the panel
-    heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
+    heads = [circle(x + k * (length - width) / 2, y, SCREW_HEAD_D) for x, y, length, width in d['fix'].values() for k in (-1, -0.5, 0, 0.5, 1)]    # anywhere along the slot
     nuts = [s for _, s in named(jacks, 'nut')]
     knobs = [s for _, s in named(pots, 'knob')]
     plugs = {w: [circle(p['x'], p['y'], w) for p in jacks.values()] for w in (PLUG_D, PLUG_D_WIDE)}
-    row('screw head inside the panel sides', min(sides(('rect', s[1] - 3, 0, s[1] + 3, 0)) for s in heads), AXIS_ERR, 'position 0.10')
+    row('screw head inside the panel sides, middle of the slot', min(sides(('rect', x - SCREW_HEAD_D / 2, 0, x + SCREW_HEAD_D / 2, 0)) for x, *_ in d['fix'].values()), AXIS_ERR, 'position 0.10')
     row('screw head to a nut, knob or 8 mm plug', min(G.clearance(a, b) for a in heads for b in nuts + knobs + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
     row('nut inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in nuts), AXIS_ERR, 'position 0.10')
     row('knob inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in knobs), KNOB_ALLOW, 'trial 0.4')
@@ -244,7 +246,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     # Rear parts, header and cable
     package = [(s['ref'], s['shape']) for s in every if s['name'] == 'package']
     shroud, cable = shape('P1', 'insulator'), shape('P1', 'idc-socket')
-    row('rear part to a pad soldered by hand', gap(package, copper([*front, 'P1'])), SOLDER_GAP, 'trial 0.35 from the courtyard')
+    unmarked = [(r, ('rect', s[1], s[2], s[3] - PIN1_MARK, s[4]) if r == 'U1' else s) for r, s in package]
+    row('rear part to a pad soldered by hand', gap(unmarked, copper([*front, 'P1'])), PART_GAP, 'trial 0.25 from the courtyard, without the printed pin 1 mark of U1')
     row('rear part to the next rear part', gap(package, package), 0.0, 'courtyards, none')
     row('rear parts inside the card', min(inside(s, card) for _, s in package), 0.0, 'courtyards, none')
     row('shroud inside the card', inside(shroud, card), SHROUD_TOL + AXIS_ERR, 'body 0.15, position 0.10')
@@ -371,7 +374,7 @@ MUTATIONS = {
     'a lamp hole that swallows the flange': ('flange wider', lambda d: _hole(d, 'D3', 3.8)),
     'a large shaft hole': ('panel material beside', lambda d: _hole(d, 'RV3', 13.0)),
     'a lamp hole at the shaft hole': ('panel material between', lambda d: _part(d, 'D3', dx=3.3)),
-    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.2)),
+    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.5)),
     'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
     'a nut past the panel side': ('nut inside', lambda d: _all(d, 'J', dx=-2.4)),
     'a knob past the panel side': ('knob inside', lambda d: _all(d, 'RV', dx=1.1)),

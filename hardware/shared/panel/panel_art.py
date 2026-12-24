@@ -1,4 +1,4 @@
-"""Print, screw slots and 3D mesh of a tzdm panel: black anodised aluminium with one white print.
+"""Print, screw holes and 3D mesh of a tzdm panel: black anodised aluminium with one white print.
 
 Master: tzdm-central, panels/. Every module keeps an identical copy in hardware/shared/panel/ (see panels/README.md).
 Style guide: https://tzdm.zudolab.dev/docs/architecture/panels/
@@ -29,37 +29,43 @@ BLACK, WHITE = '#1b1c1f', '#eeeeea'
 H_3U, H_1U = 128.5, 39.65
 
 THICKNESS = 2.0                             # aluminium
-SLOT_L, SLOT_W = 5.7, 3.2                   # M3 slot, long side across the panel
-SLOT_X, SLOT_Y = 3.505, 3.0                 # slot centre from the side and from the upper or lower edge
+# M3 screw holes: length across the panel, height, centre from the side. The owner tuned them on the aluminium zudo-blanks:
+# panels/alumi-blanks-v1-3U-4hp, -2hp and -1hp of https://github.com/Takazudo/zudo-blanks
+SCREW_HOLES = {'wide': (10.28, 3.2, 6.045), 'slot': (5.2, 3.2, 3.505), 'fit': (3.2, 3.2, 2.5)}
+SCREW_Y = 3.0                               # centre from the upper or lower edge
+WIDE_FROM = 6                               # HP
+HP = 5.08
 MARGIN = 0.6                                # no print nearer to the panel edge
 MIN_LINE = 0.25
 LINE_TOP, LINE_FOOT = 0.25, 0.95            # line width at the top and at the foot of the panel
 FIRST, PITCH = 0.95, 3.1                    # first line from the bare metal round a part, then from line to line
 
 STEP = 0.08                                 # sampling grid of the distance field
-BARE = {'knob': 5.5, 'octave': 8.3, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks 4.2
-HARDWARE = {'knob': 5.0, 'octave': 8.0, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}            # radius of what covers the panel; nuts 4.0
+BARE = {'knob': 5.5, 'octave': 8.0, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks and trimmers 4.2
+HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 7.5, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}     # radius of what covers the panel; nuts 4.0, the octave switch has the 15 mm knob
 JACKS = ('in', 'out', 'link')
 SIZE = {'lamp': 1.9, 'toggle': 2.0}         # type size of a name in mm, 2.4 otherwise; capitals are 0.7 of it
-NAME_Y = {'knob': 7.9, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
+NAME_Y = {'knob': 7.9, 'trimmer': 6.55, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
 SCREW_HEAD = 6.0
+WINDOW_WEB = 1.0                            # metal between a window and the next one or the panel edge
 
 
 @dataclass
 class Part:
     ref: str
-    kind: str                               # in, out, link (jacks), knob, octave, toggle, button, lamp, post
+    kind: str                               # in, out, link (jacks), knob, trimmer (thin shaft without a knob), octave, toggle, button, lamp, post, window
     x: float
     y: float
     name: str = ''
     bore: float = 6.6
-    bipolar: bool = False                   # knob with its zero in the middle: a mark at the top, - and + at the ends
+    bipolar: bool = False                   # knob or trimmer with its zero in the middle: a mark at the top, - and + at the ends
     ends: tuple = ()                        # names of the switch positions: up, down
     middle: tuple = ()                      # third position of a switch: (name, dx, dy)
     red: bool = False                       # colour of a lamp in pictures
     dx: float = 0.0
     dy: float | None = None
     size: float | None = None
+    window: tuple = ()                      # opening of a window: width, height, corner radius; x and y are its middle
 
 
 @dataclass
@@ -70,6 +76,7 @@ class Panel:
     parts: list
     signal: list = field(default_factory=list)      # signal path: lists of part references and (x, y) points
     holes: list = field(default_factory=list)       # further slots: (x, y, length, width)
+    screw: str = ''                         # 'fit' where print or parts leave no room for the hole that belongs to the width
 
     def __getitem__(self, ref):
         return next(p for p in self.parts if p.ref == ref)
@@ -82,9 +89,22 @@ class Panel:
         return [(self[p].x, self[p].y) if isinstance(p, str) else p for p in line]
 
 
-def slots(w: float, h: float) -> list[tuple[float, float]]:
-    """Centres of the two screw slots: top right and bottom left. The other two corners are free for logo and name."""
-    return [(round(w - SLOT_X, 3), SLOT_Y), (SLOT_X, round(h - SLOT_Y, 3))]
+def screw_kind(w: float) -> str:
+    """The hole that belongs to a panel width: the wide slot from 6HP, the short one below."""
+    return 'wide' if w > WIDE_FROM * HP - 1 else 'slot'
+
+
+def screws(panel: Panel) -> list[tuple[float, float, float, float]]:
+    """(x, y, length, height) of the two screw holes: top right and bottom left. The other two corners are free for logo and name."""
+    length, height, side = SCREW_HOLES[panel.screw or screw_kind(panel.w)]
+    if panel.screw == 'fit':                # a round hole has no play, so both stand on the 5.08 mm grid; 2.5 mm on the 1HP blank
+        side = (panel.w - HP * round(panel.w / HP - 1)) / 2
+    return [(round(panel.w - side, 3), SCREW_Y, length, height), (round(side, 3), round(panel.h - SCREW_Y, 3), length, height)]
+
+
+def screw_heads(panel: Panel) -> list[LineString]:
+    """Where the middle of an M3 screw can stand in each hole."""
+    return [LineString([(x - k, y), (x + k, y)]) for x, y, length, _ in screws(panel) for k in [(length - 3.0) / 2]]
 
 
 # --- type and logo --------------------------------------------------------------------------------------------
@@ -224,11 +244,21 @@ def labels(panel):
             out.append((p, p.x + p.middle[1], p.y + p.middle[2], p.middle[0], 1.4))
         if p.kind == 'knob' and p.bipolar:
             out += [(p, p.x + dx, p.y + 5.65, t, 2.0) for t, dx in (('\u2212', -5.2), ('+', 5.2))]
+        if p.kind == 'trimmer' and p.bipolar:
+            out += [(p, p.x + dx, p.y + 3.9, t, 2.0) for t, dx in (('\u2212', -4.7), ('+', 4.7))]
         if p.kind == 'octave':
-            out += [(p, *polar(p, 11.0, -90 + 30 * i), t, 1.8) for i, t in enumerate(('\u22122', '\u22121', '0', '+1', '+2', '+3'))]
+            # Alps drawing 7: the flat faces down at the first position, so a D knob starts at the top and turns 30 degrees per step
+            out += [(p, *polar(p, 10.0, 30 * i), t, 1.8) for i, t in enumerate(('\u22122', '\u22121', '0', '+1', '+2', '+3'))]
     # A name near the side moves inwards until it fits
     half = lambda t, s: text_width(t, s) / 2 + 0.7
     return [(p, min(max(x, half(t, s)), panel.w - half(t, s)), y, t, s) for p, x, y, t, s in out]
+
+
+def _to_window(X, Y, p):
+    """Distance from points to the edge of a window, negative inside."""
+    w, h, r = p.window
+    a, b = np.abs(X - p.x) - w / 2 + r, np.abs(Y - p.y) - h / 2 + r
+    return np.hypot(np.maximum(a, 0), np.maximum(b, 0)) + np.minimum(np.maximum(a, b), 0) - r
 
 
 def name_print(panel):
@@ -244,8 +274,9 @@ def name_print(panel):
 def title(panel):
     """(bare fields, print) of the logo at the top left and the module name at the bottom right."""
     w, h, name = panel.w, panel.h, panel.full
+    beside = w - screw_heads(panel)[1].bounds[2] - SCREW_HEAD / 2 - 0.2      # room beside a screw head
     if h < 60:                              # 1U: a little smaller, because the jacks sit closer
-        s = min(3.1, 2.7 * (w - 9.2) / text_width(name, 2.7, 600, 0.06))
+        s = min(3.1, 2.7 * (beside - 1.4) / text_width(name, 2.7, 600, 0.06))
         tw, y = text_width(name, s, 600, 0.06), h - 3.0
         return ([box(0.7, 0.7, 1.8 + logo_width('all', 5.3), 7.0), box(w - 1.9 - tw, y - s * 0.75, w, h)],
                 [logo('all', 1.2, 1.2, 5.3), text(w - 1.4, y, name, s, 600, 0.06, 'end')])
@@ -258,9 +289,8 @@ def title(panel):
         s = min(2.35, 1.75 * (w - 1.8) / text_width(name, 1.75, 600))
         return ([box(0.6, 0.8, 1.8 + logo_width('block', lh), 1.7 + lh), box(w - 7.2, h - 7.1, w - 0.6, h - 0.6), box(0.5, h - 9.75, w - 0.5, h - 7.25)],
                 [logo('block', 1.2, 1.2, lh), logo('bird', w - 1.2 - logo_width('bird', lh), h - 6.8, lh), text(w / 2, h - 8.4, name, s, 600)])
-    zone = w - 8.2                          # beside a screw head
-    lh = min(6.2, zone / logo_width('all', 1))
-    s = min(3.1, 2.7 * (zone - 0.2) / text_width(name, 2.7, 600, 0.06))
+    lh = min(6.2, (beside - 1.2) / logo_width('all', 1))
+    s = min(3.1, 2.7 * (beside - 1.4) / text_width(name, 2.7, 600, 0.06))
     tw, y = text_width(name, s, 600, 0.06), h - 3.0
     return ([box(0.7, 0.8, 1.7 + logo_width('all', lh), 1.8 + lh), box(w - 1.9 - tw, y - s * 0.75, w, y + s * 0.75)],
             [logo('all', 1.2, 1.3, lh), text(w - 1.4, y, name, s, 600, 0.06, 'end')])
@@ -280,7 +310,7 @@ def contour_lines(panel, fields):
     X, Y = np.meshgrid(np.arange(0, panel.w + STEP, STEP), np.arange(0, panel.h + STEP, STEP))
     d = np.full_like(X, 99.0)
     for p in panel.parts:
-        d = np.minimum(d, np.hypot(X - p.x, Y - p.y) - BARE.get(p.kind, 4.2))
+        d = np.minimum(d, _to_window(X, Y, p) if p.window else np.hypot(X - p.x, Y - p.y) - BARE.get(p.kind, 4.2))
     for line in panel.signal:
         P = panel.points(line)
         for a, b in zip(P, P[1:]):
@@ -290,12 +320,12 @@ def contour_lines(panel, fields):
     width = LINE_TOP + (LINE_FOOT - LINE_TOP) * t ** 1.3
     k = np.maximum(np.round((d - FIRST) / PITCH), 0)
     ink = width / 2 - np.abs(d - FIRST - k * PITCH)
-    # Bare metal behind names and logo and round the slots
+    # Bare metal behind names and logo and round the screw holes and slots
     for f in fields:
         x0, y0, x1, y1 = f.bounds
         ink = np.minimum(ink, np.maximum(np.maximum(x0 - X, X - x1), np.maximum(y0 - Y, Y - y1)))
-    for x, y in slots(panel.w, panel.h):
-        ink = np.minimum(ink, np.hypot(np.maximum(np.abs(X - x) - (SLOT_L - SLOT_W) / 2, 0), Y - y) - SLOT_W / 2 - 0.45)
+    for x, y, length, height in screws(panel) + panel.holes:
+        ink = np.minimum(ink, np.hypot(np.maximum(np.abs(X - x) - (length - height) / 2, 0), Y - y) - height / 2 - 0.45)
     # Rounded, so that the last bit of a processor's arithmetic cannot change a file
     ink = np.pad(np.round(ink, 6), 1, constant_values=-1.0)
     out = []
@@ -324,7 +354,8 @@ def _draw(key):
     name_fields, names = name_print(panel)
     title_fields, titles = title(panel)
     art = contour_lines(panel, name_fields + title_fields)
-    marks = [box(p.x - 0.4, p.y - 7.6, p.x + 0.4, p.y - 5.35) for p in panel.parts if p.kind == 'knob' and p.bipolar]
+    marks = [box(p.x - 0.4, p.y - top, p.x + 0.4, p.y - foot) for p in panel.parts if p.bipolar
+             for top, foot in [{'knob': (7.6, 5.35), 'trimmer': (5.9, 4.1)}[p.kind]]]
     art = unary_union([art, *marks]).difference(unary_union(name_fields))
     art = unary_union([art, *names]).difference(unary_union(title_fields))
     art = unary_union([art, *titles]).intersection(box(MARGIN, MARGIN, panel.w - MARGIN, panel.h - MARGIN))
@@ -342,12 +373,17 @@ def draw(panel: Panel) -> MultiPolygon:
     return _draw(key)
 
 
+def _opening(p):
+    w, h, r = p.window
+    return box(p.x - w / 2 + r, p.y - h / 2 + r, p.x + w / 2 - r, p.y + h / 2 - r).buffer(r, 16)
+
+
 def cut(panel: Panel):
     """The metal: the outline without its holes."""
-    holes = [Point(p.x, p.y).buffer(p.bore / 2, 16) for p in panel.parts]
-    for x, y, length, width in [(*q, SLOT_L, SLOT_W) for q in slots(panel.w, panel.h)] + panel.holes:
+    holes = [_opening(p) if p.window else Point(p.x, p.y).buffer(p.bore / 2, 16) for p in panel.parts]
+    for x, y, length, width in screws(panel) + panel.holes:
         k = (length - width) / 2
-        holes.append(LineString([(x - k, y), (x + k, y)]).buffer(width / 2, 16))
+        holes.append((LineString([(x - k, y), (x + k, y)]) if k > 0 else Point(x, y)).buffer(width / 2, 16))
     return box(0, 0, panel.w, panel.h).difference(unary_union(holes))
 
 
@@ -387,8 +423,14 @@ def print_on(board, panel: Panel, origin=(100.0, 100.0)) -> None:
         board.Add(shape)
 
 
-def slot_on(board, ref: str, x: float, y: float, length: float = SLOT_L, width: float = SLOT_W, value: str = 'M3', origin=(100.0, 100.0)) -> None:
-    """Add an unplated slot to a pcbnew board, long side across the panel."""
+def screws_on(board, panel: Panel, origin=(100.0, 100.0)) -> None:
+    """Add the screw holes H1 (top right) and H2 (bottom left) to a pcbnew board."""
+    for ref, hole in zip(('H1', 'H2'), screws(panel)):
+        slot_on(board, ref, *hole, origin=origin)
+
+
+def slot_on(board, ref: str, x: float, y: float, length: float, width: float, value: str = 'M3', origin=(100.0, 100.0)) -> None:
+    """Add an unplated slot, or a round hole when both sizes are equal, to a pcbnew board, long side across the panel."""
     import pcbnew
     mm = pcbnew.FromMM
     fp = pcbnew.FOOTPRINT(board)
@@ -401,14 +443,35 @@ def slot_on(board, ref: str, x: float, y: float, length: float = SLOT_L, width: 
         item.SetLayer(pcbnew.F_Fab)
     pad = pcbnew.PAD(fp)
     pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
-    pad.SetShape(pcbnew.PAD_SHAPE_OVAL)
-    pad.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_OBLONG)
+    pad.SetShape(pcbnew.PAD_SHAPE_OVAL if length > width else pcbnew.PAD_SHAPE_CIRCLE)
+    pad.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_OBLONG if length > width else pcbnew.PAD_DRILL_SHAPE_CIRCLE)
     pad.SetSize(pcbnew.VECTOR2I(mm(length), mm(width)))
     pad.SetDrillSize(pcbnew.VECTOR2I(mm(length), mm(width)))
     pad.SetLayerSet(pcbnew.PAD.UnplatedHoleMask())
     fp.Add(pad)
     fp.SetPosition(pcbnew.VECTOR2I(mm(origin[0] + x), mm(origin[1] + y)))
     board.Add(fp)
+
+
+def window_on(board, part: Part, origin=(100.0, 100.0)) -> None:
+    """Add the outline of a window to Edge.Cuts of a pcbnew board."""
+    import pcbnew
+    point = lambda x, y: pcbnew.VECTOR2I(pcbnew.FromMM(round(origin[0] + part.x + x, 3)), pcbnew.FromMM(round(origin[1] + part.y + y, 3)))
+    w, h, r = part.window
+    a, b, k = w / 2, h / 2, r * (1 - math.sqrt(0.5))
+    sides = [((r - a, -b), (a - r, -b)), ((a, r - b), (a, b - r)), ((a - r, b), (r - a, b)), ((-a, b - r), (-a, r - b))]
+    corners = [((a - r, -b), (a - k, k - b), (a, r - b)), ((a, b - r), (a - k, b - k), (a - r, b)),
+               ((r - a, b), (k - a, b - k), (-a, b - r)), ((-a, r - b), (k - a, k - b), (r - a, -b))]
+    for points in sides + corners:
+        shape = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT if len(points) == 2 else pcbnew.SHAPE_T_ARC)
+        if len(points) == 2:
+            shape.SetStart(point(*points[0]))
+            shape.SetEnd(point(*points[1]))
+        else:
+            shape.SetArcGeometry(*(point(*q) for q in points))
+        shape.SetLayer(pcbnew.Edge_Cuts)
+        shape.SetWidth(pcbnew.FromMM(0.05))
+        board.Add(shape)
 
 
 def meshes(panel: Panel, lift: float, thickness: float = THICKNESS, origin=(100.0, 100.0)) -> list:
@@ -460,18 +523,20 @@ def meshes(panel: Panel, lift: float, thickness: float = THICKNESS, origin=(100.
 # --- checks ---------------------------------------------------------------------------------------------------
 
 def check(panel: Panel) -> list[str]:
-    """Names, logo, slots and lines against holes, hardware, screws, each other and the edges. Empty when everything fits."""
+    """Names, logo, screw holes and lines against holes, hardware, screws, each other and the edges. Empty when everything fits."""
     out, size = [], lambda p: HARDWARE.get(p.kind, p.bore / 2 if p.kind == 'lamp' else 4.0)
     boxes = [(f'{p.ref} {t}', text(x, y, t, s).bounds) for p, x, y, t, s in labels(panel)]
     boxes += [('title', b.bounds) for b in title(panel)[1]]
-    # A screw stands anywhere along its slot; on threaded rails it is the hole 2.42 mm from the side
-    heads = [(x + dx, y) for (x, y), side in zip(slots(panel.w, panel.h), (1, -1)) for dx in (0, side * (SLOT_X - 2.42))]
+    heads = screw_heads(panel)              # a screw stands anywhere along its slot
     gap = lambda b, q, r: math.hypot(max(b[0] - q[0], 0, q[0] - b[2]), max(b[1] - q[1], 0, q[1] - b[3])) - r
+    windows, round_parts = ([p for p in panel.parts if bool(p.window) == k] for k in (True, False))
+    openings = {p.ref: _opening(p) for p in windows}
     for n, b in boxes:
-        for p in panel.parts:
+        out += [f'{n}: {box(*b).distance(o):.2f} mm to {ref}' for ref, o in openings.items() if box(*b).distance(o) < 0.3]
+        for p in round_parts:
             if gap(b, (p.x, p.y), size(p)) < 0.15:
                 out.append(f'{n}: {gap(b, (p.x, p.y), size(p)):.2f} mm to {p.ref}')
-        if any(gap(b, q, SCREW_HEAD / 2) < 0.1 for q in heads):
+        if any(box(*b).distance(q) - SCREW_HEAD / 2 < 0.1 for q in heads):
             out.append(f'{n}: under a screw head')
         if min(b[0], b[1], panel.w - b[2], panel.h - b[3]) < MARGIN - 1e-6:
             out.append(f'{n}: at the edge')
@@ -479,17 +544,24 @@ def check(panel: Panel) -> list[str]:
         if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
             out.append(f'{n} on {k}')
     for q in heads:
-        out += [f'screw head at {p.ref}' for p in panel.parts if math.dist(q, (p.x, p.y)) < SCREW_HEAD / 2 + size(p)]
+        out += [f'screw head at {p.ref}' for p in round_parts if q.distance(Point(p.x, p.y)) < SCREW_HEAD / 2 + size(p)]
+    covers = [('a screw head', q, SCREW_HEAD / 2) for q in heads] + [(p.ref, Point(p.x, p.y), size(p)) for p in round_parts]
+    for ref, o in openings.items():
+        out += [f'{ref}: under {n}' for n, q, r in covers if o.distance(q) < r]
+        out += [f'{ref}: meets {k}' for k, other in openings.items() if k < ref and o.distance(other) < WINDOW_WEB]
+        if o.difference(box(WINDOW_WEB, WINDOW_WEB, panel.w - WINDOW_WEB, panel.h - WINDOW_WEB)).area > 1e-9:
+            out.append(f'{ref}: at the edge')
     art, metal = draw(panel), cut(panel)
     if lost := art.difference(metal.buffer(-0.2)).area:
         out.append(f'{lost:.2f} mm2 of print within 0.2 mm of a hole or edge')
     return out
 
 
-def grid_reach(w: float, screw: float = 3.0) -> float:
-    """Smallest play left at a slot when the panel sits on threaded rails: holes every 5.08 mm, one of them 2.42 mm from the left side."""
-    holes = [2.42 + 5.08 * n for n in range(int(w / 5.08) + 1)]
-    return min((SLOT_L - screw) / 2 - min(abs(x - h) for h in holes) for x, _ in slots(w, H_3U))
+def strip_play(panel: Panel, screw: float = 3.0) -> float:
+    """Play left sideways at each of the two screws on a threaded strip, whose holes stand every 5.08 mm. Negative: the holes are that much too short."""
+    (x1, _, length, _), (x2, *_) = screws(panel)
+    apart = x1 - x2
+    return (length - screw - abs(apart - HP * round(apart / HP))) / 2
 
 
 def nut_colours(panel: Panel) -> dict[str, tuple[int, int, int]]:

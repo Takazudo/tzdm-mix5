@@ -97,7 +97,7 @@
       "class": "PROJECT_STATE",
       "value": {
         "terminal_holes": "3 x dia 1.0 +0.2, pitch 2.5",
-        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 apart",
+        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 over the outer edges, so centres at 4.4 from the axis",
         "row_offset_mm": 7.0,
         "project": "tzdm-mix5:PTV09A-4020F; the shaft length does not change the land"
       },

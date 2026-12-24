@@ -81,8 +81,7 @@ def draw_panel():
         T.npth(panel, f'B{ref}', x, y, L.POT_BORE_D, ref)
     for ref, (x, y, _) in L.LAMP.items():
         T.npth(panel, f'B{ref}', x, y, L.LAMP_BORE_D, ref)
-    for ref, (x, y) in L.FIX.items():
-        A.slot_on(panel, ref, x, y, L.FIX_L, L.FIX_D)
+    A.screws_on(panel, FACE)
     A.print_on(panel, FACE)
     return panel
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Project symbol, footprint and 3D model library.
 
-    python3 library.py --ao PATH --osc PATH           # rebuild from checkouts of the two source repositories
+    python3 library.py --sources DIR           # rebuild from checkouts of the source repositories below DIR
     python3 library.py --check                        # offline: committed files match the receipt and the generated files
-    python3 library.py --check --ao PATH --osc PATH   # also rebuild from the checkouts and compare
+    python3 library.py --check --sources DIR   # also rebuild from the checkouts and compare
 
 Most symbols, footprints and package models are copies from tzdm-ao and tzdm-osc with only the library name changed: pads
-and drills are untouched. The symbols of the fuse and the lamp and the lamp footprint are drawn here, and the models of the
+and drills are untouched; the potentiometer footprint is the master copy of tzdm-central. The symbols of the fuse and the lamp and the lamp footprint are drawn here, and the models of the
 jack, the potentiometer, the lamp and the header come from model_geometry.py.
 """
 from __future__ import annotations
@@ -26,7 +26,8 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'ao': ('https://github.com/Takazudo/tzdm-ao', 'ba6106f16a77505a587bb8daa672a2745f8407d5'),
-           'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e')}
+           'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'),
+           'central': ('https://github.com/Takazudo/tzdm-central', '889b09c55b233bce86bba1597c8affa99267cc2b')}
 LIB = {repo: f'hardware/shared/lib/tzdm-{repo}' for repo in SOURCES}
 SYM = f'{spec.LIB}.kicad_sym'
 RECEIPT = 'library-receipts.json'
@@ -35,7 +36,8 @@ SYMBOLS = {**{n: n for n in ('WQP518MA', 'OPA4197IPWR', 'LM393BIPWR', 'D_Schottk
            'PTV09A': 'PTV09A-4025F-B103'}
 LAMP = f'{spec.LIB}.pretty/{spec.LAMP_FP}.kicad_mod'
 FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - {spec.LAMP_FP})
-FROM_OSC = (spec.POT_FP, spec.HEADER_FP)
+FROM_OSC = (spec.HEADER_FP,)
+MASTER = f'catalog/footprints/{spec.POT_FP}.kicad_mod'       # in tzdm-central
 # KiCad 10.0.9 package models as merged meshes for the 3D views; the through-hole parts are drawn by model_geometry.py.
 MESHES = [f for f in FOOTPRINTS if f not in spec.THROUGH_HOLE]
 MESH_LICENCE = 'KiCad libraries licence: https://www.kicad.org/libraries/license/'
@@ -130,6 +132,7 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
     # file here: (repository, path there)
     sources = {SYM: ('ao', f'{LIB["ao"]}.kicad_sym')}
     sources |= {f'{spec.LIB}.pretty/{f}.kicad_mod': (at(f), f'{LIB[at(f)]}.pretty/{f}.kicad_mod') for f in FOOTPRINTS}
+    sources[f'{spec.LIB}.pretty/{spec.POT_FP}.kicad_mod'] = ('central', MASTER)
     sources[f'{spec.LIB}.3dshapes/IC_TSSOP-14_4.4x5.0.wrl'] = ('ao', f'{LIB["ao"]}.3dshapes/IC_TSSOP-14_4.4x5.0.wrl')
     meshes = {'ao': 'hardware/shared/models/kicad-packages', 'osc': 'hardware/shared/lib/packages'}
     sources |= {f'packages/{f}.glb': (at(f), f'{meshes[at(f)]}/{f}.glb') for f in MESHES}
@@ -174,20 +177,19 @@ def check() -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ao', type=Path)
-    ap.add_argument('--osc', type=Path)
+    ap.add_argument('--sources', type=Path)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
-    paths = {'ao': a.ao, 'osc': a.osc}
-    if not a.check and not all(paths.values()):
-        ap.error('--ao PATH and --osc PATH are required to rebuild')
-    files = build(paths) if all(paths.values()) else {}
+    paths = {r: a.sources / url.rsplit('/', 1)[1] for r, (url, _) in SOURCES.items()} if a.sources else {}
+    if not a.check and not paths:
+        ap.error('--sources DIR is required to rebuild')
+    files = build(paths) if paths else {}
     if a.check:
         problems = check() + [f'{k}: differs from a rebuild' for k, v in files.items() if (LIBDIR / k).read_bytes() != v]
         for p in problems:
             print('FAIL', p)
         if not problems:
-            print('PASS library matches its receipt' + (' and a rebuild from both sources' if files else ''))
+            print('PASS library matches its receipt' + (' and a rebuild from its sources' if files else ''))
         return 1 if problems else 0
     for k, v in files.items():
         (LIBDIR / k).parent.mkdir(parents=True, exist_ok=True)
