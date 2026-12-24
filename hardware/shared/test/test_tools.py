@@ -90,11 +90,12 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     glb = (out / 'a.glb').read_bytes()
     assert glb == (out / 'b.glb').read_bytes(), 'second model differs'
     nodes = {n.get('name', '') for n in json.loads(glb[20:20 + struct.unpack('<I', glb[12:16])[0]])['nodes']}
-    first_feature = {T.spec.JACK_FP: 'body~front~derived', T.spec.POT_FP: 'body~front~derived', T.spec.LAMP_FP: 'lens~front~derived',
+    first_feature = {T.spec.JACK_FP: 'body~front~derived', T.spec.POT_FP: 'body~front~derived', T.spec.LAMP_FP: 'chip~front~derived',
                      T.spec.HEADER_FP: 'insulator~rear~derived'}
     want = {f'{r}~{first_feature.get(p["footprint"], "package~rear~family")}' for r, p in placed.items()}
     assert want <= nodes, f'missing from the model: {sorted(want - nodes)}'
-    assert any('B_Paste' in f for f in X.gerbers(pcb, out / 'gerber')), 'no rear paste layer'
+    files = X.gerbers(pcb, out / 'gerber')
+    assert all(any(f'{side}_Paste' in f for f in files) for side in 'FB'), 'a paste layer is missing'
     X.bom(pcb, out / 'bom.csv')
     assert sum(int(row['Quantity']) for row in csv.DictReader((out / 'bom.csv').open())) == len(kinds), 'the parts list is not complete'
     X.placement(pcb, out / 'placement.csv')

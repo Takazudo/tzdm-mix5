@@ -56,6 +56,13 @@
       "source_sha256": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3",
       "change": "library name only"
     },
+    "tzdm-mix5.pretty/LED0402-Kingbright-Red.kicad_mod": {
+      "sha256": "e5bbb08d042eecf25478db2f45636a5f4ca133bec6e3ca3435e6dad6d1e3792f",
+      "repository": "ao",
+      "from": "hardware/shared/lib/tzdm-ao.pretty/LED0402-Kingbright-Red.kicad_mod",
+      "source_sha256": "0ccfe01112e4c58e0ac7ee3611bccc42b9835ccc23fecb7fd2a5c7b557a48791",
+      "change": "library name only"
+    },
     "tzdm-mix5.pretty/PTV09A-4020F.kicad_mod": {
       "sha256": "6870bc66cf753fee86230145a1b21dd6ff73c31164c364ea2d3fb1b76c272cfc",
       "repository": "central",
@@ -176,24 +183,20 @@
       "step_sha256": "2299fb3b85d686800712b24f5411cd4896ad7de29f3aab656d6dc1006211629b"
     },
     "tzdm-mix5.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
-      "sha256": "aebc03f5b3dbd8adf32998c5edb97f22eb93d156d408e0e172bd2fe10d3eacae",
+      "sha256": "987378ee053d05a1616b163e5b1b34d9805c0922c3e24326e3bff1375d03fe21",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-mix5.3dshapes/PTV09A-4020F.wrl": {
       "sha256": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
-    "tzdm-mix5.3dshapes/LED_D3.0mm_Everlight_204-10SURD.wrl": {
-      "sha256": "0de9f596a1cdbac1e7b83c682cbbeba8e3f05b7f654dbfde64634a94fcc15fdd",
+    "tzdm-mix5.3dshapes/LED0402-Kingbright-Red.wrl": {
+      "sha256": "b83cc2c21b2aa52fde0e20c28929b4e1abb18b385f2e7bf4783c4b56bb05ed17",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-mix5.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl": {
       "sha256": "40c266c39b18cb47b6c90a71e8337a636fad67e87665ba85df1dcfb8b4234edc",
       "generated_by": "hardware/shared/gen/model_geometry.py"
-    },
-    "tzdm-mix5.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod": {
-      "sha256": "1b0521c25013ce91a9a29d6e33d0d6e989ab2aa2114b0a4ed6c43fd5be4be001",
-      "generated_by": "hardware/shared/gen/library.py"
     }
   }
 }

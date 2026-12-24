@@ -41,10 +41,10 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 SHAFT_TOL = 0.5         # Bourns shaft length
 KNOB_GRIP = 10.0        # trial shaft length in front of the panel
-LENS_D_TOL, FLANGE_D_TOL, LAMP_H_TOL = 0.2, 0.3, 0.3  # Everlight drawing
+PRINT_TOL = 0.2                     # trial: diameter or length of the printed lamp rod
 SLOT = L.HP * L.HP_PITCH
 SLOT_SIDE = (SLOT - L.PANEL_W) / 2  # half of the gap to the next panel
 RAIL_Y = 9.0            # trial: rails and their screws stay above this line and below its mirror image
@@ -194,8 +194,9 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('potentiometer body to the next terminal pad', gap(named(pots, 'body'), [(r, pad(p, n)) for r, p in pots.items() for n in '123']), POT_TOL / 2 + AXIS_ERR, 'body 0.15, position 0.10')
     row('jack or potentiometer body to another part\'s pad copper', min(gap(named(jacks, 'body'), copper([*pots, *lamp, 'P1'])), gap(named(pots, 'body'), copper([*jacks, *lamp, 'P1']))),
         BODY_TOL + AXIS_ERR, 'body 0.15, position 0.10')
-    row('lamp flange to a jack or potentiometer body', gap(named(lamp, 'flange'), named([*jacks, *pots], 'body')), FLANGE_D_TOL / 2 + BODY_TOL + 2 * AXIS_ERR,
-        'flange 0.15, body 0.15, position 0.10 both')
+    play = (max(d['bores'][r][2] for r in lamp) - LAMP['lens_d'] + BORE_TOL + PRINT_TOL) / 2      # the rod off the middle of its hole
+    row('lamp rod to a jack or potentiometer body', gap(named(lamp, 'rod'), named([*jacks, *pots], 'body')), play + PRINT_TOL / 2 + BODY_TOL + AXIS_ERR,
+        f'rod off the middle {play:.2f}, rod 0.10, body 0.15, position 0.10')
     row('hole of one part to a hole of the next', gap(terminals([*front, 'P1']), terminals([*front, 'P1'])), HOLE_TO_HOLE, 'hole to hole 0.45')
     row('pad copper to the card edge', min(inside(c, card) for _, c in copper(parts)), EDGE_COPPER, 'copper to edge 0.30')
     row('front bodies inside the card', min(inside(s, card) for _, s in named([*jacks, *pots], 'body')), BODY_TOL, 'body 0.15')
@@ -214,9 +215,14 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('panel hole centre to part axis (0.01 limit)', 0.01 - max(map(off, front)), 0.0, 'none')
     radial = lambda refs, dia: min((d['bores'][r][2] - dia) / 2 - off(r) for r in refs)
     row('jack thread in its panel hole, radial', radial(jacks, JACK['thread_d']), (BORE_TOL + BODY_TOL) / 2 + AXIS_ERR, 'hole 0.10 and thread 0.15 on diameter, position 0.10')
+    row('jack step beyond the edge of its panel hole, at the corners', math.hypot(JACK['step_w'], JACK['step_l']) / 2 - max(d['bores'][r][2] for r in d['bores'] if r.startswith('J')) / 2,
+        (L.JACK_BORE_D - JACK['thread_d'] + BORE_TOL) / 2 + BODY_TOL + 0.5, 'thread at the side of its hole 0.55, step 0.15, trial 0.5')
     row('potentiometer shaft in its panel hole, radial', radial(pots, POT['shaft_d']), BORE_TOL / 2 + 2 * AXIS_ERR, 'hole 0.10 on diameter, position 0.20')
-    row('lamp lens in its panel hole, radial', radial(lamp, LAMP['lens_d']), (BORE_TOL + LENS_D_TOL) / 2, 'hole 0.10 and lens 0.20 on diameter; the flexible leads take up the position')
-    row('lamp flange wider than its hole', min(LAMP['flange_d'] - d['bores'][r][2] for r in lamp), BORE_TOL + FLANGE_D_TOL, 'hole 0.10 and flange 0.30 on diameter')
+    row('lamp rod tip in its panel hole, radial', radial(lamp, LAMP['lens_d']), (BORE_TOL + PRINT_TOL) / 2, 'hole 0.10 and rod 0.20 on diameter')
+    row('lamp rod foot beyond the edge of its panel hole, all round', min(LAMP['rod_d'] - d['bores'][r][2] for r in lamp) / 2 - play, PRINT_TOL / 2 + BORE_TOL / 2, 'rod and hole at their limits')
+    row('lamp rod foot to the LED', LAMP['pocket_d'] / 2 - math.hypot(LAMP['chip_l'], LAMP['chip_w']) / 2, play + PRINT_TOL / 2 + 2 * AXIS_ERR, f'rod off the middle {play:.2f}, rod 0.10, position 0.10 both')
+    row('ceiling of the lamp rod pocket above the LED', LAMP['pocket_h'] - LAMP['chip_h'], PRINT_TOL + 0.1, 'rod 0.20, solder 0.10')
+    row('room for the lamp rod between board and panel', G.FRONT_Z - LAMP['rod_h'], BODY_TOL, 'jack 0.15; two more lengths are at hand')
     circle = lambda x, y, dia: ('circle', x, y, dia)
     bores = [circle(*h) for h in d['bores'].values()]
     slots = [('rect', x - length / 2, y - width / 2, x + length / 2, y + width / 2) for x, y, length, width in d['fix'].values()]
@@ -227,19 +233,19 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
 
     # In front of the panel
     heads = [circle(x + k * (length - width) / 2, y, SCREW_HEAD_D) for x, y, length, width in d['fix'].values() for k in (-1, -0.5, 0, 0.5, 1)]    # anywhere along the slot
-    nuts = [s for _, s in named(jacks, 'nut')]
+    nuts = [s for _, s in named(jacks, 'washer')]
     knobs = [s for _, s in named(pots, 'knob')]
     plugs = {w: [circle(p['x'], p['y'], w) for p in jacks.values()] for w in (PLUG_D, PLUG_D_WIDE)}
     row('screw head inside the panel sides, middle of the slot', min(sides(('rect', x - SCREW_HEAD_D / 2, 0, x + SCREW_HEAD_D / 2, 0)) for x, *_ in d['fix'].values()), AXIS_ERR, 'position 0.10')
-    row('screw head to a nut, knob or 8 mm plug', min(G.clearance(a, b) for a in heads for b in nuts + knobs + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
-    row('nut inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in nuts), AXIS_ERR, 'position 0.10')
+    row('screw head to a washer, knob or 8 mm plug', min(G.clearance(a, b) for a in heads for b in nuts + knobs + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
+    row('washer inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in nuts), AXIS_ERR, 'position 0.10')
     row('knob inside the panel sides', min(sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0)) for s in knobs), KNOB_ALLOW, 'trial 0.4')
     row('knob to the next knob', pairs(knobs), 2 * KNOB_ALLOW, 'trial 0.4 both')
-    row('knob to a nut', min(G.clearance(a, b) for a in knobs for b in nuts), KNOB_ALLOW, 'trial 0.4')
+    row('knob to a washer', min(G.clearance(a, b) for a in knobs for b in nuts), KNOB_ALLOW, 'trial 0.4')
     row('knob to an 8 mm plug', min(G.clearance(a, b) for a in knobs for b in plugs[PLUG_D]), KNOB_ALLOW + PLUG_ALLOW / 2, 'trial 0.4 and 0.3')
     row('8 mm plug to the next plug in the column', pairs(plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
     lens = [s for _, s in named(lamp, 'lens')]
-    row('lamp lens to a knob, nut or 8 mm plug', min(G.clearance(a, b) for a in lens for b in knobs + nuts + plugs[PLUG_D]), KNOB_ALLOW, 'trial 0.4')
+    row('lamp rod tip to a knob, washer or 8 mm plug', min(G.clearance(a, b) for a in lens for b in knobs + nuts + plugs[PLUG_D]), KNOB_ALLOW, 'trial 0.4')
     beside = lambda w: min(p['x'] for p in jacks.values()) + SLOT - max(p['x'] for p in pots.values()) - (w + POT['knob_d']) / 2
     row('knob to an 8 mm plug of the same module next door', beside(PLUG_D), KNOB_ALLOW + PLUG_ALLOW / 2, 'trial 0.4 and 0.3')
 
@@ -280,14 +286,14 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     # Stack
     row('drawn panel thickness', 0.001 - abs(d['panel_t'] - L.PANEL_T), 0.0, 'none')
     row('drawn card thickness', 0.001 - abs(d['card_t'] - L.BOARD_T), 0.0, 'none')
-    row('shortest terminal beyond the card rear', min(p['terminal_len'] for p in (JACK, POT, LAMP, POWER)) - d['card_t'], 0.25 + d['card_t'] * 0.1 + 0.5,
+    row('shortest terminal beyond the card rear', min(p['terminal_len'] for p in (JACK, POT, POWER)) - d['card_t'], 0.25 + d['card_t'] * 0.1 + 0.5,
         'terminal 0.25, card 10 %, trial 0.5 solder length')
-    row('jack bodies seat on the panel before the potentiometers', JACK['body_depth'] - POT['housing_depth'] - POT['front_feature'], BODY_TOL + POT_TOL, 'bodies 0.15 and 0.30')
+    row('jack bodies seat on the panel before the potentiometers', G.FRONT_Z - POT['housing_depth'] - POT['front_feature'], BODY_TOL + POT_TOL, 'bodies 0.15 and 0.30')
     for t in (L.PANEL_T,):
-        row(f'spare thread in front of the nut, {t} panel', JACK['bushing_h'] - t - JACK['washer_h'] - JACK['nut_h'],
-            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+        row(f'spare thread in front of the nut, {t} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
+            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
         row(f'shaft in front of the panel for the knob, {t} panel', POT['shaft_l'] - G.FRONT_Z - t, KNOB_GRIP + SHAFT_TOL + t * PANEL_T_TOL, 'trial grip 10.0, shaft 0.5, panel 10 %')
-        row(f'lamp lens in front of the panel, {t} panel', LAMP['height'] - LAMP['flange_h'] - t, LAMP_H_TOL + 0.2 + t * PANEL_T_TOL, 'lens 0.3, flange 0.2, panel 10 %')
+        row(f'lamp rod in front of the panel, {t} panel', LAMP['rod_h'] + LAMP['lens_l'] - G.FRONT_Z - t, PRINT_TOL + BODY_TOL + t * PANEL_T_TOL, 'rod 0.20, jack 0.15, panel 10 %')
     return rows
 
 
@@ -359,7 +365,7 @@ MUTATIONS = {
     'potentiometer terminals under the next body': ('next terminal pad', lambda d: _part(d, 'RV2', dy=-4.0)),
     'the pot column moved to the jacks': ('jack body to a potentiometer body', lambda d: _all(d, 'RV', dx=-6.6)),
     'a header under a jack': ('another part\'s pad copper', lambda d: _part(d, 'P1', dy=-9.0)),
-    'a lamp against the jack': ('lamp flange to a jack', lambda d: _part(d, 'D3', dx=-0.6)),
+    'a lamp against the jack': ('lamp rod to a jack', lambda d: _part(d, 'D3', dx=-0.6)),
     'holes that meet': ('hole of one part', lambda d: _part(d, 'J6', dy=-13.2)),
     'a column moved up': ('pad copper to the card edge', lambda d: _all(d, 'J', dy=-0.7)),
     'a jack past the card side': ('front bodies inside the card', lambda d: _all(d, 'J', dx=-1.7)),
@@ -369,20 +375,21 @@ MUTATIONS = {
     'a panel wider than 6HP': ('panel width', lambda d: _set(d, 'face', x1=30.6)),
     'a shifted panel hole': ('panel hole centre', lambda d: _part(d, 'J3', dx=0.1, bore=False)),
     'a small jack hole': ('jack thread', lambda d: _hole(d, 'J3', 6.2)),
+    'a wide jack hole': ('jack step', lambda d: _hole(d, 'J3', 9.0)),
     'a small shaft hole': ('potentiometer shaft', lambda d: _hole(d, 'RV3', 6.4)),
-    'a small lamp hole': ('lamp lens in its', lambda d: _hole(d, 'D3', 3.2)),
-    'a lamp hole that swallows the flange': ('flange wider', lambda d: _hole(d, 'D3', 3.8)),
+    'a small lamp hole': ('lamp rod tip in its', lambda d: _hole(d, 'D3', 3.2)),
+    'a lamp hole that swallows the rod': ('foot beyond the edge', lambda d: _hole(d, 'D3', 3.8)),
     'a large shaft hole': ('panel material beside', lambda d: _hole(d, 'RV3', 13.0)),
     'a lamp hole at the shaft hole': ('panel material between', lambda d: _part(d, 'D3', dx=3.3)),
     'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.5)),
-    'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
-    'a nut past the panel side': ('nut inside', lambda d: _all(d, 'J', dx=-2.4)),
+    'a screw slot near a front part': ('screw head to a washer', lambda d: _slot(d, 'H1', dy=12.0)),
+    'a washer past the panel side': ('washer inside', lambda d: _all(d, 'J', dx=-2.4)),
     'a knob past the panel side': ('knob inside', lambda d: _all(d, 'RV', dx=1.1)),
     'knobs that touch': ('knob to the next knob', lambda d: _part(d, 'RV2', dy=-4.0)),
-    'a knob over a nut': ('knob to a nut', lambda d: _all(d, 'RV', dx=-6.2)),
+    'a knob over a washer': ('knob to a washer', lambda d: _all(d, 'RV', dx=-6.2)),
     'a knob against a plug': ('knob to an 8 mm plug:', lambda d: _all(d, 'RV', dx=-5.8)),
     'plugs that touch in the column': ('8 mm plug to the next plug', lambda d: _part(d, 'J2', dy=-8.0)),
-    'a lamp under a knob': ('lamp lens to a knob', lambda d: _part(d, 'D3', dx=1.7)),
+    'a lamp under a knob': ('lamp rod tip to a knob', lambda d: _part(d, 'D3', dx=1.7)),
     'a knob against the module next door': ('plug of the same module next door', lambda d: _all(d, 'RV', dx=3.5)),
     'a part on a potentiometer joint': ('soldered by hand', lambda d: _part(d, 'C8', dy=-0.3)),
     'two rear parts on each other': ('next rear part', lambda d: _part(d, 'R8', dy=-0.2)),

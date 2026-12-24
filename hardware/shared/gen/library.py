@@ -6,7 +6,7 @@
     python3 library.py --check --sources DIR   # also rebuild from the checkouts and compare
 
 Most symbols, footprints and package models are copies from tzdm-ao and tzdm-osc with only the library name changed: pads
-and drills are untouched; the potentiometer footprint is the master copy of tzdm-central. The symbols of the fuse and the lamp and the lamp footprint are drawn here, and the models of the
+and drills are untouched; the potentiometer footprint is the master copy of tzdm-central. The symbols of the fuse and the lamp are drawn here, and the models of the
 jack, the potentiometer, the lamp and the header come from model_geometry.py.
 """
 from __future__ import annotations
@@ -34,12 +34,11 @@ RECEIPT = 'library-receipts.json'
 # symbol here: name in tzdm-ao
 SYMBOLS = {**{n: n for n in ('WQP518MA', 'OPA4197IPWR', 'LM393BIPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')},
            'PTV09A': 'PTV09A-4025F-B103'}
-LAMP = f'{spec.LIB}.pretty/{spec.LAMP_FP}.kicad_mod'
-FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - {spec.LAMP_FP})
+FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint})
 FROM_OSC = (spec.HEADER_FP,)
 MASTER = f'catalog/footprints/{spec.POT_FP}.kicad_mod'       # in tzdm-central
-# KiCad 10.0.9 package models as merged meshes for the 3D views; the through-hole parts are drawn by model_geometry.py.
-MESHES = [f for f in FOOTPRINTS if f not in spec.THROUGH_HOLE]
+# KiCad 10.0.9 package models as merged meshes for the 3D views; the through-hole parts and the lamp are drawn by model_geometry.py.
+MESHES = [f for f in FOOTPRINTS if f not in (*spec.THROUGH_HOLE, spec.LAMP_FP)]
 MESH_LICENCE = 'KiCad libraries licence: https://www.kicad.org/libraries/license/'
 
 _FONT = '(effects (font (size 1.27 1.27)){})'
@@ -66,7 +65,7 @@ POLYFUSE = f"""(symbol "Polyfuse"
 
 
 _HIDE = _FONT.format(' (hide yes)')
-# Pin numbers are the pads of the lamp footprint. Everlight numbers its leads the other way round: 1 anode, 2 cathode.
+# Pin numbers are the pads of the lamp footprint, as in the drawing of Kingbright.
 LED = f"""(symbol "LED"
     (pin_numbers (hide yes))
     (pin_names (offset 1.016) (hide yes))
@@ -90,26 +89,6 @@ LED = f"""(symbol "LED"
 DRAWN = (POLYFUSE, LED)
 
 
-def lamp_footprint() -> bytes:
-    """3 mm lamp with the lens on the origin. Everlight drawing: pitch 2.54, leads 0.5 (0.71 over the corners), flat at the cathode."""
-    name, flat, r = spec.LAMP_FP, -1.75, 2.12
-    line = lambda layer, width, *points: [f'  (fp_line (start {ax:g} {ay:g}) (end {bx:g} {by:g}) (stroke (width {width}) (type solid)) (layer "{layer}"))'
-                                          for (ax, ay), (bx, by) in zip(points, points[1:])]
-    ring = lambda layer, d, width: f'  (fp_circle (center 0 0) (end {d / 2:g} 0) (stroke (width {width}) (type solid)) (fill none) (layer "{layer}"))'
-    text = lambda key, value, y, layer: f'  (property "{key}" "{value}" (at 0 {y:g} 0) (layer "{layer}") (effects (font (size 1 1) (thickness 0.15))))'
-    e = 2.45
-    out = [f'(footprint "{name}"', '  (version 20260206)', '  (generator "tzdm_mix5_library")', '  (generator_version "10.0")', '  (layer "F.Cu")',
-           '  (descr "Everlight 204-10SURD/S530-A3, 3 mm through-hole LED, pad 1 cathode, lens axis at the origin")', text('Reference', 'REF**', -3.6, 'F.SilkS'),
-           text('Value', name, 3.6, 'F.Fab'), '  (attr through_hole)', ring('F.Fab', 4.0, 0.1), ring('F.Fab', 3.0, 0.1), *line('F.Fab', 0.1, (flat, -0.97), (flat, 0.97)),
-           *line('F.CrtYd', 0.05, (-e, -e), (e, -e), (e, e), (-e, e), (-e, -e)),
-           # The bar is the cathode side; the arcs leave the pads free.
-           *line('F.SilkS', 0.2, (-2.5, -1.2), (-2.5, 1.2)),
-           *(f'  (fp_arc (start {-0.9:g} {s * 1.92:g}) (mid 0 {s * r:g}) (end 0.9 {s * 1.92:g}) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))' for s in (-1, 1)),
-           *(f'  (pad "{n}" thru_hole {shape} (at {x} 0) (size 1.8 1.8) (drill 0.9) (layers "*.Cu" "*.Mask"))' for n, shape, x in (('1', 'rect', -1.27), ('2', 'circle', 1.27)))]
-    model = f'  (model "${{KIPRJMOD}}/../../shared/lib/{shape_file(name)}" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))'
-    return '\n'.join([*out, '  (embedded_fonts no)', model, ')', '']).encode()
-
-
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -121,8 +100,7 @@ def shape_file(fp: str) -> str:
 def drawn() -> dict[str, tuple[bytes, str]]:
     """{file: (bytes, generator)} of everything made by this repository. The shapes read the footprints of the library."""
     import model_geometry
-    return {shape_file(fp): (model_geometry.wrl(fp).encode(), 'model_geometry') for fp in model_geometry.KIND} | {
-        LAMP: (lamp_footprint(), 'library')}
+    return {shape_file(fp): (model_geometry.wrl(fp).encode(), 'model_geometry') for fp in model_geometry.KIND}
 
 
 def build(paths: dict[str, Path]) -> dict[str, bytes]:
