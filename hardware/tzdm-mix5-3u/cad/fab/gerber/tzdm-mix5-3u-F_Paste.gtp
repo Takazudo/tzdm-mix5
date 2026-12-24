@@ -1,0 +1,20 @@
+G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,10.0.9-10.0.9~ubuntu24.04.1*
+G04 #@! TF.ProjectId,tzdm-mix5-3u,747a646d-2d6d-4697-9835-2d33752e6b69,r1*
+G04 #@! TF.SameCoordinates,Original*
+G04 #@! TF.FileFunction,Paste,Top*
+G04 #@! TF.FilePolarity,Positive*
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.9-10.0.9~ubuntu24.04.1)*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%ADD10R,0.700000X0.500000*%
+G04 APERTURE END LIST*
+D10*
+G04 #@! TO.C,D3*
+X113550000Y-199850000D03*
+X114450000Y-199850000D03*
+G04 #@! TD*
+M02*

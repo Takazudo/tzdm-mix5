@@ -25,7 +25,7 @@ All results are checks on committed files and simulations. There are no bench me
 - **The leak at 20 kHz has only 0.8 dB of margin** with every tolerance and 0.05 pF of stray capacitance against it. With exact parts it is −46.7 dB.
 - The noise is calculated from resistor values and typical op amp data, because the noise sources of the TI model stop ngspice from starting.
 - An unpowered op amp has no model. The limit there comes from the 100 kΩ resistors alone.
-- The comparator is a simple switch, and the lamp and diodes are fits to their data sheets.
+- The comparator is a simple switch, and the diodes are fits to their data sheets. The lamp uses the curve of the 3 mm lamp fitted before, which has the same 2.0 V at 20 mA.
 
 What the simulation does not cover: contact noise of the potentiometers, hum picked up by the summing nodes, how bright the lamp looks, and temperatures other than 25 °C.
 
@@ -52,8 +52,8 @@ The same script rebuilds the board and compares every file. The results are on t
 | --- | --- |
 | Design rules with schematic parity | 0 violations, 0 unconnected |
 | Copper | Every net is one separate piece, traced from the shapes without trusting net names |
-| Fit | 57 distances between bodies, pads, holes, knobs, plugs and the cable, after tolerances or trial allowances |
-| Leak with the finished tracks | −66.5 dB at 1 kHz and −41.0 dB at 20 kHz in the worst case, inside the limits of −60 and −40 dB |
+| Fit | 61 distances between bodies, pads, holes, knobs, plugs and the cable, after tolerances or trial allowances |
+| Leak with the finished tracks | −66.6 dB at 1 kHz and −41.1 dB at 20 kHz in the worst case, inside the limits of −60 and −40 dB |
 
 The last check cuts the copper of each row into small charged patches and estimates the capacitance from every input to the summing nets. It leans to the high side: 29 fF at most, where the simulation above used 50 fF. The shapes inside the jack and the potentiometer are guesses.
 

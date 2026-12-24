@@ -66,7 +66,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly, though an experienced builder can hand-solder them. The header, the potentiometers, the lamp and the jacks are soldered by hand, [in this order](/docs/project/tzdm-mix5-3u/#solder-the-header-before-the-panel-parts). The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs six knobs for 6 mm shafts, one board, one panel and the rack screws for your case.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). Each jack needs an M6 × 0.5 nut and a [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The nut size has no source yet. The CLIP lamp needs one [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints), printed at home. The list also needs six knobs for 6 mm shafts, one board, one panel and the rack screws for your case.
 '''
 
 

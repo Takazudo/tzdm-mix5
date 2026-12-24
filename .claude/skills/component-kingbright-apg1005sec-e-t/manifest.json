@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "component-kingbright-apg1005sec-e-t",
+  "records": [
+    {
+      "record_id": "rec-apg1005sec-e-t",
+      "line_id": "line-apg1005sec-e-t",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "APG1005SEC/E-T",
+      "manufacturer": "Kingbright",
+      "lcsc": "C5360599",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "source_ids": [
+        "src-apg1005sec-e-t-ds",
+        "src-apg1005sec-e-t-lcsc",
+        "src-apg1005sec-e-t-project"
+      ],
+      "fact_ids": [
+        "fact-apg1005sec-e-t-lcsc-identity",
+        "fact-apg1005sec-e-t-manufacturer",
+        "fact-apg1005sec-e-t-orderable-identity",
+        "fact-apg1005sec-e-t-pinout",
+        "fact-apg1005sec-e-t-absolute",
+        "fact-apg1005sec-e-t-vf-20ma",
+        "fact-apg1005sec-e-t-low-current",
+        "fact-apg1005sec-e-t-land",
+        "fact-apg1005sec-e-t-application",
+        "fact-apg1005sec-e-t-procurement",
+        "fact-apg1005sec-e-t-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-apg1005sec-e-t-panel",
+        "int-apg1005sec-e-t-polarity"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

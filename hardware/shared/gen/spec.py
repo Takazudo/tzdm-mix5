@@ -8,10 +8,10 @@ from __future__ import annotations
 from core import Instance, Part, Sheet, designator
 
 LIB = 'tzdm-mix5'
-JACK_FP, POT_FP, LAMP_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'LED_D3.0mm_Everlight_204-10SURD'
+JACK_FP, POT_FP, LAMP_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'LED0402-Kingbright-Red'
 HEADER_FP = 'IDC-Header_2x05_XUNPU_Vertical'
 FRONT = (JACK_FP, POT_FP, LAMP_FP)                      # panel parts; everything else is on the rear
-THROUGH_HOLE = (*FRONT, HEADER_FP)                     # soldered by hand, not in the placement file
+THROUGH_HOLE = (JACK_FP, POT_FP, HEADER_FP)            # not in the placement file
 GND, VCC, VEE = 'GND', 'VCC', 'VEE'
 GLOBAL = (GND, VCC, VEE)
 CHANNELS = (1, 2, 3, 4, 5)
@@ -25,7 +25,7 @@ LINES = {
     'pot': ('PTV09A', 'RV', '100k linear', POT_FP, 'PTV09A-4025F-B104', 'Bourns', 'C5830005'),
     # Zero in the middle, so with a centre click: https://tzdm.zudolab.dev/docs/architecture/rules/
     'click pot': ('PTV09A', 'RV', '100k linear', POT_FP, 'PTV09A-4225F-B104', 'Bourns', 'C5848796'),
-    'lamp': ('LED', 'D', 'red 3 mm', LAMP_FP, '204-10SURD/S530-A3', 'Everlight', 'C99772'),
+    'lamp': ('LED', 'D', 'red 0402', LAMP_FP, 'APG1005SEC/E-T', 'Kingbright', 'C5360599'),
     'opamp': ('OPA4197IPWR', 'U', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),
     'comparator': ('LM393BIPWR', 'U', 'LM393BIPWR', 'TSSOP-8_4.4x3mm_P0.65mm', 'LM393BIPWR', 'Texas Instruments', 'C2869777'),
     'schottky': ('D_Schottky', 'D', 'SS14', 'D_SMA', 'SS14-E3/61T', 'Vishay', 'C47460'),

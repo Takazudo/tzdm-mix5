@@ -12,12 +12,12 @@ REVISION = 'r1'
 HP = 6
 HP_PITCH = 5.08
 PANEL_W, PANEL_H = 30.00, 128.50
-PANEL_T = 2.0                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
+PANEL_T = 1.5                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
 FIX_L, FIX_D = 10.28, 3.2             # M3 slots, long side across the panel: https://tzdm.zudolab.dev/docs/architecture/panels/
 FIX = {'H1': (23.955, 3.0), 'H2': (6.045, 125.5)}   # top right and bottom left; logo and name use the other two corners
-JACK_BORE_D = 6.6                   # as tzdm-ao: thread 6.0 +/-0.15
+JACK_BORE_D = 7.0                   # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 POT_BORE_D = 7.0                    # shaft 6.0 +0/-0.1, no bushing
-LAMP_BORE_D = 3.4                   # lens 3.0 +/-0.2; smaller than the flange of 4.0 +/-0.3
+LAMP_BORE_D = 3.4                   # tip of the clear rod 3.0, its foot 4.5: https://github.com/Takazudo/tzdm-central/tree/main/prints
 
 BOARD_T = 1.6
 BOARD_W, BOARD_H = 29.7, 109.8      # 110 is the project height limit; 0.2 is left for the routed edge
@@ -30,7 +30,7 @@ ROWS = [round(ROW_Y0 + ROW_PITCH * i, 3) for i in range(6)]
 # reference: (x, y, KiCad rotation); rotation 0 has the sleeve pad up and the potentiometer terminals down
 JACKS = {f'J{i + 1}': (JACK_X, y, 0.0) for i, y in enumerate(ROWS)}
 POTS = {f'RV{i + 1}': (POT_X, y, 0.0) for i, y in enumerate(ROWS)}
-LAMP = {'D3': (13.55, 99.85, 0.0)}
+LAMP = {'D3': (14.0, 99.85, 0.0)}
 TIP, TERMINALS = 4.92, 7.0          # tip pad below the jack axis, terminals below the potentiometer axis
 
 HEADER_X, HEADER_Y = 15.0, 114.35   # middle of the power header, pins 1-2 (-12 V) at the left
@@ -121,10 +121,11 @@ TRACKS = [
     ('CLIP', B, SIGNAL, [(11.7, 105.6), (16.2, 105.6), (16.25, 105.55)]),
     ('CLIP_LO', B, SIGNAL, [(16.262, 106.225), (17.2, 106.225), (17.35, 106.075), (17.35, 105.05), (16.35, 104.05)]),
     ('CLIP_LO', B, SIGNAL, [(16.35, 104.05), (16.2, 104.05), (14.7, 102.55)]),
-    ('LAMP_K', F, SIGNAL, [(12.3, 99.85), (12.3, 106.7)]),
+    ('LAMP_K', F, SIGNAL, [(13.55, 99.85), (12.3, 101.1), (12.3, 106.7)]),
     ('LAMP_K', B, SIGNAL, [(12.3, 106.7), (12.15, 106.7), (11.3, 107.55), (10.55, 107.55)]),
     ('LAMP_K', B, SIGNAL, [(12.3, 106.7), (15.35, 106.7), (15.55, 106.9), (16.25, 106.9)]),
-    ('LAMP_A', B, SIGNAL, [(14.8, 99.85), (14.8, 97.5), (15.3, 97)]),
+    ('LAMP_A', F, SIGNAL, [(14.45, 99.85), (14.45, 97.35), (14.8, 97.0)]),
+    ('LAMP_A', B, SIGNAL, [(14.8, 97.0), (15.3, 97)]),
     # Power entry and rails
     ('NEG_RAW', F, POWER, [(9.9, 113.1), (9.9, 115.6)]),
     ('NEG_RAW', B, POWER, [(9.9, 115.6), (4.3, 115.6), (2.7, 117.2)]),
@@ -180,6 +181,7 @@ VIAS = {
     'SUM': [(18.85, 70.5), (15.5, 101.8)],
     'SUM_A_OUT': [(23.4, 75.25), (20.9, 75.25)],
     'LAMP_K': [(12.3, 106.7)],
+    'LAMP_A': [(14.8, 97.0)],
 }
 
 # Extra ground vias, (x, y).

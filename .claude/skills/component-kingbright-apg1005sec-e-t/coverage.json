@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-apg1005sec-e-t-exact-orderable-identity",
+      "record_id": "rec-apg1005sec-e-t",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Selection guide and LCSC page agree.",
+      "fact_ids": [
+        "fact-apg1005sec-e-t-manufacturer",
+        "fact-apg1005sec-e-t-orderable-identity",
+        "fact-apg1005sec-e-t-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-apg1005sec-e-t-pinout",
+      "record_id": "rec-apg1005sec-e-t",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Pin 1 cathode / pin 2 anode.",
+      "fact_ids": [
+        "fact-apg1005sec-e-t-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-apg1005sec-e-t-electrical-limits",
+      "record_id": "rec-apg1005sec-e-t",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Retained rows.",
+      "fact_ids": [
+        "fact-apg1005sec-e-t-absolute",
+        "fact-apg1005sec-e-t-vf-20ma"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-apg1005sec-e-t-package-and-land",
+      "record_id": "rec-apg1005sec-e-t",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "Project land equals the recommended pattern.",
+      "fact_ids": [
+        "fact-apg1005sec-e-t-land"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-apg1005sec-e-t-project-operating-point",
+      "record_id": "rec-apg1005sec-e-t",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-apg1005sec-e-t-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-apg1005sec-e-t-procurement",
+      "record_id": "rec-apg1005sec-e-t",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-apg1005sec-e-t-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-apg1005sec-e-t-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-apg1005sec-e-t-mechanical-fit",
+      "record_id": "rec-apg1005sec-e-t",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-apg1005sec-e-t-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-apg1005sec-e-t-mechanical-fit"
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@ ASSETS = Path(__file__).resolve().parent / 'assets'
 BLACK, WHITE = '#1b1c1f', '#eeeeea'
 H_3U, H_1U = 128.5, 39.65
 
-THICKNESS = 2.0                             # aluminium
+THICKNESS = 1.5                             # aluminium
 # M3 screw holes: length across the panel, height, centre from the side. The owner tuned them on the aluminium zudo-blanks:
 # panels/alumi-blanks-v1-3U-4hp, -2hp and -1hp of https://github.com/Takazudo/zudo-blanks
 SCREW_HOLES = {'wide': (10.28, 3.2, 6.045), 'slot': (5.2, 3.2, 3.505), 'fit': (3.2, 3.2, 2.5)}
@@ -41,8 +41,8 @@ LINE_TOP, LINE_FOOT = 0.25, 0.95            # line width at the top and at the f
 FIRST, PITCH = 0.95, 3.1                    # first line from the bare metal round a part, then from line to line
 
 STEP = 0.08                                 # sampling grid of the distance field
-BARE = {'knob': 5.5, 'octave': 8.0, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2}     # radius without print; jacks and trimmers 4.2
-HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 7.5, 'toggle': 4.0, 'button': 2.15, 'post': 2.75}     # radius of what covers the panel; nuts 4.0, the octave switch has the 15 mm knob
+BARE = {'knob': 5.5, 'octave': 8.0, 'toggle': 4.1, 'button': 2.1, 'lamp': 1.6, 'post': 1.2, 'in': 4.7, 'out': 4.7, 'link': 4.7}     # radius without print; jacks 4.7, trimmers 4.2
+HARDWARE = {'knob': 5.0, 'trimmer': 3.5, 'octave': 7.5, 'toggle': 4.0, 'button': 2.15, 'post': 2.75, 'in': 4.5, 'out': 4.5, 'link': 4.5}     # radius of what covers the panel; 4.5 is the 9 mm washer under a jack nut, the octave switch has the 15 mm knob
 JACKS = ('in', 'out', 'link')
 SIZE = {'lamp': 1.9, 'toggle': 2.0}         # type size of a name in mm, 2.4 otherwise; capitals are 0.7 of it
 NAME_Y = {'knob': 7.9, 'trimmer': 6.55, 'toggle': -7.4}      # name below or above its part, -6.55 otherwise
@@ -57,7 +57,7 @@ class Part:
     x: float
     y: float
     name: str = ''
-    bore: float = 6.6
+    bore: float = 7.0
     bipolar: bool = False                   # knob or trimmer with its zero in the middle: a mark at the top, - and + at the ends
     ends: tuple = ()                        # names of the switch positions: up, down
     middle: tuple = ()                      # third position of a switch: (name, dx, dy)
@@ -282,8 +282,8 @@ def title(panel):
                 [logo('all', 1.2, 1.2, 5.3), text(w - 1.4, y, name, s, 600, 0.06, 'end')])
     if w < 12:                              # 2HP: nothing is free beside a screw, so both stand inside the screws
         lh, short = 3.75, panel.name
-        return ([box(0, 6.2, w, 6.2 + lh + 0.9), box(0, h - 11.7, w, h - 5.9)],
-                [logo('all', (w - logo_width('all', lh)) / 2, 6.6, lh), text(w / 2, h - 10.25, 'tzdm-', 2.35, 700, 0.04), text(w / 2, h - 7.8, short, 2.35, 700, 0.04)])
+        return ([box(0, 6.2, w, 6.2 + lh + 0.9), box(0, h - 11.4, w, h - 5.9)],
+                [logo('all', (w - logo_width('all', lh)) / 2, 6.6, lh), text(w / 2, h - 9.95, 'tzdm-', 2.35, 700, 0.04), text(w / 2, h - 7.5, short, 2.35, 700, 0.04)])
     if w < 18:                              # 3HP: one half of the logo in each free corner, the name above the lower screw
         lh = 5.7
         s = min(2.35, 1.75 * (w - 1.8) / text_width(name, 1.75, 600))
@@ -462,7 +462,7 @@ def window_on(board, part: Part, origin=(100.0, 100.0)) -> None:
     sides = [((r - a, -b), (a - r, -b)), ((a, r - b), (a, b - r)), ((a - r, b), (r - a, b)), ((-a, b - r), (-a, r - b))]
     corners = [((a - r, -b), (a - k, k - b), (a, r - b)), ((a, b - r), (a - k, b - k), (a - r, b)),
                ((r - a, b), (k - a, b - k), (-a, b - r)), ((-a, r - b), (k - a, k - b), (r - a, -b))]
-    for points in sides + corners:
+    for points in [s for s in sides if math.dist(*s) > 1e-6] + corners:     # a slot with round ends has no short sides
         shape = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT if len(points) == 2 else pcbnew.SHAPE_T_ARC)
         if len(points) == 2:
             shape.SetStart(point(*points[0]))

@@ -17,7 +17,7 @@ import model_geometry as G  # noqa: E402
 import spec  # noqa: E402
 from board_tools import kicad  # noqa: E402
 
-GERBER_LAYERS = 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,B.Paste,Edge.Cuts'
+GERBER_LAYERS = 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,F.Paste,B.Paste,Edge.Cuts'
 
 
 def natural(ref: str):
@@ -89,10 +89,10 @@ def bom(pcb: Path, out: Path) -> None:
 
 
 def placement(pcb: Path, out: Path) -> None:
-    """Placement file of the rear surface-mount parts, in JLCPCB's column format. Y points up, as in KiCad's own export.
+    """Placement file of the surface-mount parts, in JLCPCB's column format. Y points up, as in KiCad's own export.
 
     Rotations are KiCad's. The assembly house has to confirm them against its own part library."""
-    rows = [f'{p["ref"]},{p["x"]:.4f}mm,{-p["y"]:.4f}mm,Bottom,{p["rot"] % 360:g}'
+    rows = [f'{p["ref"]},{p["x"]:.4f}mm,{-p["y"]:.4f}mm,{"Bottom" if p["rear"] else "Top"},{p["rot"] % 360:g}'
             for p in parts(pcb).values() if p['footprint'] not in spec.THROUGH_HOLE]
     out.write_text('\n'.join(['Designator,Mid X,Mid Y,Layer,Rotation', *rows]) + '\n')
 
@@ -146,10 +146,9 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
         items += notes
     page_w, page_h = max(2 * w + gap + 12, 62), h + top + 18
     foot = [title, 'Filled pads: jack tip, pin 1, diode and lamp cathode.',
-            '1. Rear surface-mount parts.',
-            '2. Power header on the rear, soldered from the front.',
-            '3. Potentiometers, lamp and jacks into the front, not soldered yet.',
-            '4. Panel and nuts, lamp into its hole, then solder them from the rear.']
+            '1. JLCPCB solders all parts. Every front part lies flat on the board.',
+            '2. Clear rod over the lamp D3, pocket down.',
+            '3. Panel, washers and nuts.']
     items += [f'<text x="6" y="{n(top + h + 4 + 2.1 * i)}" class="note">{t}</text>' for i, t in enumerate(foot)]
     out.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(page_w * scale)}" height="{n(page_h * scale)}" viewBox="0 0 {n(page_w)} {n(page_h)}">\n'

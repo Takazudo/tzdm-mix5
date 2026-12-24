@@ -44,6 +44,11 @@
       "FilePolarity": "Positive"
     },
     {
+      "Path": "tzdm-mix5-3u-F_Paste.gtp",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
       "Path": "tzdm-mix5-3u-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"

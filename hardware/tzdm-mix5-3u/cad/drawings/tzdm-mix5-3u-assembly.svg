@@ -3,9 +3,9 @@
 <rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
 <text x="6" y="10">Front (jack side)</text>
 <rect x="6" y="12" width="29.7" height="109.8" class="edge"/>
-<circle cx="19.4" cy="102.5" r="2" class="body"/>
-<rect x="17.23" y="101.6" width="1.8" height="1.8" class="pad mark"/>
-<circle cx="20.67" cy="102.5" r="0.9" class="pad"/>
+<rect x="19.35" y="102.25" width="1" height="0.5" class="body"/>
+<rect x="19.05" y="102.25" width="0.7" height="0.5" class="pad mark"/>
+<rect x="19.95" y="102.25" width="0.7" height="0.5" class="pad"/>
 <rect x="7.7" y="15.7" width="9" height="10.5" class="body"/>
 <circle cx="12.2" cy="20.2" r="3" class="body"/>
 <rect x="11.235" y="12.805" width="1.93" height="1.83" class="pad"/>
@@ -89,7 +89,7 @@
 <circle cx="31.1" cy="109.7" r="0.85" class="pad"/>
 <rect x="23" y="101.3" width="2.4" height="2.8" class="pad"/>
 <rect x="31.8" y="101.3" width="2.4" height="2.8" class="pad"/>
-<text x="19.4" y="103.2" class="ref">D3</text>
+<text x="19.85" y="102.85" class="ref small">D3</text>
 <text x="12.2" y="21.65" class="ref">J1</text>
 <text x="12.2" y="38.15" class="ref">J2</text>
 <text x="12.2" y="54.65" class="ref">J3</text>
@@ -140,9 +140,6 @@
 <rect x="75.1" y="114.35" width="3.5" height="7" class="body"/>
 <rect x="75.95" y="118.6" width="1.8" height="2.5" class="pad mark"/>
 <rect x="75.95" y="114.6" width="1.8" height="2.5" class="pad"/>
-<circle cx="66" cy="102.5" r="2" class="hidden"/>
-<rect x="66.37" y="101.6" width="1.8" height="1.8" class="pad mark"/>
-<circle cx="64.73" cy="102.5" r="0.9" class="pad"/>
 <rect x="50.52" y="109.57" width="2.26" height="4.56" class="body"/>
 <rect x="50.775" y="112.75" width="1.75" height="1.125" class="pad"/>
 <rect x="50.775" y="109.825" width="1.75" height="1.125" class="pad"/>
@@ -339,8 +336,7 @@
 <text x="66.15" y="109.55" class="ref small">U2</text>
 <text x="6" y="125.8" class="note">tzdm-mix5-3u</text>
 <text x="6" y="127.9" class="note">Filled pads: jack tip, pin 1, diode and lamp cathode.</text>
-<text x="6" y="130" class="note">1. Rear surface-mount parts.</text>
-<text x="6" y="132.1" class="note">2. Power header on the rear, soldered from the front.</text>
-<text x="6" y="134.2" class="note">3. Potentiometers, lamp and jacks into the front, not soldered yet.</text>
-<text x="6" y="136.3" class="note">4. Panel and nuts, lamp into its hole, then solder them from the rear.</text>
+<text x="6" y="130" class="note">1. JLCPCB solders all parts. Every front part lies flat on the board.</text>
+<text x="6" y="132.1" class="note">2. Clear rod over the lamp D3, pocket down.</text>
+<text x="6" y="134.2" class="note">3. Panel, washers and nuts.</text>
 </svg>

@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-apg1005sec-e-t-lcsc-identity",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-lcsc",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C5360599",
+        "manufacturer": "Kingbright",
+        "mpn": "APG1005SEC/E-T",
+        "variant": "LCSC product page C5360599: brand string Kingbright, model APG1005SEC/E-T, package 0402; stock 295 observed 2026-12-17 is a dated observation, not an allocation; JLCPCB parts search lists it in the extended library."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Identity section: src-apg1005sec-e-t-lcsc productModel/brandNameEn row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-manufacturer",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-ds",
+      "class": "PROJECT_STATE",
+      "value": "Kingbright",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-apg1005sec-e-t-ds title block, physical PDF index 0, printed Page 1 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-orderable-identity",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "APG1005SEC/E-T",
+        "package": "1.0 x 0.5 mm",
+        "height_mm": 0.2
+      },
+      "unit": "NONE",
+      "conditions": "Selection guide part number row.",
+      "locator": "SELECTION GUIDE table row, physical PDF index 0, printed Page 1 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-pinout",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 cathode; pin 2 anode",
+      "unit": "NONE",
+      "conditions": "From the package schematic symbol.",
+      "locator": "PACKAGE DIMENSIONS figure schematic symbol, physical PDF index 0, printed Page 1 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-absolute",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "IF_mA": 25,
+        "VR_V": 5,
+        "PD_mW": 60,
+        "Tj_C": 115,
+        "Top_C": "-40..85"
+      },
+      "unit": "mA / V / mW / C",
+      "conditions": "TA = 25 C.",
+      "locator": "ABSOLUTE MAXIMUM RATINGS table, physical PDF index 1, printed Page 2 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-vf-20ma",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "typ_V": 2.0,
+        "max_V": 2.4
+      },
+      "unit": "V",
+      "conditions": "IF = 20 mA, TA = 25 C, +/-0.1 V measurement tolerance.",
+      "locator": "ELECTRICAL / OPTICAL CHARACTERISTICS table, Forward Voltage row, physical PDF index 1, printed Page 2 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-low-current",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-ds",
+      "class": "TYPICAL_CURVE",
+      "value": "VF and luminous intensity at about 0.5..1 mA are not tabulated; the typical IF-VF and Iv-IF curves start on linear 0..50 mA axes and cannot be read reliably at 0.5 mA.",
+      "unit": "NONE",
+      "conditions": "Project drive about 0.5..1 mA.",
+      "locator": "TECHNICAL DATA Forward Current vs. Forward Voltage and Luminous Intensity vs. Forward Current figures, physical PDF index 2, printed Page 3 / 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-land",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-ds",
+      "class": "PROJECT_STATE",
+      "value": "Project LED0402-Kingbright-Red pads 0.7 x 0.5 at +/-0.45 (gap 0.2): equals the recommended pattern; pad 1 = cathode.",
+      "unit": "NONE",
+      "conditions": "Recommended pattern 0.7 x 0.5 mm pads, 0.2 mm gap (tolerance +/-0.1).",
+      "locator": "RECOMMENDED SOLDERING PATTERN figure, physical PDF index 0, printed Page 1 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-application",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-project",
+      "class": "PROJECT_STATE",
+      "value": "D3 is the CLIP lamp. The comparators pull its cathode to the -12 V rail through 8.2 k from the +12 V rail: 2.4 to 2.8 mA. Placed as tzdm-mix5-3u: D3.",
+      "unit": "NONE",
+      "conditions": "Design choice. The levels, the DC error and the loops are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-procurement",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-lcsc",
+      "class": "PROJECT_STATE",
+      "value": "C5360599: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-apg1005sec-e-t-mechanical-fit",
+      "record_id": "rec-apg1005sec-e-t",
+      "source_id": "src-apg1005sec-e-t-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

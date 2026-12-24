@@ -20,7 +20,7 @@ OUT = HERE / 'width-study.md'
 CARD_INSET = 0.15
 EDGE = 0.30                         # copper to routed edge
 BODY_GAP = 0.25                     # 0.15 body tolerance and 0.10 position error
-LAMP_GAP = 0.50                     # flange 0.15, body 0.15 and position 0.10 of both
+LAMP_GAP = 0.70                     # rod off the middle of its hole 0.35, rod 0.10, body 0.15 and position 0.10
 SHROUD_GAP = 0.35                   # 0.15 body tolerance and 0.20 of room
 COURTYARD_EDGE = 0.10
 KNOB_PLUG = 0.70                    # trial: 0.4 for the knob, 0.3 for the plug
@@ -40,7 +40,7 @@ def needs() -> dict[str, float]:
     side = tab + EDGE
     sma = G.courtyard('D_SMA')
     return {'Jack and potentiometer in one row': 2 * jack + 0.15 + BODY_GAP + tab + side,
-            'The same with the lamp between them': 2 * jack + 0.15 + G.P['lamp']['flange_d'] + 2 * LAMP_GAP + body + side,
+            'The same with the lamp between them': 2 * jack + 0.15 + G.P['lamp']['rod_d'] + 2 * LAMP_GAP + body + side,
             'Shrouded header between the two diodes': G.P['power']['length'] + 2 * (SHROUD_GAP + sma[4] - sma[2] + COURTYARD_EDGE)}
 
 
