@@ -113,16 +113,16 @@
       ]
     },
     {
-      "line_id": "line-everlight-204-10surd",
-      "mpn": "204-10SURD/S530-A3",
-      "manufacturer": "Everlight",
-      "lcsc": "C99772",
-      "package": "3 mm round LED, 2.54 mm lead pitch (THT)",
+      "line_id": "line-apg1005sec-e-t",
+      "mpn": "APG1005SEC/E-T",
+      "manufacturer": "Kingbright",
+      "lcsc": "C5360599",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
       "dnp": false,
-      "owner_skill": "component-everlight-204-10surd",
+      "owner_skill": "component-kingbright-apg1005sec-e-t",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
-      "function": "red 3 mm lamp",
+      "function": "red indicator LED",
       "placements": [
         {
           "board": "tzdm-mix5-3u",

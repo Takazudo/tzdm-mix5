@@ -10,16 +10,16 @@ Eurorack 3U mixer with five attenuverting inputs, a master LEVEL and a clip lamp
 
 | Item | Value |
 | --- | --- |
-| Panel | 30.00 × 128.50 mm (6HP), 2.0 mm black anodised aluminium, white print |
+| Panel | 30.00 × 128.50 mm (6HP), 1.5 mm black anodised aluminium, white print |
 | Board | 29.7 × 109.8 mm, 2 layers, 1.6 mm |
-| Parts | 49: six jacks, six potentiometers and the lamp on the front, everything else on the rear |
+| Parts | 49: six jacks, six potentiometers and the lamp, a small red LED, on the front, everything else on the rear |
 | Rows | 16.50 mm apart; jacks and knobs 16.40 mm apart |
-| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Depth behind the panel | 29.7 mm to the top of the plugged cable socket, about 40 mm with a cable bend |
 | Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with six jacks, six potentiometers, the clip lamp and the power header](/img/tzdm-mix5-3u/layout.svg)
 
-IN 1 to IN 5 are the upper five jacks and OUT is the lowest one. Each MIX knob stands beside its jack, and LEVEL stands beside OUT with the lamp between them. The panel names every jack, knob and the lamp. The board names every jack and knob on its rear side.
+IN 1 to IN 5 are the upper five jacks and OUT is the lowest one. Each MIX knob stands beside its jack, and LEVEL stands beside OUT with the lamp between them. The lamp is a small LED on the board, and a [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints) carries its light to the panel. The panel names every jack, knob and the lamp. The board names every jack and knob on its rear side.
 
 [Parts list](/docs/project/tzdm-mix5-3u/bom/)
 
@@ -65,9 +65,9 @@ The header drawing shows the key slot in the middle of one long side but does no
 
 | Width | Board | Left in the row with the lamp | Left beside the header |
 | --- | --- | --- | --- |
-| 5HP | 24.7 mm | −0.35 mm | −3.50 mm |
-| **6HP, chosen** | 29.7 mm | +4.65 mm | +1.50 mm |
-| 8HP | 40.0 mm | +14.95 mm | +11.80 mm |
+| 5HP | 24.7 mm | −1.25 mm | −3.50 mm |
+| **6HP, chosen** | 29.7 mm | +3.75 mm | +1.50 mm |
+| 8HP | 40.0 mm | +14.05 mm | +11.80 mm |
 
 The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
 
@@ -82,26 +82,25 @@ The panel widths come from [Doepfer's construction details](https://doepfer.de/a
 | Bodies, terminals, knobs, lamp and cable | No collision, also with the same module next door |
 | Potentiometer tabs to the board edge | 0.70 mm, 0.40 mm left after the edge rule |
 | Header to the lower board edge | 0.35 mm, 0.10 mm left after tolerances |
-| Lamp to the jack beside it | 0.70 mm, 0.20 mm left after tolerances |
+| Clear rod of the lamp to the jack beside it | 0.90 mm, 0.20 mm left after tolerances |
 | Board edge in the 30.48 mm slot | 0.39 mm, 0.09 mm left after tolerances |
 | Rear parts to pads soldered by hand | 0.34 mm or more from the room reserved for a part. The body of U1 is about 0.7 mm from the lugs of RV4 |
 | 100 nF capacitors | 2.1 mm or less from the supply pins |
-| Thread in front of the jack nut | 1.4 mm |
-| Shaft in front of the panel | 14.0 mm |
-| Lamp in front of the panel | 2.2 mm |
+| Thread in front of the jack nut | 0.7 mm |
+| Shaft in front of the panel | 13.5 mm |
+| Clear rod in front of the panel | 0.8 mm |
 | Ø12 mm knob to a Ø8 mm plug | 6.40 mm in the same row, 4.08 mm to the same module next door |
 | Ø10 mm plugs, reported only | 5.40 mm to a knob in the same row, 3.08 mm to a knob next door |
 
 The checks also reject 61 deliberate faults, such as swapped ends of a potentiometer, a bridge between the summing nets or an input track beside `SUM_B`.
 
-## Solder the header before the panel parts
+## JLCPCB assembles the board, the panel comes last
 
-1. Fit the rear surface-mount parts.
-2. Fit the header on the rear and solder it from the front. The potentiometers and OUT stand close to its joints later.
-3. Put the jacks, the potentiometers and the lamp into the front of the board without solder. The **cathode of the lamp, its shorter lead, goes to `K`**.
-4. Fit the panel and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-5. Push the lamp forward until its flange touches the rear of the panel. Press the potentiometers flat on the board.
-6. Solder the panel parts from the rear and cut the lamp leads.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. Compare the key slot of the header with pin 1, and the cathode of the lamp D3 with `K`.
+3. Stand the [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints) over the CLIP lamp D3, with its pocket down. It is printed at home and needs no glue: the panel holds it.
+4. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
 
 ## Holds
 
@@ -110,6 +109,6 @@ The checks also reject 61 deliberate faults, such as swapped ends of a potentiom
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
 | Stiffness: only the jack nuts hold the board. The header is 14.3 mm below the last jack | Plug and unplug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
-| Nut, washer, knob, screw head and plug sizes | Measure the real parts |
+| Nut, knob, screw head and plug sizes | Measure the real parts |
 | Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Leak, hum, noise and lamp brightness | Bench tests, see [verification](/docs/verification/) |

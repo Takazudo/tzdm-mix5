@@ -8,11 +8,11 @@
     "available": 22,
     "selected": 22,
     "slugs": [
+      "apg1005sec-e-t",
       "cc0603jrnpo9bn220",
       "cc0603krx7r9bb104",
       "cl10c102jb8nnnc",
       "cl31a106kbhnnne",
-      "everlight-204-10surd",
       "idc2-54-01-05pzs",
       "littelfuse-1206l016wr",
       "lm393bipwr",
@@ -37,6 +37,9 @@
     "selected": 70,
     "linkable": 67,
     "ids": [
+      "src-apg1005sec-e-t-ds",
+      "src-apg1005sec-e-t-lcsc",
+      "src-apg1005sec-e-t-project",
       "src-cc0603jrnpo9bn220-ds",
       "src-cc0603jrnpo9bn220-jlcpcb",
       "src-cc0603jrnpo9bn220-project",
@@ -50,9 +53,6 @@
       "src-cl31a106kbhnnne-jlcpcb",
       "src-cl31a106kbhnnne-project",
       "src-cl31a106kbhnnne-spec",
-      "src-everlight-204-10surd-ds",
-      "src-everlight-204-10surd-jlcpcb",
-      "src-everlight-204-10surd-project",
       "src-idc2-54-01-05pzs-doepfer-bus",
       "src-idc2-54-01-05pzs-drawing",
       "src-idc2-54-01-05pzs-jlcpcb",
@@ -329,61 +329,61 @@
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 271,
+      "emitted": 270,
       "withheld": 0
     },
     {
@@ -707,6 +707,24 @@
   ],
   "urls": [
     {
+      "sourceId": "src-apg1005sec-e-t-ds",
+      "url": "https://www.kingbrightusa.com/images/catalog/SPEC/APG1005SEC-E-T.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-apg1005sec-e-t-lcsc",
+      "url": "https://www.lcsc.com/product-detail/C5360599.html",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-apg1005sec-e-t-project",
+      "url": "https://github.com/Takazudo/tzdm-mix5/blob/ac6a297c46294577969a1424987e917e6eca40f7/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
       "sourceId": "src-cc0603jrnpo9bn220-ds",
       "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
       "decision": "ALLOW",
@@ -781,24 +799,6 @@
     {
       "sourceId": "src-cl31a106kbhnnne-spec",
       "url": "https://product.samsungsem.com/part/download.do?masterKey=CL31A106KBHNNN&type=specsheet",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-everlight-204-10surd-ds",
-      "url": "https://datasheet.lcsc.com/datasheet/pdf/a0d8262a40a08c1d49bc80e5cf0795f6.pdf",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-everlight-204-10surd-jlcpcb",
-      "url": "https://jlcpcb.com/partdetail/C99772",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-everlight-204-10surd-project",
-      "url": "https://github.com/Takazudo/tzdm-mix5/blob/a17cea0cbaae3f10b92c6b7f19301491697b8250/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
@@ -1130,7 +1130,7 @@
   "counts": {
     "generatedPages": 26,
     "publishedCoverageDomains": 141,
-    "publishedFacts": 271,
+    "publishedFacts": 270,
     "publishedIntegrationRules": 0,
     "publishedInteractions": 9,
     "publishedPinMaps": 22,

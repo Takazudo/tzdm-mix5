@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-apg1005sec-e-t",
+      "record_id": "rec-apg1005sec-e-t",
+      "aliases": {
+        "mpn": [
+          "APG1005SEC/E-T"
+        ],
+        "lcsc": [
+          "C5360599"
+        ],
+        "manufacturer": [
+          "Kingbright"
+        ],
+        "function": [
+          "red indicator LED"
+        ]
+      },
+      "positive": [
+        "check APG1005SEC/E-T pinout",
+        "red indicator LED APG1005SEC/E-T",
+        "audit C5360599"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-apg1005sec-e-t-ds",
+      "record_id": "rec-apg1005sec-e-t",
+      "document_title": "APG1005SEC/E-T 1.0 x 0.5 mm SMD Chip LED Lamp",
+      "document_number": "DSAM9600 / 1203013767",
+      "revision": "V.10A",
+      "document_date": "03/12/2025",
+      "authoritative_url": "https://www.kingbrightusa.com/images/catalog/SPEC/APG1005SEC-E-T.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "19570994f99319c3b602ab3d854b1cb9e6c15a34aa69879e84d9a10594b8c03e",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "Page 1 / 4",
+      "locator": "Page 1 PACKAGE DIMENSIONS figure, schematic symbol and RECOMMENDED SOLDERING PATTERN figure",
+      "evidence_extract": "Spec DSAM9600 / 1203013767 V.10A dated 03/12/2025. Pads 1 and 2; symbol shows pin 1 cathode, pin 2 anode. Recommended pattern 0.7 x 0.5 mm pads with 0.2 mm gap."
+    },
+    {
+      "source_id": "src-apg1005sec-e-t-lcsc",
+      "record_id": "rec-apg1005sec-e-t",
+      "document_title": "LCSC product page C5360599",
+      "document_number": "C5360599",
+      "revision": "not stated in source",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://www.lcsc.com/product-detail/C5360599.html",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "c03e792f6f45b9f7e54da9ce0d9cae3766e4d6ab31effe159f1f6f9b529fd176",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web page",
+      "locator": "Identity section: page title row and __NEXT_DATA__ fields productModel/brandNameEn/encapStandard/stockNumber for C5360599",
+      "evidence_extract": "Title row names APG1005SEC/E-T with brand Kingbright, package 0402; stockNumber 295 on 2026-12-17. Distributor identity only; no electrical authority.",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "2f6cf652bc3a19108c40b8a29be90e0a612df10d1a5aad4d6257e352627ccaca",
+      "refresh_note": "Stock and price on this server-rendered page are not deterministic across time; the hash identifies only the inspected bytes.",
+      "retained_path": ".circuit-cache/sources/lcsc/C5360599.html"
+    },
+    {
+      "source_id": "src-apg1005sec-e-t-project",
+      "record_id": "rec-apg1005sec-e-t",
+      "document_title": "Mixer circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "ac6a297c46294577969a1424987e917e6eca40f7",
+      "document_date": "2026-12-24",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-mix5/blob/ac6a297c46294577969a1424987e917e6eca40f7/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-24",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "798442c7a2d7c170625f427cbcd1c1f7d509b80ae5ae45166bc4cf383adbd9cf",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

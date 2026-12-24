@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-apg1005sec-e-t-panel",
+      "record_ids": [
+        "rec-apg1005sec-e-t"
+      ],
+      "fact_ids": [
+        "fact-apg1005sec-e-t-orderable-identity"
+      ],
+      "conditions": "A printed clear rod stands on the board over the LED and is held by the panel. Its pocket leaves 0.6 mm above the LED. Files: prints/ in tzdm-central.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-apg1005sec-e-t-polarity",
+      "record_ids": [
+        "rec-apg1005sec-e-t"
+      ],
+      "fact_ids": [
+        "fact-apg1005sec-e-t-pinout",
+        "fact-apg1005sec-e-t-absolute"
+      ],
+      "conditions": "The lamp never sees a reverse voltage: its anode is tied to the +12 V rail and the comparators only pull the cathode down.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

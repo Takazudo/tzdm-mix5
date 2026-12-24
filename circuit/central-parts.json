@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "central": "https://github.com/Takazudo/tzdm-central",
-  "commit": "b5b30ad3ddd6f46ce2354e2600d0055edae367d5",
+  "commit": "53a0cfb7030bbe9d06f4daee6155028676d16da4",
   "parts": [
     {
       "manufacturer": "Bourns",
@@ -50,45 +50,41 @@
       ]
     },
     {
-      "manufacturer": "Everlight",
-      "mpn": "204-10SURD/S530-A3",
-      "record": "rec-everlight-204-10surd",
+      "manufacturer": "Kingbright",
+      "mpn": "APG1005SEC/E-T",
+      "record": "rec-apg1005sec-e-t",
       "facts": {
-        "dimensions": {
-          "digest": "955d1e24e54fa102",
-          "conditions": "LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host."
+        "absolute": {
+          "digest": "c112a5998607bdb1",
+          "conditions": "TA = 25 C."
         },
-        "electrical": {
-          "digest": "96e296d5df906db2",
-          "conditions": "IF = 20 mA, TA = 25 C. LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host."
-        },
-        "exact-identity": {
-          "digest": "6800f8de8b6603b8",
-          "conditions": "LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host."
+        "land": {
+          "digest": "36bc01999d929251",
+          "conditions": "Recommended pattern 0.7 x 0.5 mm pads, 0.2 mm gap (tolerance +/-0.1)."
         },
         "lcsc-identity": {
-          "digest": "356b3b4a42d5b2a9",
+          "digest": "e53f237530ef020d",
           "conditions": ""
         },
-        "limits": {
-          "digest": "564195505141b4d5",
-          "conditions": "TA = 25 C. LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host."
-        },
         "low-current": {
-          "digest": "7673461621a9729f",
-          "conditions": "LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host."
+          "digest": "eff8840592a25210",
+          "conditions": "Project drive about 0.5..1 mA."
         },
         "manufacturer": {
-          "digest": "deb98e2cc265b88d",
-          "conditions": "LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host."
+          "digest": "01e53727a5e4b497",
+          "conditions": "Manufacturer."
+        },
+        "orderable-identity": {
+          "digest": "1cd7118ab41146a0",
+          "conditions": "Selection guide part number row."
         },
         "pinout": {
-          "digest": "aa100136d0a9f463",
-          "conditions": "The lead numbers of the drawing and of the footprint differ on purpose. LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host."
+          "digest": "16dfef98a0c45bd8",
+          "conditions": "From the package schematic symbol."
         },
-        "soldering": {
-          "digest": "06a90b705fe1ecae",
-          "conditions": "LCSC copy of the Everlight data sheet DLE-0002912 Rev. 5; not read on an Everlight host."
+        "vf-20ma": {
+          "digest": "a40307b2b8494cc3",
+          "conditions": "IF = 20 mA, TA = 25 C, +/-0.1 V measurement tolerance."
         }
       },
       "not_copied": []

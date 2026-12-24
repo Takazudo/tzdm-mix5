@@ -60,7 +60,7 @@ STRAYS = (5e-12, 60e-12)
 KNOBS = {'left': 0.0, 'centre': 0.5, 'right': 1.0}
 AMPLIFIERS = {'A': 1, 'B': 2, 'C': 3}
 TOLERANCE = {**{f'R{n}': 0.01 for n in (1, 8, 9, 10, 11, 12)}, 'R6': 0.001, 'R7': 0.001, 'RV1': 0.2, 'RV6': 0.2}
-# LM393B as a switch: 110 mV typical at 2.4 mA. LED: 1.7 V at 2.5 mA and 2.0 V at 20 mA, read from Everlight's typical curve.
+# LM393B as a switch: 110 mV typical at 2.4 mA. LED: 1.7 V at 2.5 mA and 2.0 V at 20 mA, the typical curve of the 3 mm lamp fitted before; the APG1005SEC/E-T has the same 2.0 V at 20 mA.
 PARTS = ('.model S_LM393 SW (VT=0 VH=10u RON=46 ROFF=1e9)', '.model D_LAMP D (IS=2.2e-17 N=2 RS=11)')
 
 
@@ -137,7 +137,7 @@ def deck(library: Path, control: str, knobs, inputs=None, rail=12.0, vos=(0, 0, 
         elif kind == 'LM393BIPWR':
             for n, (o, i, q) in enumerate(LM393):
                 lines += [f'VIO{n} cm{n} {at(ref, i)} DC {cmp_offset:g}', f'S{n} {at(ref, o)} {at(ref, "4")} cm{n} {at(ref, q)} S_LM393']
-        elif kind.startswith('204-'):
+        elif kind.startswith('APG1005'):
             lines.append(f'DLAMP {at(ref, "2")} {at(ref, "1")} D_LAMP')
         elif kind == 'SS14-E3/61T':
             lines.append(f'D{ref} {at(ref, "2")} {at(ref, "1")} D_SS14_TYP')

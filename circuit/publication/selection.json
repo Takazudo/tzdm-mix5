@@ -4,7 +4,7 @@
     "rec-wqp518ma",
     "rec-ptv09a-4025f-b104",
     "rec-ptv09a-4225f-b104",
-    "rec-everlight-204-10surd",
+    "rec-apg1005sec-e-t",
     "rec-opa4197ipwr",
     "rec-lm393bipwr",
     "rec-ss14-e3-61t",
@@ -38,9 +38,9 @@
     "src-cl31a106kbhnnne-jlcpcb",
     "src-cl31a106kbhnnne-project",
     "src-cl31a106kbhnnne-spec",
-    "src-everlight-204-10surd-ds",
-    "src-everlight-204-10surd-jlcpcb",
-    "src-everlight-204-10surd-project",
+    "src-apg1005sec-e-t-ds",
+    "src-apg1005sec-e-t-lcsc",
+    "src-apg1005sec-e-t-project",
     "src-idc2-54-01-05pzs-doepfer-bus",
     "src-idc2-54-01-05pzs-drawing",
     "src-idc2-54-01-05pzs-jlcpcb",
@@ -110,9 +110,9 @@
     "src-cl31a106kbhnnne-jlcpcb",
     "src-cl31a106kbhnnne-project",
     "src-cl31a106kbhnnne-spec",
-    "src-everlight-204-10surd-ds",
-    "src-everlight-204-10surd-jlcpcb",
-    "src-everlight-204-10surd-project",
+    "src-apg1005sec-e-t-ds",
+    "src-apg1005sec-e-t-lcsc",
+    "src-apg1005sec-e-t-project",
     "src-idc2-54-01-05pzs-doepfer-bus",
     "src-idc2-54-01-05pzs-drawing",
     "src-idc2-54-01-05pzs-jlcpcb",
@@ -179,11 +179,6 @@
     {
       "recordId": "rec-ptv09a-4225f-b104",
       "sourceId": "src-ptv09a-4225f-b104-ds",
-      "documentKind": "datasheet"
-    },
-    {
-      "recordId": "rec-everlight-204-10surd",
-      "sourceId": "src-everlight-204-10surd-ds",
       "documentKind": "datasheet"
     },
     {
@@ -275,6 +270,11 @@
       "recordId": "rec-cl31a106kbhnnne",
       "sourceId": "src-cl31a106kbhnnne-spec",
       "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-apg1005sec-e-t",
+      "sourceId": "src-apg1005sec-e-t-ds",
+      "documentKind": "datasheet"
     }
   ],
   "documentExceptions": [],
