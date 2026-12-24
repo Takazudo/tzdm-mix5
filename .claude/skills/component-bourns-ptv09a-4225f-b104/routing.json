@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ptv09a-4225f-b104",
+      "record_id": "rec-ptv09a-4225f-b104",
+      "aliases": {
+        "mpn": [
+          "PTV09A-4225F-B104"
+        ],
+        "lcsc": [
+          "C5848796"
+        ],
+        "manufacturer": [
+          "Bourns"
+        ],
+        "function": [
+          "100 k linear panel potentiometer with a centre click"
+        ]
+      },
+      "positive": [
+        "check PTV09A-4225F-B104 pinout",
+        "review the 100 k linear panel potentiometer with a centre click PTV09A-4225F-B104",
+        "audit C5848796"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

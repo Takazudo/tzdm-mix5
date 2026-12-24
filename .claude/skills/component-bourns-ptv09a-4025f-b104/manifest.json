@@ -29,9 +29,7 @@
         "fact-ptv09a-4025f-b104-procurement",
         "fact-ptv09a-4025f-b104-mechanical-fit"
       ],
-      "interaction_ids": [
-        "int-ptv09a-4025f-b104-centre"
-      ],
+      "interaction_ids": [],
       "open_domains": [
         "project operating point",
         "procurement",

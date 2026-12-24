@@ -11,6 +11,10 @@
       "negative": "unrelated supplier 999999 item 10"
     },
     {
+      "line_id": "line-ptv09a-4225f-b104",
+      "negative": "unrelated supplier 999999 small pot 01"
+    },
+    {
       "line_id": "line-everlight-204-10surd",
       "negative": "unrelated supplier 999999 item 10"
     },
