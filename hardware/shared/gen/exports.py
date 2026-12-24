@@ -88,13 +88,67 @@ def bom(pcb: Path, out: Path) -> None:
     out.write_text(buffer.getvalue())
 
 
+def centroid(fp) -> tuple[float, float]:
+    """Middle of the plated pads of a through-hole part, whose footprint origin is pin 1 or the shaft. A surface-mount part has its origin there."""
+    at = [(p.GetPosition().x / 1e6, p.GetPosition().y / 1e6) for p in fp.Pads() if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH]
+    if not fp.GetAttributes() & pcbnew.FP_THROUGH_HOLE:
+        return fp.GetPosition().x / 1e6, fp.GetPosition().y / 1e6
+    return tuple((min(axis) + max(axis)) / 2 for axis in zip(*at))
+
+
+def soldered(pcb: Path) -> dict:
+    """Footprints of all parts that are soldered, front and rear, by reference. Holes and bare pads have no MPN."""
+    found = {fp.GetReference(): fp for fp in pcbnew.LoadBoard(str(pcb)).GetFootprints() if fp.HasField('MPN') and fp.GetFieldText('MPN')}
+    return dict(sorted(found.items(), key=lambda kv: natural(kv[0])))
+
+
 def placement(pcb: Path, out: Path) -> None:
-    """Placement file of the surface-mount parts, in JLCPCB's column format. Y points up, as in KiCad's own export.
+    """Placement file of every soldered part, in JLCPCB's column format: it asks for the centroid of surface-mount and through-hole parts,
+    https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly. Y points up, as in KiCad's own export.
 
     Rotations are KiCad's. The assembly house has to confirm them against its own part library."""
-    rows = [f'{p["ref"]},{p["x"]:.4f}mm,{-p["y"]:.4f}mm,{"Bottom" if p["rear"] else "Top"},{p["rot"] % 360:g}'
-            for p in parts(pcb).values() if p['footprint'] not in spec.THROUGH_HOLE]
+    rows = []
+    for ref, fp in soldered(pcb).items():
+        x, y = centroid(fp)
+        rows.append(f'{ref},{x:.4f}mm,{-y:.4f}mm,{"Bottom" if fp.IsFlipped() else "Top"},{fp.GetOrientationDegrees() % 360:g}')
     out.write_text('\n'.join(['Designator,Mid X,Mid Y,Layer,Rotation', *rows]) + '\n')
+
+
+def placement_faults(pcb: Path, bom_file: Path, text: str) -> list[str]:
+    """Differences between a placement file, the parts list and the board."""
+    listed = [ref for row in csv.DictReader(bom_file.open()) for ref in row['Designator'].split(',')]
+    rows, board, faults = list(csv.DictReader(io.StringIO(text))), soldered(pcb), []
+    if sorted(r['Designator'] for r in rows) != sorted(listed):
+        faults.append(f'parts differ from the parts list: {sorted(set(listed) ^ {r["Designator"] for r in rows})}')
+    for row in rows:
+        fp = board.get(row['Designator'])
+        if fp is None:
+            faults.append(f'{row["Designator"]} is not on the board')
+            continue
+        x, y = float(row['Mid X'].removesuffix('mm')), -float(row['Mid Y'].removesuffix('mm'))
+        pads = [p.GetPosition() for p in fp.Pads()]
+        xs, ys = [p.x / 1e6 for p in pads], [p.y / 1e6 for p in pads]
+        if not (min(xs) - 1e-3 <= x <= max(xs) + 1e-3 and min(ys) - 1e-3 <= y <= max(ys) + 1e-3):
+            faults.append(f'{row["Designator"]} is not between its pads')
+        if (row['Layer'] == 'Bottom') != fp.IsFlipped():
+            faults.append(f'{row["Designator"]} is on the other side')
+        if abs((float(row['Rotation']) - fp.GetOrientationDegrees() + 180) % 360 - 180) > 1e-3:
+            faults.append(f'{row["Designator"]} is turned')
+    return faults
+
+
+def check_placement(pcb: Path, bom_file: Path, placement_file: Path) -> None:
+    """Stop when the placement file does not hold every part of the parts list at its place, or when a planted fault stays unseen."""
+    text = placement_file.read_text()
+    if faults := placement_faults(pcb, bom_file, text):
+        raise SystemExit(f'FAIL {placement_file.name}: ' + '; '.join(faults))
+    head, first, *rest = text.splitlines()
+    ref, x, y, layer, turn = first.split(',')
+    planted = {'a missing part': None, 'the wrong side': (ref, x, y, {'Top': 'Bottom', 'Bottom': 'Top'}[layer], turn),
+               'a turned part': (ref, x, y, layer, f'{(float(turn) + 90) % 360:g}'), 'a moved part': (ref, f'{float(x[:-2]) + 30:.4f}mm', y, layer, turn)}
+    for name, row in planted.items():
+        if not placement_faults(pcb, bom_file, '\n'.join([head, *([','.join(row)] if row else []), *rest])):
+            raise SystemExit(f'FAIL {placement_file.name}: {name} was not reported')
 
 
 def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> None:
