@@ -1,9 +1,9 @@
 {
   "repository": "Takazudo/tzdm-central",
   "path": "panels",
-  "commit": "e9e3cdf27ade8c1c8b89304ff44402291548140b",
+  "commit": "d4cdb0ac1ebd26619dbf6d774870b04225d1271e",
   "files": {
-    "panel_art.py": "fd57a1c86ef5fba4056d768edae8e0d8a5e2be57e5afe1908e3e861c70fbc4f8",
+    "panel_art.py": "91c361c46aaeee0689427d2936d16395ab58de16cf9a3561dd246825e7fbf169",
     "sync.py": "99518c0e4ed68122cd2011634f3bc16678d913f4d0c48af3e7b506f752f7706a",
     "assets/jost-600.ttf": "c1c21ad08f04d42e15196b11f68392f3a954ca7e63381a983cc0e500ce2452aa",
     "assets/jost-700.ttf": "5bbf22fc1c2c2ec8cc022541a4fe20000c39e150105b2c258ac98ac2248dae12",
