@@ -10,16 +10,21 @@
     },
     "central": {
       "repository": "https://github.com/Takazudo/tzdm-central",
-      "commit": "889b09c55b233bce86bba1597c8affa99267cc2b"
+      "commit": "70f7b1be24107650977f50a60f91b6d41b603843"
     }
   },
   "files": {
     "tzdm-mix5.kicad_sym": {
-      "sha256": "a603e1b97ba5b0eb7807eccafe9f195f6345e4ea6b8434cd7ec4077d4ceed6f4",
+      "sha256": "89ae82a7e06298f821bd63b10b0fd3d44d10c07d01d1dfd8b36a97608bd80900",
       "repository": "ao",
       "from": "hardware/shared/lib/tzdm-ao.kicad_sym",
       "source_sha256": "46b79ca8fd4e133f3da3645b0ea382031167197139a16029744c04c0c6d2fca0",
-      "change": "selected symbols, library name; fuse and lamp symbols drawn by library.py"
+      "change": "selected symbols, library name; fuse and lamp symbols drawn by library.py",
+      "jack_symbol": {
+        "repository": "central",
+        "from": "catalog/symbols/PJ301CM.kicad_sym",
+        "source_sha256": "d4b58b979c27fb46516cf642e64c9895b140e1aa42c5e3742135ed145b174ac7"
+      }
     },
     "tzdm-mix5.pretty/C_0603_1608Metric.kicad_mod": {
       "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
@@ -49,11 +54,11 @@
       "source_sha256": "31e89293955a79d2f8daed87bd4b6e3bc1f880f8b85807124df7347990efe405",
       "change": "library name only"
     },
-    "tzdm-mix5.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": {
-      "sha256": "b9cf9ebe49053e51a2dacf82fe2ecc7ff2306adf5af097159a786f448fdca34e",
-      "repository": "ao",
-      "from": "hardware/shared/lib/tzdm-ao.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
-      "source_sha256": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3",
+    "tzdm-mix5.pretty/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod": {
+      "sha256": "7398bb05bbd178447cd80e33edaa6786755c7e4434307df2595abed024b642fe",
+      "repository": "central",
+      "from": "catalog/footprints/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod",
+      "source_sha256": "54e98d358efac0b91c049ef4975e6bb1cbdffc0bea6418643366aabb75af535e",
       "change": "library name only"
     },
     "tzdm-mix5.pretty/LED0402-Kingbright-Red.kicad_mod": {
@@ -182,8 +187,8 @@
       "step": "kicad-packages3D 10.0.9 Package_SO.3dshapes/TSSOP-8_4.4x3mm_P0.65mm.step",
       "step_sha256": "2299fb3b85d686800712b24f5411cd4896ad7de29f3aab656d6dc1006211629b"
     },
-    "tzdm-mix5.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
-      "sha256": "987378ee053d05a1616b163e5b1b34d9805c0922c3e24326e3bff1375d03fe21",
+    "tzdm-mix5.3dshapes/Jack_3.5mm_HOAUC_PJ301CM.wrl": {
+      "sha256": "a4f97f33c113bfe59a792e533f8d9336822ed6a6e092e4881c125094d0fa21da",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-mix5.3dshapes/PTV09A-4020F.wrl": {

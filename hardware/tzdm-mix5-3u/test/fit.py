@@ -360,14 +360,14 @@ def _slot(d, ref, dx=0.0, dy=0.0):
 
 MUTATIONS = {
     'overlapping jacks': ('jack body to the next jack body', lambda d: _part(d, 'J2', dy=-7.0)),
-    'jacks too close to each other\'s pads': ('next jack pad copper', lambda d: _part(d, 'J2', dy=-3.0)),
+    'jacks too close to each other\'s pads': ('next jack pad copper', lambda d: _part(d, 'J2', dy=-4.0)),
     'potentiometers that stand together': ('next potentiometer body', lambda d: _part(d, 'RV2', dy=-6.0)),
     'potentiometer terminals under the next body': ('next terminal pad', lambda d: _part(d, 'RV2', dy=-4.0)),
     'the pot column moved to the jacks': ('jack body to a potentiometer body', lambda d: _all(d, 'RV', dx=-6.6)),
     'a header under a jack': ('another part\'s pad copper', lambda d: _part(d, 'P1', dy=-9.0)),
     'a lamp against the jack': ('lamp rod to a jack', lambda d: _part(d, 'D3', dx=-0.6)),
     'holes that meet': ('hole of one part', lambda d: _part(d, 'J6', dy=-13.2)),
-    'a column moved up': ('pad copper to the card edge', lambda d: _all(d, 'J', dy=-0.7)),
+    'a column moved up': ('pad copper to the card edge', lambda d: _all(d, 'J', dy=-1.1)),
     'a jack past the card side': ('front bodies inside the card', lambda d: _all(d, 'J', dx=-1.7)),
     'a card that is too tall': ('card height', lambda d: _set(d, 'card', y1=d['card'][4] + 0.2)),
     'a card that is too wide': ('card inside the 30.48 slot', lambda d: _set(d, 'card', x1=d['card'][3] + 0.3)),

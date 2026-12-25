@@ -27,15 +27,16 @@ from core import block  # noqa: E402
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'ao': ('https://github.com/Takazudo/tzdm-ao', 'ba6106f16a77505a587bb8daa672a2745f8407d5'),
            'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'),
-           'central': ('https://github.com/Takazudo/tzdm-central', '889b09c55b233bce86bba1597c8affa99267cc2b')}
+           'central': ('https://github.com/Takazudo/tzdm-central', '70f7b1be24107650977f50a60f91b6d41b603843')}
 LIB = {repo: f'hardware/shared/lib/tzdm-{repo}' for repo in SOURCES}
 SYM = f'{spec.LIB}.kicad_sym'
 RECEIPT = 'library-receipts.json'
 # symbol here: name in tzdm-ao
-SYMBOLS = {**{n: n for n in ('WQP518MA', 'OPA4197IPWR', 'LM393BIPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')},
+SYMBOLS = {**{n: n for n in ('OPA4197IPWR', 'LM393BIPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')},
            'PTV09A': 'PTV09A-4025F-B103'}
 FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint})
 FROM_OSC = (spec.HEADER_FP,)
+JACK_SYMBOL, JACK_MASTER = 'catalog/symbols/PJ301CM.kicad_sym', f'catalog/footprints/{spec.JACK_FP}.kicad_mod'      # in tzdm-central
 MASTER = f'catalog/footprints/{spec.POT_FP}.kicad_mod'       # in tzdm-central
 # KiCad 10.0.9 package models as merged meshes for the 3D views; the through-hole parts and the lamp are drawn by model_geometry.py.
 MESHES = [f for f in FOOTPRINTS if f not in (*spec.THROUGH_HOLE, spec.LAMP_FP)]
@@ -111,13 +112,16 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
     sources = {SYM: ('ao', f'{LIB["ao"]}.kicad_sym')}
     sources |= {f'{spec.LIB}.pretty/{f}.kicad_mod': (at(f), f'{LIB[at(f)]}.pretty/{f}.kicad_mod') for f in FOOTPRINTS}
     sources[f'{spec.LIB}.pretty/{spec.POT_FP}.kicad_mod'] = ('central', MASTER)
+    sources[f'{spec.LIB}.pretty/{spec.JACK_FP}.kicad_mod'] = ('central', JACK_MASTER)
     sources[f'{spec.LIB}.3dshapes/IC_TSSOP-14_4.4x5.0.wrl'] = ('ao', f'{LIB["ao"]}.3dshapes/IC_TSSOP-14_4.4x5.0.wrl')
     meshes = {'ao': 'hardware/shared/models/kicad-packages', 'osc': 'hardware/shared/lib/packages'}
     sources |= {f'packages/{f}.glb': (at(f), f'{meshes[at(f)]}/{f}.glb') for f in MESHES}
     raw = {k: show(*v) for k, v in sources.items()}
     out = {k: v.replace(f'tzdm-{sources[k][0]}'.encode(), spec.LIB.encode()) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
     text = raw[SYM].decode()
-    symbols = [block(text, f'(symbol "{there}"').replace('tzdm-ao', spec.LIB).replace(there, name) for name, there in SYMBOLS.items()] + [*DRAWN]
+    symbols = [block(text, f'(symbol "{there}"').replace('tzdm-ao', spec.LIB).replace(there, name) for name, there in SYMBOLS.items()]
+    jack = show('central', JACK_SYMBOL)
+    symbols += [block(jack.decode(), '(symbol "PJ301CM"').replace('tzdm-central', spec.LIB), *DRAWN]
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_mix5_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols) + '\n)\n').encode()
     made = drawn()
@@ -138,6 +142,8 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
             m = manifest[Path(k).stem]
             entry |= {'fidelity': f'family: {m["note"]}; display only, not proven for the fitted part', 'licence': MESH_LICENCE,
                       'step': f'kicad-packages3D 10.0.9 {m["step"]}', 'step_sha256': m['step_sha256']}
+        if k == SYM:
+            entry['jack_symbol'] = {'repository': 'central', 'from': JACK_SYMBOL, 'source_sha256': sha(jack)}
         receipt['files'][k] = entry
     return out | {RECEIPT: (json.dumps(receipt, indent=2) + '\n').encode()}
 

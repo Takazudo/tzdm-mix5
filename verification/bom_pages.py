@@ -66,7 +66,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). Each jack needs an M6 × 0.5 nut and a [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The nut size has no source yet. The CLIP lamp needs one [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints), printed at home. The list also needs six knobs for 6 mm shafts, one board, one panel and the rack screws for your case.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). Each jack needs an M6 × 0.5 nut and a [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The drawing of the jack shows a nut, 8 mm wide and 1.9 mm thick; whether it comes with the jacks is not known. The CLIP lamp needs one [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints), printed at home. The list also needs six knobs for 6 mm shafts, one board, one panel and the rack screws for your case.
 '''
 
 
@@ -76,12 +76,12 @@ def self_test():
         return
     variant = VARIANTS[0]
     csv_path, board = f'hardware/{variant}/cad/fab/{variant}-bom.csv', f'hardware/{variant}/cad/{variant}.kicad_pcb'
-    jacks = next(r for r in csv.DictReader(io.StringIO(read(csv_path))) if r['MPN'] == 'WQP518MA')
+    jacks = next(r for r in csv.DictReader(io.StringIO(read(csv_path))) if r['MPN'] == 'HYCW-PJ301CM-146B')
     refs, count = jacks['Designator'], int(jacks['Quantity'])
     for label, path, old, new, want in (
             ('a jack missing from the BOM', csv_path, f'"{refs}",{count},', f'"{refs.rpartition(",")[0]}",{count - 1},', 'differs from the board'),
             ('a wrong quantity', csv_path, f'"{refs}",{count},', f'"{refs}",{count + 1},', f'quantity {count + 1}'),
-            ('a different part on the board', board, '"WQP518MA"', '"OTHER"', 'differs from the board'),
+            ('a different part on the board', board, '"HYCW-PJ301CM-146B"', '"OTHER"', 'differs from the board'),
             ('a missing inventory placement', INVENTORY, '"refdes": "J4"', '"refdes": "J9"', 'differs from the inventory')):
         def mutated(p):
             text = read(p)

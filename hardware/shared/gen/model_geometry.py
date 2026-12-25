@@ -35,8 +35,8 @@ RECEIPTS = ROOT / 'circuit/cad-receipts'
 
 D, S, T = 'dimensioned', 'scaled', 'trial'      # printed on a drawing; measured from its line work; no supplier source
 SOURCES = {
-    'src-wqp518ma-drawing': ('Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15',
-                             '579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef'),
+    'src-hycw-pj301cm-146b-drawing': ('HOAUC drawing HYC-2610161150, PJ-301CM (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15',
+                             '11dd26fcf8772144fb2e8bfc59a616cdcbe0c14c4f26210f0fd56e4a5efd9532'),
     'src-ptv09a-4025f-b104-ds': ('Bourns PTV09 Series data sheet, rev 01/25: PTV09A-4 side and rear views, F-Type shaft table',
                                  '411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558'),
     'src-apg1005sec-e-t-ds': ('Kingbright data sheet APG1005SEC/E-T, DSAM9600 V.10A: Package Dimensions, page 1',
@@ -50,15 +50,15 @@ SOURCES = {
 # model: parameter: (mm, status, locator)
 PARAMS = {
     'jack': {
-        'body_w': (9.0, D, 'front view, 9'), 'axis_to_tip_side': (6.0, D, 'front view, 6 from the axis to the body edge on the tip side'),
-        'axis_to_sleeve_side': (4.5, D, 'front view, 4.5 from the axis to the body edge on the sleeve side'),
-        'body_depth': (9.0, D, 'side view, body 9'), 'collar_h': (1.0, D, 'side view, 1.00 step in front of the body; the panel lies on it'),
-        'step_w': (8.0, D, 'front view, step 8 wide'), 'step_l': (6.0, D, 'front view, step 6 along the terminals'),
-        'bushing_h': (5.5, D, 'side view, 5.5 from the body to the end of the thread'), 'thread_d': (6.0, D, 'side view, thread dia 6'),
-        'terminal_len': (3.5, D, 'side view, 3.5 terminals behind the body'), 'sleeve_tab_w': (0.8, D, 'front view, sleeve tab 0.8 wide'),
-        'sleeve_tab_out': (1.5, D, 'front view, sleeve tab 1.5 beyond the body'), 'tolerance': (0.15, D, 'title block TOLERANCE +/-0.15'),
+        'body_w': (9.0, D, 'front view, 9.00 +/-0.15'), 'axis_to_tip_side': (5.7, D, 'front views, 10.50 +/-0.20 less 4.80'),
+        'axis_to_sleeve_side': (4.8, D, 'front view with the step, 4.80 from the axis to the body edge on the sleeve side'),
+        'body_depth': (9.0, D, 'side view, 9.00 +/-0.15'), 'collar_h': (1.0, D, 'bottom view, 10.00 +/-0.15 less 9.00: a step in front of the body; the panel lies on it'),
+        'step_w': (7.9, D, 'front view with the step, 7.90 +/-0.15'), 'step_l': (6.2, D, 'front view with the step, 6.20 +/-0.15 along the terminals'),
+        'bushing_h': (5.6, D, 'side view, 5.60 +/-0.15 from the body to the end of the thread'), 'thread_d': (6.0, D, 'side view, thread dia 6.00'),
+        'terminal_len': (3.3, D, 'side view, 12.30 +/-0.20 less 9.00 behind the body'), 'sleeve_tab_w': (0.8, D, 'rear view, sleeve terminal 0.80 wide'),
+        'sleeve_tab_out': (1.6, D, 'side view: middle of the sleeve terminal 8.00 + 2.75 - 4.50 from the axis, half of its 0.30, less 4.80'), 'tolerance': (0.15, D, 'side and front views, +/-0.15 on width and depth; +/-0.20 on 10.50'),
         'washer_d': (9.0, D, 'seller table: outer 8.91 to 8.96, inner 6.03 to 6.15; chosen by the owner, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5'),
-        'washer_h': (0.5, D, 'seller table, 0.45 to 0.5'), 'nut_h': (1.8, T, 'UNSOURCED, project trial'), 'nut_d': (8.0, T, 'UNSOURCED, project trial'),
+        'washer_h': (0.5, D, 'seller table, 0.45 to 0.5'), 'nut_h': (1.9, D, 'nut figure, 1.90'), 'nut_d': (8.0, D, 'nut figure, dia 8.00'),
     },
     'pot': {
         'body_w': (10.0, D, 'rear view, 10.0 body width'), 'axis_to_top': (5.5, D, 'rear view, 5.5 shaft axis to body top'),
@@ -88,7 +88,7 @@ P = {model: {k: v[0] for k, v in values.items()} for model, values in PARAMS.ite
 KIND = {spec.JACK_FP: 'jack', spec.POT_FP: 'pot', spec.LAMP_FP: 'lamp', spec.HEADER_FP: 'power'}
 # asset, record, maker, MPN, sources, open physical checks
 MODELS = {
-    'jack': ('geom-wqp518ma', 'rec-wqp518ma', 'Qingpu', 'WQP518MA', ['src-wqp518ma-drawing'],
+    'jack': ('geom-hycw-pj301cm-146b', 'rec-hycw-pj301cm-146b', 'HOAUC', 'HYCW-PJ301CM-146B', ['src-hycw-pj301cm-146b-drawing'],
              ['terminal fit in the drilled holes', 'panel stack, nut and washer', 'sleeve tab bend']),
     'pot': ('geom-ptv09a-4025f-b104', 'rec-ptv09a-4025f-b104', 'Bourns', 'PTV09A-4025F-B104', ['src-ptv09a-4025f-b104-ds'],
             ['front plate extent', 'knob fit on the 25 mm shaft']),

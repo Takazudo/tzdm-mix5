@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-hycw-pj301cm-146b-exact-orderable-identity",
+      "record_id": "rec-hycw-pj301cm-146b",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "The drawing names PJ-301CM, the listing HYCW-PJ301CM-146B; no manufacturer document joins the two.",
+      "fact_ids": [
+        "fact-hycw-pj301cm-146b-manufacturer",
+        "fact-hycw-pj301cm-146b-exact-identity",
+        "fact-hycw-pj301cm-146b-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-hycw-pj301cm-146b-manufacturer",
+        "fact-hycw-pj301cm-146b-exact-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-hycw-pj301cm-146b-pinout",
+      "record_id": "rec-hycw-pj301cm-146b",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "The facts rest on a copy of the drawing that is not hosted by the manufacturer, and no real part has been measured.",
+      "fact_ids": [
+        "fact-hycw-pj301cm-146b-pinout"
+      ],
+      "blocking_fact_ids": [
+        "fact-hycw-pj301cm-146b-pinout"
+      ]
+    },
+    {
+      "coverage_id": "cov-hycw-pj301cm-146b-package-and-land",
+      "record_id": "rec-hycw-pj301cm-146b",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "The facts rest on a copy of the drawing that is not hosted by the manufacturer, and no real part has been measured.",
+      "fact_ids": [
+        "fact-hycw-pj301cm-146b-body",
+        "fact-hycw-pj301cm-146b-terminals",
+        "fact-hycw-pj301cm-146b-land",
+        "fact-hycw-pj301cm-146b-panel-hardware",
+        "fact-hycw-pj301cm-146b-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-hycw-pj301cm-146b-body",
+        "fact-hycw-pj301cm-146b-terminals",
+        "fact-hycw-pj301cm-146b-land",
+        "fact-hycw-pj301cm-146b-panel-hardware",
+        "fact-hycw-pj301cm-146b-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-hycw-pj301cm-146b-electrical-limits",
+      "record_id": "rec-hycw-pj301cm-146b",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "The facts rest on a copy of the drawing that is not hosted by the manufacturer, and no real part has been measured.",
+      "fact_ids": [
+        "fact-hycw-pj301cm-146b-rating"
+      ],
+      "blocking_fact_ids": [
+        "fact-hycw-pj301cm-146b-rating"
+      ]
+    },
+    {
+      "coverage_id": "cov-hycw-pj301cm-146b-procurement",
+      "record_id": "rec-hycw-pj301cm-146b",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated.",
+      "fact_ids": [
+        "fact-hycw-pj301cm-146b-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-hycw-pj301cm-146b-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-hycw-pj301cm-146b-project-operating-point",
+      "record_id": "rec-hycw-pj301cm-146b",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-hycw-pj301cm-146b-application"
+      ],
+      "blocking_fact_ids": []
+    }
+  ]
+}

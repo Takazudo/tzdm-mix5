@@ -38,6 +38,5 @@ R6 and R7 must stay equal, and so must C3 and C4: `gen/verify.py` checks it.
 
 ## Holds
 
-The jack pad drills are held until jacks are measured on the
-[tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
-Do not change them here. Nut, washer, knob, terminal and cable bend sizes are trial values.
+The jack holes come from the maker's drawing; no real jack has been tried in them. The footprint is a copy of the
+central one: change it in [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/catalog), not here. Nut, washer, knob, terminal and cable bend sizes are trial values.

@@ -1,11 +1,11 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "geom-wqp518ma",
-    "record_id": "rec-wqp518ma",
-    "manufacturer": "Qingpu",
-    "mpn": "WQP518MA",
-    "package": "Jack_3.5mm_QingPu_WQP518MA",
+    "asset_id": "geom-hycw-pj301cm-146b",
+    "record_id": "rec-hycw-pj301cm-146b",
+    "manufacturer": "HOAUC",
+    "mpn": "HYCW-PJ301CM-146B",
+    "package": "Jack_3.5mm_HOAUC_PJ301CM",
     "variant_notes": "Parametric geometry for fit checks and views; not vendor CAD"
   },
   "acquisition": {
@@ -18,7 +18,7 @@
   },
   "representation": {
     "files": [
-      "hardware/shared/lib/tzdm-mix5.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl"
+      "hardware/shared/lib/tzdm-mix5.3dshapes/Jack_3.5mm_HOAUC_PJ301CM.wrl"
     ],
     "formats": [
       "wrl",
@@ -29,16 +29,16 @@
   },
   "fidelity": {
     "class": "derived",
-    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: nut_h, nut_d.",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: none.",
     "evidence": [
-      "Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15"
+      "HOAUC drawing HYC-2610161150, PJ-301CM (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15"
     ]
   },
   "derivation": {
     "derived": true,
     "input_sha256": {
-      "src-wqp518ma-drawing": "579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef",
-      "hardware/shared/lib/tzdm-mix5.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": "b9cf9ebe49053e51a2dacf82fe2ecc7ff2306adf5af097159a786f448fdca34e"
+      "src-hycw-pj301cm-146b-drawing": "11dd26fcf8772144fb2e8bfc59a616cdcbe0c14c4f26210f0fd56e4a5efd9532",
+      "hardware/shared/lib/tzdm-mix5.pretty/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod": "7398bb05bbd178447cd80e33edaa6786755c7e4434307df2595abed024b642fe"
     },
     "tool": "hardware/shared/gen/model_geometry.py",
     "tool_version": "committed with this receipt",
@@ -46,67 +46,67 @@
       "body_w": {
         "value": 9.0,
         "status": "dimensioned",
-        "locator": "front view, 9"
+        "locator": "front view, 9.00 +/-0.15"
       },
       "axis_to_tip_side": {
-        "value": 6.0,
+        "value": 5.7,
         "status": "dimensioned",
-        "locator": "front view, 6 from the axis to the body edge on the tip side"
+        "locator": "front views, 10.50 +/-0.20 less 4.80"
       },
       "axis_to_sleeve_side": {
-        "value": 4.5,
+        "value": 4.8,
         "status": "dimensioned",
-        "locator": "front view, 4.5 from the axis to the body edge on the sleeve side"
+        "locator": "front view with the step, 4.80 from the axis to the body edge on the sleeve side"
       },
       "body_depth": {
         "value": 9.0,
         "status": "dimensioned",
-        "locator": "side view, body 9"
+        "locator": "side view, 9.00 +/-0.15"
       },
       "collar_h": {
         "value": 1.0,
         "status": "dimensioned",
-        "locator": "side view, 1.00 step in front of the body; the panel lies on it"
+        "locator": "bottom view, 10.00 +/-0.15 less 9.00: a step in front of the body; the panel lies on it"
       },
       "step_w": {
-        "value": 8.0,
+        "value": 7.9,
         "status": "dimensioned",
-        "locator": "front view, step 8 wide"
+        "locator": "front view with the step, 7.90 +/-0.15"
       },
       "step_l": {
-        "value": 6.0,
+        "value": 6.2,
         "status": "dimensioned",
-        "locator": "front view, step 6 along the terminals"
+        "locator": "front view with the step, 6.20 +/-0.15 along the terminals"
       },
       "bushing_h": {
-        "value": 5.5,
+        "value": 5.6,
         "status": "dimensioned",
-        "locator": "side view, 5.5 from the body to the end of the thread"
+        "locator": "side view, 5.60 +/-0.15 from the body to the end of the thread"
       },
       "thread_d": {
         "value": 6.0,
         "status": "dimensioned",
-        "locator": "side view, thread dia 6"
+        "locator": "side view, thread dia 6.00"
       },
       "terminal_len": {
-        "value": 3.5,
+        "value": 3.3,
         "status": "dimensioned",
-        "locator": "side view, 3.5 terminals behind the body"
+        "locator": "side view, 12.30 +/-0.20 less 9.00 behind the body"
       },
       "sleeve_tab_w": {
         "value": 0.8,
         "status": "dimensioned",
-        "locator": "front view, sleeve tab 0.8 wide"
+        "locator": "rear view, sleeve terminal 0.80 wide"
       },
       "sleeve_tab_out": {
-        "value": 1.5,
+        "value": 1.6,
         "status": "dimensioned",
-        "locator": "front view, sleeve tab 1.5 beyond the body"
+        "locator": "side view: middle of the sleeve terminal 8.00 + 2.75 - 4.50 from the axis, half of its 0.30, less 4.80"
       },
       "tolerance": {
         "value": 0.15,
         "status": "dimensioned",
-        "locator": "title block TOLERANCE +/-0.15"
+        "locator": "side and front views, +/-0.15 on width and depth; +/-0.20 on 10.50"
       },
       "washer_d": {
         "value": 9.0,
@@ -119,25 +119,25 @@
         "locator": "seller table, 0.45 to 0.5"
       },
       "nut_h": {
-        "value": 1.8,
-        "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "value": 1.9,
+        "status": "dimensioned",
+        "locator": "nut figure, 1.90"
       },
       "nut_d": {
         "value": 8.0,
-        "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "status": "dimensioned",
+        "locator": "nut figure, dia 8.00"
       }
     },
     "output_sha256": {
-      "Jack_3.5mm_QingPu_WQP518MA features (canonical JSON)": "037e390283ba4323e4cece4668517033093aa23e4dd7dbfed8f8672d8ecb4b55",
-      "hardware/shared/lib/tzdm-mix5.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": "987378ee053d05a1616b163e5b1b34d9805c0922c3e24326e3bff1375d03fe21"
+      "Jack_3.5mm_HOAUC_PJ301CM features (canonical JSON)": "5983cc6155a497023af790ad6c454e975b35dc6b0d18416a9ca953e38406ad81",
+      "hardware/shared/lib/tzdm-mix5.3dshapes/Jack_3.5mm_HOAUC_PJ301CM.wrl": "a4f97f33c113bfe59a792e533f8d9336822ed6a6e092e4881c125094d0fa21da"
     }
   },
   "cad_use": {
     "symbol": null,
-    "footprint": "tzdm-mix5:Jack_3.5mm_QingPu_WQP518MA",
-    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-mix5.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl",
+    "footprint": "tzdm-mix5:Jack_3.5mm_HOAUC_PJ301CM",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-mix5.3dshapes/Jack_3.5mm_HOAUC_PJ301CM.wrl",
     "transform": {
       "offset": [
         "0",

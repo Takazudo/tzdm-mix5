@@ -82,7 +82,7 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     assert {r: p['mpn'] for r, p in placed.items()} == kinds, 'parts on the board differ from the specification'
     solids = [f for p in placed.values() for f in G.placed_features(p, 1.6, 1.6)]
     assert not G.conflicts(solids), G.conflicts(solids)
-    under = dict(placed['R1'], x=placed['J1']['x'], y=placed['J1']['y'] + 4.92)
+    under = dict(placed['R1'], x=placed['J1']['x'], y=placed['J1']['y'] + 4.5)
     if not any('terminal-T' in c for c in G.conflicts(G.placed_features(under, 1.6) + solids)):
         raise SystemExit(f'FAIL {variant}: a part under a jack terminal was not reported')
     for name in ('a.glb', 'b.glb'):

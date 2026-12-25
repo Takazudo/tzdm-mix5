@@ -8,7 +8,7 @@ from __future__ import annotations
 from core import Instance, Part, Sheet, designator
 
 LIB = 'tzdm-mix5'
-JACK_FP, POT_FP, LAMP_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'LED0402-Kingbright-Red'
+JACK_FP, POT_FP, LAMP_FP = 'Jack_3.5mm_HOAUC_PJ301CM', 'PTV09A-4020F', 'LED0402-Kingbright-Red'
 HEADER_FP = 'IDC-Header_2x05_XUNPU_Vertical'
 FRONT = (JACK_FP, POT_FP, LAMP_FP)                      # panel parts; everything else is on the rear
 THROUGH_HOLE = (JACK_FP, POT_FP, HEADER_FP)            # their pads go through the board
@@ -21,7 +21,7 @@ POTS = {**{f'RV{n}': f'MIX {n}' for n in CHANNELS}, 'RV6': 'LEVEL'}
 _R, _C = 'R_0603_1608Metric', 'C_0603_1608Metric'
 # kind: (symbol, prefix, value, footprint, MPN, manufacturer, LCSC code; empty = none)
 LINES = {
-    'jack': ('WQP518MA', 'J', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
+    'jack': ('PJ301CM', 'J', 'PJ301CM', JACK_FP, 'HYCW-PJ301CM-146B', 'HOAUC', 'C56407603'),
     'pot': ('PTV09A', 'RV', '100k linear', POT_FP, 'PTV09A-4025F-B104', 'Bourns', 'C5830005'),
     # Zero in the middle, so with a centre click: https://tzdm.zudolab.dev/docs/architecture/rules/
     'click pot': ('PTV09A', 'RV', '100k linear', POT_FP, 'PTV09A-4225F-B104', 'Bourns', 'C5848796'),
