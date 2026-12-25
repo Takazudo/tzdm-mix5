@@ -31,7 +31,7 @@ ROWS = [round(ROW_Y0 + ROW_PITCH * i, 3) for i in range(6)]
 JACKS = {f'J{i + 1}': (JACK_X, y, 0.0) for i, y in enumerate(ROWS)}
 POTS = {f'RV{i + 1}': (POT_X, y, 0.0) for i, y in enumerate(ROWS)}
 LAMP = {'D3': (14.0, 99.85, 0.0)}
-TIP, TERMINALS = 4.92, 7.0          # tip pad below the jack axis, terminals below the potentiometer axis
+TIP, TERMINALS = 4.5, 7.0          # tip pad below the jack axis, terminals below the potentiometer axis
 
 HEADER_X, HEADER_Y = 15.0, 114.35   # middle of the power header, pins 1-2 (-12 V) at the left
 

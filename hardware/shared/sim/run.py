@@ -117,9 +117,9 @@ def deck(library: Path, control: str, knobs, inputs=None, rail=12.0, vos=(0, 0, 
              '.options method=gear abstol=1e-10']
     for ref, p in placed.items():
         kind = p['MPN']
-        if kind == 'WQP518MA' and ref != 'J6':
+        if kind == 'HYCW-PJ301CM-146B' and ref != 'J6':
             lines.append(f'VIN{ref[1:]} {at(ref, "T")} 0 {(inputs or {}).get(int(ref[1:]), "DC 0")}')
-        elif kind == 'WQP518MA':
+        elif kind == 'HYCW-PJ301CM-146B':
             lines += [f'RLOAD {at(ref, "T")} 0 {load[0]:g}', *([f'CLOAD {at(ref, "T")} 0 {load[1]:g}'] if load[1] else [])]
         elif ref[:2] == 'RV':
             x = end + (1 - 2 * end) * knobs[ref]

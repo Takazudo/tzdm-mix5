@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-hycw-pj301cm-146b",
+      "record_id": "rec-hycw-pj301cm-146b",
+      "aliases": {
+        "mpn": [
+          "HYCW-PJ301CM-146B",
+          "PJ-301CM"
+        ],
+        "lcsc": [
+          "C56407603"
+        ],
+        "manufacturer": [
+          "HOAUC"
+        ],
+        "function": [
+          "3.5 mm panel jack"
+        ]
+      },
+      "positive": [
+        "check HYCW-PJ301CM-146B pinout",
+        "review LCSC C56407603",
+        "review the 3.5 mm panel jack HYCW-PJ301CM-146B"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

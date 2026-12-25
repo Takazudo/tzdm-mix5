@@ -2,10 +2,10 @@
   "schema_version": 1,
   "pin_maps": [
     {
-      "pin_map_id": "pinmap-wqp518ma",
-      "record_id": "rec-wqp518ma",
-      "symbol": "WQP518MA",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA",
+      "pin_map_id": "pinmap-hycw-pj301cm-146b",
+      "record_id": "rec-hycw-pj301cm-146b",
+      "symbol": "PJ301CM",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM",
       "pins": [
         {
           "symbol_pin": "T",

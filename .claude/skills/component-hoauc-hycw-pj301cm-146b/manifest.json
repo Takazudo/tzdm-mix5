@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "skill": "component-hoauc-hycw-pj301cm-146b",
+  "records": [
+    {
+      "record_id": "rec-hycw-pj301cm-146b",
+      "line_id": "line-hycw-pj301cm-146b",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "HYCW-PJ301CM-146B",
+      "manufacturer": "HOAUC",
+      "lcsc": "C56407603",
+      "package": "3.5 mm mono panel jack with switch, threaded bushing, 3 PCB terminals (THT)",
+      "source_ids": [
+        "src-hycw-pj301cm-146b-drawing",
+        "src-hycw-pj301cm-146b-primary-unavailable",
+        "src-hycw-pj301cm-146b-jlcpcb",
+        "src-hycw-pj301cm-146b-project"
+      ],
+      "fact_ids": [
+        "fact-hycw-pj301cm-146b-manufacturer",
+        "fact-hycw-pj301cm-146b-exact-identity",
+        "fact-hycw-pj301cm-146b-pinout",
+        "fact-hycw-pj301cm-146b-body",
+        "fact-hycw-pj301cm-146b-terminals",
+        "fact-hycw-pj301cm-146b-land",
+        "fact-hycw-pj301cm-146b-rating",
+        "fact-hycw-pj301cm-146b-panel-hardware",
+        "fact-hycw-pj301cm-146b-lcsc-identity",
+        "fact-hycw-pj301cm-146b-application",
+        "fact-hycw-pj301cm-146b-procurement",
+        "fact-hycw-pj301cm-146b-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "package and land",
+        "electrical limits",
+        "procurement",
+        "project operating point"
+      ]
+    }
+  ]
+}

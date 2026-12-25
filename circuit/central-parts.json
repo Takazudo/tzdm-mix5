@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "central": "https://github.com/Takazudo/tzdm-central",
-  "commit": "53a0cfb7030bbe9d06f4daee6155028676d16da4",
+  "commit": "70f7b1be24107650977f50a60f91b6d41b603843",
   "parts": [
     {
       "manufacturer": "Bourns",
@@ -48,6 +48,50 @@
       "not_copied": [
         "end-resistance"
       ]
+    },
+    {
+      "manufacturer": "HOAUC",
+      "mpn": "HYCW-PJ301CM-146B",
+      "record": "rec-hycw-pj301cm-146b",
+      "facts": {
+        "body": {
+          "digest": "bfb20605e76c6368",
+          "conditions": "The tip side is 10.5 less 4.8. The panel lies on the step, 10.0 above the board when the body lies flat. The panel hole is not on the drawing. Not measured on a real part."
+        },
+        "exact-identity": {
+          "digest": "e9a492af814155c8",
+          "conditions": "No manufacturer-hosted part list was found."
+        },
+        "land": {
+          "digest": "eaff1ff10ded69ab",
+          "conditions": "The round drills are a project choice: the long side of each recommended opening. With 0.20 of position error along the row a terminal 0.30 thick may be 1.21 wide in 1.4 and 0.97 wide in 1.2. Not tried with a real part."
+        },
+        "lcsc-identity": {
+          "digest": "96eb8223067b0f40",
+          "conditions": ""
+        },
+        "manufacturer": {
+          "digest": "8c7a5204954f6b2c",
+          "conditions": "The title block names Shenzhen Huayuchuang Precision Electronics (HOAUC). The copy comes from the distributor."
+        },
+        "panel-hardware": {
+          "digest": "8f550562ff9d7d35",
+          "conditions": "The drawing and the listing photo show a nut; whether an assembly house sends it with the board is not known. The panel hole is not given."
+        },
+        "pinout": {
+          "digest": "b161288fe95aab27",
+          "conditions": "From the circuit figure, the numbered side view and the board opening figure of the mirror drawing."
+        },
+        "rating": {
+          "digest": "a712a9cffdae467e",
+          "conditions": "List of technical requirements on the drawing."
+        },
+        "terminals": {
+          "digest": "6afdaba00a3c2437",
+          "conditions": "Distances from the barrel axis: 4.50, 8.00 and 2.75 on the drawing. The width 1.00 is drawn at one terminal and read for pins 2 and 3; the width 0.80 stands at the sleeve terminal. Thickness also in the parts table (0.2 and 0.3)."
+        }
+      },
+      "not_copied": []
     },
     {
       "manufacturer": "Kingbright",
@@ -125,46 +169,6 @@
         "resistance": {
           "digest": "48dc0ebde72c8e9b",
           "conditions": "LCSC copy of the Littelfuse data sheet revised 03/22/17; not read on a Littelfuse host. R1max is one hour after a trip or reflow at 20 C."
-        }
-      },
-      "not_copied": []
-    },
-    {
-      "manufacturer": "Qingpu",
-      "mpn": "WQP518MA",
-      "record": "rec-wqp518ma",
-      "facts": {
-        "body": {
-          "digest": "9b212328e9f25d84",
-          "conditions": "Nut, washer and panel hole are not on the drawing; panel thickness range unknown."
-        },
-        "exact-identity": {
-          "digest": "c6f29d400a32da4d",
-          "conditions": "No manufacturer-hosted part list."
-        },
-        "manufacturer": {
-          "digest": "f06cb4b717c3f681",
-          "conditions": "Title block names Wenzhou Qingpu Electronics Co., Ltd; the spec string \"Qingpu\" is retained for inventory parity."
-        },
-        "panel-hardware": {
-          "digest": "7dc26b9f92d10e1b",
-          "conditions": "Needed for panel fit. Nut and washer sections in the models are trial values."
-        },
-        "pinout": {
-          "digest": "4361f161dab2707c",
-          "conditions": "From the SCHEMATIC and PCB LAYOUT figures of the mirror drawing."
-        },
-        "rating": {
-          "digest": "8362d1d8bd221e5c",
-          "conditions": "Drawing SPECIFICATION list."
-        },
-        "sleeve-tab": {
-          "digest": "41043608029513dd",
-          "conditions": "Front view of src-wqp518ma-drawing (manufacturer mirror), PDF index 0: the sleeve terminal (1) at the body bottom face before its bend. The section at the PCB plane is not dimensioned."
-        },
-        "terminals": {
-          "digest": "b39fb159c8dc964b",
-          "conditions": "PCB LAYOUT (TOP VIEW) callouts, src-wqp518ma-drawing PDF index 0 (same numbers on the corroborating src-wqp518ma-drawing-tayda copy). The drawing does not say whether they are terminal sections or board openings. The front view dimensions the sleeve tab as 0.8 wide where the pin-1 callout is 1.3, and the side view draws terminals 2/3 about 0.25 thick (scaled, undimensioned) where the callouts are 0.6/0.5, so the callouts are not usable as guaranteed maximum blade sizes. Long side drawn tangential (perpendicular to the pin row). Fit decided by the bench measurement on the tzdm-ao coupon hardware/coupons/wqp518ma-fit."
         }
       },
       "not_copied": []
