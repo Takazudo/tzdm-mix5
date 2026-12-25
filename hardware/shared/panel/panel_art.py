@@ -77,6 +77,7 @@ class Panel:
     signal: list = field(default_factory=list)      # signal path: lists of part references and (x, y) points
     holes: list = field(default_factory=list)       # further slots: (x, y, length, width)
     screw: str = ''                         # 'fit' where print or parts leave no room for the hole that belongs to the width
+    foot_line: bool = False                 # one line between the lower screw hole and the name, where bare metal there looks empty
 
     def __getitem__(self, ref):
         return next(p for p in self.parts if p.ref == ref)
@@ -342,6 +343,46 @@ def contour_lines(panel, fields):
     return unary_union([p for p in polygons(art) if max(p.bounds[2] - p.bounds[0], p.bounds[3] - p.bounds[1]) > 2.5])
 
 
+def clear_foot(panel, art, name):
+    """Bare metal round the lower screw hole and up to the module name, so that no line touches either of them.
+
+    name: the bare field behind the module name. Lines above that strip stay whole."""
+    w, h = panel.w, panel.h
+    x, y, length, height = screws(panel)[1]
+    beside = w >= 18                        # the name stands beside the hole, on 2HP and 3HP above it
+    x0, y0, _, y1 = name.bounds
+    top = y - height / 2 - 0.45 if beside else y1 - 0.1
+    strip = unary_union([box(-1, top, x0 + 0.2, h + 1), box(x0, y0, w + 1, h + 1)]) if beside else box(-1, top, w + 1, h + 1)
+    pen = 0.42 * LINE_FOOT
+    keep = []
+    for line in polygons(art):
+        cut_off = []
+        for p in polygons(line.intersection(strip)):
+            a, b, c, d = p.bounds
+            # A line that only dips into the strip from above is not cut
+            if not (beside and c < x0 + 0.3 and b < top + 0.05 and d < top + 1.0 and line.bounds[1] < top - 0.5):
+                cut_off.append(p)
+        if not cut_off:
+            keep.append(line)
+            continue
+        rest = line.difference(unary_union(cut_off).buffer(0.02))
+        if h > 60:                          # no thin wedges at the cut
+            near = unary_union(cut_off).buffer(3.2)
+            rest = unary_union([rest.difference(near), rest.intersection(rest.buffer(-pen).buffer(1.15 * pen)).intersection(near)]).buffer(0.004)
+        keep += [p for p in polygons(rest) if max(p.bounds[2] - p.bounds[0], p.bounds[3] - p.bounds[1]) > 4.5]
+    if beside and h > 60:                   # short pieces that are left alone above the strip
+        keep = [p for p in keep if p.bounds[1] <= top - 3 or p.bounds[2] - p.bounds[0] >= 6]
+    if panel.foot_line:
+        # The longest of the removed lines comes back with round ends, 2 mm from the hole and 1.6 mm from the name
+        room = box(x + length / 2 + 2.0, top - 1.5, x0 - 1.1, h - MARGIN)
+        pen = 0.40 * LINE_FOOT
+        back = [p for p in polygons(art.intersection(room).buffer(-pen).buffer(1.12 * pen)) if p.bounds[3] > top]
+        if not beside or not back:
+            raise ValueError(f'{panel.full}: no line to bring back at the foot')
+        keep.append(max(back, key=lambda p: p.bounds[2] - p.bounds[0]))
+    return unary_union(keep)
+
+
 def polygons(shape) -> list:
     if shape.geom_type == 'Polygon':
         return [] if shape.is_empty else [shape]
@@ -353,7 +394,7 @@ def _draw(key):
     panel = _PANELS[key]
     name_fields, names = name_print(panel)
     title_fields, titles = title(panel)
-    art = contour_lines(panel, name_fields + title_fields)
+    art = clear_foot(panel, contour_lines(panel, name_fields + title_fields), title_fields[-1])     # the last field is that of the module name
     marks = [box(p.x - 0.4, p.y - top, p.x + 0.4, p.y - foot) for p in panel.parts if p.bipolar
              for top, foot in [{'knob': (7.6, 5.35), 'trimmer': (5.9, 4.1)}[p.kind]]]
     art = unary_union([art, *marks]).difference(unary_union(name_fields))
