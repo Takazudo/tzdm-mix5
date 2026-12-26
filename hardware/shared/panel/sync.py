@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-FILES = ('panel_art.py', 'sync.py', 'assets/jost-600.ttf', 'assets/jost-700.ttf', 'assets/OFL.txt', 'assets/tzdm-logo.svg')
+FILES = ('panel_art.py', 'sync.py', 'assets/jost-600.ttf', 'assets/jost-700.ttf', 'assets/OFL.txt', 'assets/panel-logo.svg')
 
 
 def hashes(folder: Path) -> dict[str, str]:
