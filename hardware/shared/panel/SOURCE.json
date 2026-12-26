@@ -1,13 +1,13 @@
 {
   "repository": "Takazudo/tzdm-central",
   "path": "panels",
-  "commit": "d4cdb0ac1ebd26619dbf6d774870b04225d1271e",
+  "commit": "df75c1f5b46efcce44817511e8ca437533794836",
   "files": {
-    "panel_art.py": "91c361c46aaeee0689427d2936d16395ab58de16cf9a3561dd246825e7fbf169",
-    "sync.py": "99518c0e4ed68122cd2011634f3bc16678d913f4d0c48af3e7b506f752f7706a",
+    "panel_art.py": "7906cdd250a01bbe42d6b0aa0ce7b6a2ddb9a3b3bf2ebbc774adfd54ba2acccb",
+    "sync.py": "89a5dcce99a3fbdbeb193fb2879f19a9b784b52672f7e2fe629be49d4e2adccb",
     "assets/jost-600.ttf": "c1c21ad08f04d42e15196b11f68392f3a954ca7e63381a983cc0e500ce2452aa",
     "assets/jost-700.ttf": "5bbf22fc1c2c2ec8cc022541a4fe20000c39e150105b2c258ac98ac2248dae12",
     "assets/OFL.txt": "1af3438a4d5f0ed2bdbc5751a5a67ebf6d537334161184b7fbb68503ef0ea0c5",
-    "assets/tzdm-logo.svg": "2f970183880abf83e9ac5255ba8f3bf78de6be60703b2bb5f22c6f10ac7d425f"
+    "assets/panel-logo.svg": "fdfe1c8c681fe231807b2a24aeb732127806169880b7d12f4317061b31ac05f4"
   }
 }
