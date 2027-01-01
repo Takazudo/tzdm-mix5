@@ -5,6 +5,8 @@ packages: [ "doc" ]
 # outright instead of excluding specific packages. Revisit once that's fixed
 # and this project is ready to publish.
 minimumReleaseAge: 0
+trustPolicyExclude:
+  - "@takazudo/*"
 allowBuilds:
   esbuild: true
   workerd: true
